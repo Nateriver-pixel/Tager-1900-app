@@ -2101,6 +2101,16 @@ function extractRelatedWords(word) {
       }
     });
   }
+  if (Array.isArray(cachedAi?.synonymMeanings)) {
+    cachedAi.synonymMeanings.forEach((item) => {
+      const wText = String(item?.word || "").trim();
+      if (!wText) return;
+      const alreadyExists = items.some((i) => i.word.toLowerCase() === wText.toLowerCase());
+      if (!alreadyExists) {
+        items.push({ word: wText, meaning: item.meaning || "類義語", tag: "AI補填" });
+      }
+    });
+  }
   if (items.length < 3) {
     const clean = (word.meaning || "").replace(/[（(][^）)]*[）)]/g, "");
     const kws = clean
