@@ -2,7 +2,6 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-// 1. 単語深掘り解説の厳密な返却スキーマ
 const WORD_SCHEMA = {
   type: Type.OBJECT,
   properties: {
@@ -15,7 +14,6 @@ const WORD_SCHEMA = {
   required: ["exampleEn", "exampleJa", "etymology", "nuance", "collocation"],
 };
 
-// 2. AI長文生成の厳密な返却スキーマ
 const PASSAGE_SCHEMA = {
   type: Type.OBJECT,
   properties: {
@@ -43,7 +41,6 @@ function buildPromptAndSchema(body) {
     };
   }
 
-  // デフォルト: mode === "word"
   return {
     prompt: `あなたは日本の難関大学受験・英検2級指導のプロ英語講師です。
 英単語「${body.word}」（主な意味：${body.meaning}）について、受験生が記憶に定着しやすい実践的な解説を作成してください。`,
@@ -57,17 +54,21 @@ async function generateStructured(prompt, schema, { model, thinkingBudget, timeo
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
+    const config = {
+      abortSignal: controller.signal,
+      responseMimeType: "application/json",
+      responseSchema: schema,
+      temperature: 0.6,
+      maxOutputTokens: 1500,
+    };
+    if (thinkingBudget !== null) {
+      config.thinkingConfig = { thinkingBudget };
+    }
+
     const response = await ai.models.generateContent({
       model,
       contents: prompt,
-      config: {
-        thinkingConfig: { thinkingBudget },
-        responseMimeType: "application/json",
-        responseSchema: schema,
-        temperature: 0.6,
-        maxOutputTokens: 1500,
-      },
-      requestOptions: { signal: controller.signal },
+      config,
     });
 
     const raw = (response.text || "").trim();
@@ -78,7 +79,6 @@ async function generateStructured(prompt, schema, { model, thinkingBudget, timeo
 }
 
 export default async function handler(req, res) {
-  // CORS許可ヘッダ（GitHub Pages・Vercel・GAS 全対応）
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -92,6 +92,10 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({ error: "Vercel側に GEMINI_API_KEY が設定されていません。" });
+    }
+
     const authHeader = req.headers.authorization || "";
     const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
     if (!idToken) {
@@ -110,7 +114,7 @@ export default async function handler(req, res) {
 
     const strategies = [
       { model: "gemini-2.5-flash", thinkingBudget: 512, timeoutMs: primaryTimeoutMs },
-      { model: "gemini-2.5-flash-lite", thinkingBudget: 256, timeoutMs: 5000 },
+      { model: "gemini-2.5-flash-lite", thinkingBudget: 0, timeoutMs: 5000 },
     ];
 
     let parsedData = null;
@@ -132,8 +136,9 @@ export default async function handler(req, res) {
     return res.status(200).json(parsedData);
   } catch (error) {
     console.error("Gemini API Error:", error);
+    // 原因特定のため生のエラーメッセージをそのまま返す
     return res.status(500).json({
-      error: "AIサーバーが混雑しています。数秒おいて再度お試しください。",
+      error: `詳細エラー: ${error?.message || String(error)}`,
     });
   }
 }
