@@ -5,25 +5,25 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 // 共通のシステム指示（プロンプトの重複を削り入力トークンを節約）
 const SYSTEM_INSTRUCTION = "日本の難関大学受験・英検2級指導のプロ英語講師として、受験生が記憶に定着し精読力が身につく実践的かつ簡潔なJSONデータのみを出力してください。";
 
-// 1. 単語深掘り解説の返却スキーマ（フロントエンド互換を完全維持）
+// 1. 単語深掘り解説の返却スキーマ（2文例文・類義語3〜4個対応）
 const WORD_SCHEMA = {
   type: Type.OBJECT,
   properties: {
-    exampleEn: { type: Type.STRING, description: "大学入試・英検2級レベルの自然な英文（1文）" },
-    exampleJa: { type: Type.STRING, description: "例文の自然な日本語訳" },
-    exampleEn2: { type: Type.STRING, description: "1文目とは別の自然な大学入試・英検2級レベルの英文（1文）" },
-    exampleJa2: { type: Type.STRING, description: "2文目の例文の自然な日本語訳" },
+    exampleEn: { type: Type.STRING, description: "大学入試・英検2級レベルの自然な英文（1文目）" },
+    exampleJa: { type: Type.STRING, description: "1文目の自然な日本語訳" },
+    exampleEn2: { type: Type.STRING, description: "1文目とは異なる文脈・用法を使った大学入試・英検2級レベルの自然な英文（2文目）" },
+    exampleJa2: { type: Type.STRING, description: "2文目の自然な日本語訳" },
     etymology: { type: Type.STRING, description: "語源（接頭辞・語根）またはコアイメージの解説（70〜110字）" },
     nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（120〜170字・具体的な文脈や対象の違いも含めて解説）" },
     collocation: { type: Type.STRING, description: "入試頻出のコロケーション・熟語と意味・短い用例（4〜5個、「・英語表現（日本語訳）」の形式で列挙）" },
     synonymMeanings: {
       type: Type.ARRAY,
-      description: "指定された類義語リストの日本語解説（指定なしなら空配列）",
+      description: "対象単語の大学入試・英検2級レベルの重要類義語（必ず3〜4個、重複なし）と、それぞれの意味・ニュアンス・使い分けの解説",
       items: {
         type: Type.OBJECT,
         properties: {
-          word: { type: Type.STRING, description: "類義語の英単語（入力そのまま）" },
-          meaning: { type: Type.STRING, description: "主な意味とニュアンス・文脈の補足（20〜40字）" },
+          word: { type: Type.STRING, description: "類義語の英単語（原形・小文字）" },
+          meaning: { type: Type.STRING, description: "主な日本語の意味と、元の単語とのニュアンス・文脈・文体の違い（25〜45字）" },
         },
         required: ["word", "meaning"],
       },
@@ -93,23 +93,23 @@ function buildRequestConfig(body) {
     };
   }
 
-  // 単語解説モード（word）
+  // 単語解説モード（word：単語リファレンス・クイズ後解説共通）
   const synonymsList = Array.isArray(body.synonyms) ? body.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean) : [];
 
   const synonymInstruction =
     synonymsList.length > 0
-      ? `\n類義語リスト [${synonymsList.join(", ")}] の各語について、意味・ニュアンス・使い分けを synonymMeanings に出力してください。`
-      : `\nsynonymMeanings は空配列 [] を返してください。`;
+      ? `\n類義語解説（synonymMeanings）には、指定された類義語 [${synonymsList.join(", ")}] をすべて含めたうえで、合計3〜4個になるよう大学入試・英検2級レベルの重要類義語を補い、各語の意味と元の単語とのニュアンス・文脈の違いを出力してください。`
+      : `\n類義語解説（synonymMeanings）には、大学入試・英検2級レベルの重要類義語を必ず3〜4個選定し、各語の意味と元の単語とのニュアンス・文脈の違いを出力してください。`;
 
   return {
-    prompt: `英単語「${body.word}」（意味：${body.meaning}）の解説を作成してください。${synonymInstruction}`,
+    prompt: `英単語「${body.word}」（意味：${body.meaning}）の解説を作成してください。例文は異なる文脈・用法で2文（exampleEn/exampleJa と exampleEn2/exampleJa2）作成してください。${synonymInstruction}`,
     schema: WORD_SCHEMA,
-    maxOutputTokens: 1600,
+    maxOutputTokens: 2000, // 2文例文＋類義語3〜4個＋コロケーション増量に合わせて十分な上限を確保
     thinkingLevel: "low",
     strategies: [
-      { model: "gemini-3.5-flash-lite", timeoutMs: 8500 },
-      { model: "gemini-3.8-flash", timeoutMs: 8500 },
-      { model: "gemini-3.6-flash", timeoutMs: 8500 },
+      { model: "gemini-3.5-flash-lite", timeoutMs: 9000 },
+      { model: "gemini-3.8-flash", timeoutMs: 9000 },
+      { model: "gemini-3.6-flash", timeoutMs: 9000 },
     ],
   };
 }
