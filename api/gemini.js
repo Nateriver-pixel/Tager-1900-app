@@ -11,7 +11,6 @@ async function generateBalanced(prompt, { model, thinkingBudget, timeoutMs }) {
       model,
       contents: prompt,
       config: {
-        // 質を落とさず待ち時間を削る適度な思考予算
         thinkingConfig: { thinkingBudget },
         temperature: 0.7,
         maxOutputTokens: 1200,
@@ -25,6 +24,16 @@ async function generateBalanced(prompt, { model, thinkingBudget, timeoutMs }) {
 }
 
 export default async function handler(req, res) {
+  // GitHub Pages や外部オリジンからのアクセスを許可（CORS対策）
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  // ブラウザの事前確認（プリフライトリクエスト）に即座に 200 を返す
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method Not Allowed" });
   }
@@ -41,8 +50,6 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "プロンプトが空です。" });
     }
 
-    // 1回目：高品質な gemini-2.5-flash（思考512）で5.5秒以内に生成
-    // 2回目：混雑(503)や遅延時のみ flash-lite（思考256）へ自動フォールバック
     const strategies = [
       { model: "gemini-2.5-flash", thinkingBudget: 512, timeoutMs: 5500 },
       { model: "gemini-2.5-flash-lite", thinkingBudget: 256, timeoutMs: 4000 },
