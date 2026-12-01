@@ -28,8 +28,69 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const RECENT_MISTAKE_WINDOW_MS = 7 * DAY_MS;
 // ★ここから追加
 const AI_API_ENDPOINT = "https://target-1900-app.vercel.app/api/gemini";
+const WORD_AI_CACHE_STORAGE_KEY = "target1900_word_ai_cache_v1";
 const aiWordMemoryCache = {};
 let aiPassageTargetWords = [];
+
+/**
+ * FirestoreのドキュメントIDおよびローカルキャッシュキーとして安全な文字列を生成する
+ */
+function getWordAiCacheKey(wordObj) {
+  const rawKey = wordObj && wordObj.no != null ? String(wordObj.no) : String(wordObj?.word || "");
+  return rawKey.trim().replace(/[\/\\#?\[\]]+/g, "_");
+}
+
+/**
+ * キャッシュ保存用にAI解説データから必要なフィールドだけを抽出する
+ */
+function sanitizeWordAiData(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  return {
+    exampleEn: raw.exampleEn || "",
+    exampleJa: raw.exampleJa || "",
+    etymology: raw.etymology || "",
+    nuance: raw.nuance || "",
+    collocation: raw.collocation || "",
+    synonymMeanings: Array.isArray(raw.synonymMeanings) ? raw.synonymMeanings : [],
+  };
+}
+
+/**
+ * 起動時にlocalStorageから単語AIキャッシュをメモリへ読み込む
+ */
+function initWordAiLocalCache() {
+  try {
+    const raw = localStorage.getItem(WORD_AI_CACHE_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      Object.assign(aiWordMemoryCache, parsed);
+    }
+  } catch (e) {
+    console.warn("AIローカルキャッシュ読み込みスキップ:", e);
+  }
+}
+
+function getLocalWordAiCache(wordObj) {
+  const key = getWordAiCacheKey(wordObj);
+  if (!key) return null;
+  const cached = aiWordMemoryCache[key];
+  return cached && cached.exampleEn ? cached : null;
+}
+
+function saveLocalWordAiCache(wordObj, data) {
+  const key = getWordAiCacheKey(wordObj);
+  const clean = sanitizeWordAiData(data);
+  if (!key || !clean || !clean.exampleEn) return;
+  aiWordMemoryCache[key] = clean;
+  try {
+    localStorage.setItem(WORD_AI_CACHE_STORAGE_KEY, JSON.stringify(aiWordMemoryCache));
+  } catch (e) {
+    console.warn("AIローカルキャッシュ保存スキップ:", e);
+  }
+}
+
+initWordAiLocalCache();
 
 async function callGeminiBackend(payload) {
   if (!currentUser) {
@@ -52,19 +113,23 @@ async function callGeminiBackend(payload) {
 }
 
 async function fetchWordAiExplanation(wordObj, forceRefresh = false) {
-  const key = String(wordObj.no);
+  const key = getWordAiCacheKey(wordObj);
 
   if (!forceRefresh) {
-    if (aiWordMemoryCache[key]) return aiWordMemoryCache[key];
+    const localCached = getLocalWordAiCache(wordObj);
+    if (localCached) return localCached;
 
-    if (db) {
+    if (db && key) {
       try {
         const doc = await db.collection("word_ai_cache").doc(key).get();
         if (doc.exists && doc.data()?.exampleEn) {
-          aiWordMemoryCache[key] = doc.data();
-          return aiWordMemoryCache[key];
+          const normalized = sanitizeWordAiData(doc.data());
+          saveLocalWordAiCache(wordObj, normalized);
+          return normalized;
         }
-      } catch {}
+      } catch (e) {
+        console.warn("Firestoreキャッシュ読み込み失敗（APIへフォールバック）:", e);
+      }
     }
   }
 
@@ -79,20 +144,23 @@ async function fetchWordAiExplanation(wordObj, forceRefresh = false) {
     synonyms,
   });
 
-  aiWordMemoryCache[key] = result;
+  const cleanResult = sanitizeWordAiData(result) || result;
+  saveLocalWordAiCache(wordObj, cleanResult);
 
-  if (db && currentUser) {
+  if (db && key) {
     db.collection("word_ai_cache")
       .doc(key)
       .set({
-        ...result,
-        word: wordObj.word,
+        ...cleanResult,
+        word: wordObj.word || "",
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       })
-      .catch(() => {});
+      .catch((e) => {
+        console.warn("Firestoreキャッシュ書き込み失敗:", e);
+      });
   }
 
-  return result;
+  return cleanResult;
 }
 
 async function regenerateWordAiExplanation(wordNo, btnEl) {
@@ -1979,7 +2047,7 @@ function showFeedbackAndSynonyms(word, isCorrect, correctDisplay, earnedPt, ptDe
 // 類義語・関連語パネル
 function extractRelatedWords(word) {
   const items = [];
-  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const cachedAi = getLocalWordAiCache(word);
   const synonymMeaningMap = {};
   if (Array.isArray(cachedAi?.synonymMeanings)) {
     cachedAi.synonymMeanings.forEach((item) => {
@@ -2028,7 +2096,7 @@ function renderSynonymsPanels(word) {
   const encoded = encodeURIComponent(word.word || "");
   const weblioUrl = "https:" + "/" + "/ejje.weblio.jp/content/" + encoded;
 
-  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const cachedAi = getLocalWordAiCache(word);
   const aiSlotHtml = cachedAi
     ? `<div id="quiz-ai-side-slot" class="pt-1">${buildAiWordCardHtml(cachedAi, word)}</div>`
     : `<div id="quiz-ai-side-slot" class="pt-1">
@@ -2624,7 +2692,7 @@ function openWordDetailModal(no) {
   const content = document.getElementById("word-detail-content");
   if (!content) return;
 
-  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const cachedAi = getLocalWordAiCache(word);
   const aiAreaHtml = cachedAi
     ? `<div id="modal-ai-explain-area" class="mt-3 text-left">${buildAiWordCardHtml(cachedAi, word)}</div>`
     : `<div id="modal-ai-explain-area" class="mt-3">
