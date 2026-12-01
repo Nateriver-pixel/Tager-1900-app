@@ -2,6 +2,10 @@
   "name": "target-1900-app",
   "private": true,
   "type": "module",
+  "scripts": {
+    "deploy": "node sync.cjs && git add . && git commit -m \"Update\" && git push",
+    "push": "git add . && git commit -m \"Update\" && git push"
+  },
   "dependencies": {
     "@google/genai": "^1.52.0",
     "firebase-admin": "^13.10.0"
