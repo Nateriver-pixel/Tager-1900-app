@@ -820,6 +820,9 @@ function updateDashboardUI() {
   const weakBarLabel = document.getElementById("weak-bar-label");
   if (weakBarLabel) weakBarLabel.textContent = `弱点即復習 (${weakCount}問)`;
 
+  const weakCheckCount = document.getElementById("weak-check-count");
+  if (weakCheckCount) weakCheckCount.textContent = weakCount;
+
   setStatsDisplayMode(appState.statsDisplayMode || "mastery", false);
 }
 
@@ -906,6 +909,57 @@ function renderAnalyticsGraph() {
     `;
   }
   container.innerHTML = html;
+}
+
+function resetTodaySrsReview() {
+  if (!confirm("本日の復習リストをリセットしますか？")) return;
+  const dueWords = getSrsDueWords();
+  dueWords.forEach((w) => {
+    if (appState.wordStats[w.no]) {
+      appState.wordStats[w.no].nextReviewAt = 0;
+    }
+  });
+  saveState();
+  renderHomeStats();
+}
+
+function openWeakWordsModal() {
+  const modal = document.getElementById("weak-words-modal");
+  const listEl = document.getElementById("weak-words-modal-list");
+  const startBtn = document.getElementById("weak-words-modal-start-btn");
+  if (!modal || !listEl) return;
+
+  const weakWords = getFilteredReviewWords("all_weak", 1, 1500);
+  if (weakWords.length === 0) {
+    listEl.innerHTML = `<div class="py-8 text-center text-xs font-bold text-slate-400">現在苦手単語はありません</div>`;
+    if (startBtn) startBtn.classList.add("hidden");
+  } else {
+    listEl.innerHTML = weakWords
+      .map((w) => {
+        const st = getWordStat(w.no);
+        const wrongCount = st.wrong || 0;
+        return `
+          <div class="p-2.5 rounded-xl bg-[#181d2c] border border-slate-800 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black text-indigo-400">No.${w.no}</span>
+                <span class="text-xs font-black text-white truncate">${w.word}</span>
+              </div>
+              <div class="text-[11px] font-bold text-slate-400 truncate mt-0.5">${w.meaning}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-black">ミス ${wrongCount}回</span>
+          </div>
+        `;
+      })
+      .join("");
+    if (startBtn) startBtn.classList.remove("hidden");
+  }
+  modal.classList.remove("hidden");
+}
+
+function closeWeakWordsModal() {
+  const modal = document.getElementById("weak-words-modal");
+  if (modal) modal.classList.add("hidden");
 }
 
 function resetWeakWordsOnly() {

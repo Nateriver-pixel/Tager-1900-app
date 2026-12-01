@@ -227,14 +227,24 @@
 
           <!-- 3色クイックモード（苦手特訓に統合） -->
           <div class="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onclick="startSrsReviewQuiz()"
-              class="p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
-            >
-              <div class="font-black text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-brain text-[11px]"></i><span>本日の復習</span></div>
-              <div id="srs-due-badge" class="text-[10px] font-extrabold text-emerald-100 mt-0.5">0語 期限</div>
-            </button>
+            <div class="relative">
+              <button
+                type="button"
+                onclick="startSrsReviewQuiz()"
+                class="w-full h-full p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+              >
+                <div class="font-black text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-brain text-[11px]"></i><span>本日の復習</span></div>
+                <div id="srs-due-badge" class="text-[10px] font-extrabold text-emerald-100 mt-0.5">0語 期限</div>
+              </button>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); resetTodaySrsReview()"
+                class="absolute top-1 right-1 w-5 h-5 rounded-full bg-emerald-800/60 hover:bg-emerald-900/90 text-emerald-100/80 hover:text-white flex items-center justify-center transition cursor-pointer"
+                title="本日の復習リストをリセット"
+              >
+                <i class="fa-regular fa-trash-can text-[9px]"></i>
+              </button>
+            </div>
 
             <button
               type="button"
@@ -284,6 +294,18 @@
               <i class="fa-solid fa-sliders"></i><span>SRS間隔</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onclick="openWeakWordsModal()"
+            class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:bg-slate-200 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between transition cursor-pointer"
+          >
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-rose-400 text-[11px]"></i>
+              <span>苦手単語を確認（現在の登録数: <span id="weak-check-count" class="text-rose-400 font-black">0</span>語）</span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
 
           <!-- 通常クイズ -->
           <button
@@ -1063,6 +1085,30 @@
     </div>
 
     <!-- 3. 忘却曲線（SRS）間隔設定モーダル -->
+    <!-- 苦手単語一覧モーダル -->
+    <div id="weak-words-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeWeakWordsModal()">
+      <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-fire text-rose-400 text-sm"></i>
+            <h3 class="text-sm font-black text-white">苦手単語一覧</h3>
+          </div>
+          <button type="button" onclick="closeWeakWordsModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="weak-words-modal-list" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
+        <button
+          id="weak-words-modal-start-btn"
+          type="button"
+          onclick="closeWeakWordsModal(); startQuickWeakReview();"
+          class="w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt"></i><span>苦手単語だけで復習スタート</span>
+        </button>
+      </div>
+    </div>
+
     <div id="srs-config-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <div class="w-full max-w-md bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-4 relative">
         <button
