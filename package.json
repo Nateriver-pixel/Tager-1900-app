@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "node sync.cjs && git add . && git commit -m \"Update\" && git push",
+    "deploy": "node sync.cjs",
     "push": "git add . && git commit -m \"Update\" && git push"
   },
   "dependencies": {
