@@ -2,6 +2,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+// 1. 単語深掘り解説の返却スキーマ
 const WORD_SCHEMA = {
   type: Type.OBJECT,
   properties: {
@@ -14,6 +15,7 @@ const WORD_SCHEMA = {
   required: ["exampleEn", "exampleJa", "etymology", "nuance", "collocation"],
 };
 
+// 2. AI長文生成の返却スキーマ
 const PASSAGE_SCHEMA = {
   type: Type.OBJECT,
   properties: {
@@ -49,29 +51,28 @@ function buildPromptAndSchema(body) {
   };
 }
 
-async function generateStructured(prompt, schema, { model, thinkingBudget, timeoutMs }) {
+async function generateStructured(prompt, schema, { model, timeoutMs }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const config = {
-      abortSignal: controller.signal,
-      responseMimeType: "application/json",
-      responseSchema: schema,
-      temperature: 0.6,
-      maxOutputTokens: 1500,
-    };
-    if (thinkingBudget !== null) {
-      config.thinkingConfig = { thinkingBudget };
-    }
-
     const response = await ai.models.generateContent({
       model,
       contents: prompt,
-      config,
+      config: {
+        abortSignal: controller.signal,
+        responseMimeType: "application/json",
+        responseSchema: schema,
+        temperature: 0.6,
+        maxOutputTokens: 1500,
+      },
     });
 
-    const raw = (response.text || "").trim();
+    const raw = (response.text || "")
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "");
+
     return JSON.parse(raw);
   } finally {
     clearTimeout(timer);
@@ -93,7 +94,7 @@ export default async function handler(req, res) {
 
   try {
     if (!process.env.GEMINI_API_KEY) {
-      return res.status(500).json({ error: "Vercel側に GEMINI_API_KEY が設定されていません。" });
+      return res.status(500).json({ error: "サーバー側の API キーが未設定です。" });
     }
 
     const authHeader = req.headers.authorization || "";
@@ -113,8 +114,8 @@ export default async function handler(req, res) {
     const { prompt, schema, primaryTimeoutMs } = buildPromptAndSchema(body);
 
     const strategies = [
-      { model: "gemini-3.5-flash", thinkingBudget: 512, timeoutMs: primaryTimeoutMs },
-      { model: "gemini-3.5-flash-lite", thinkingBudget: 0, timeoutMs: 5000 },
+      { model: "gemini-3.5-flash", timeoutMs: primaryTimeoutMs },
+      { model: "gemini-3.5-flash-lite", timeoutMs: 5000 },
     ];
 
     let parsedData = null;
@@ -136,9 +137,12 @@ export default async function handler(req, res) {
     return res.status(200).json(parsedData);
   } catch (error) {
     console.error("Gemini API Error:", error);
-    // 原因特定のため生のエラーメッセージをそのまま返す
+    const msg = error?.message || String(error);
+    if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED")) {
+      return res.status(429).json({ error: "アクセスが集中しています。10秒ほど待ってから再度お試しください。" });
+    }
     return res.status(500).json({
-      error: `詳細エラー: ${error?.message || String(error)}`,
+      error: "AI解説の生成に失敗しました。数秒おいて再度お試しください。",
     });
   }
 }
