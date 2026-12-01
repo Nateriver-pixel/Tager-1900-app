@@ -26,6 +26,100 @@ try {
 const STORAGE_KEY = "target1900_ultimate_v9_state";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RECENT_MISTAKE_WINDOW_MS = 7 * DAY_MS;
+// ★ここから追加
+const AI_API_ENDPOINT = "https://target-1900-app.vercel.app/api/gemini";
+const aiWordMemoryCache = {};
+let aiPassageTargetWords = [];
+
+async function callGeminiBackend(payload) {
+  if (!currentUser) {
+    throw new Error("AI機能を使うには右上の「ログイン」からログインしてください。");
+  }
+  const idToken = await currentUser.getIdToken();
+  const res = await fetch(AI_API_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || "AIの呼び出しに失敗しました。");
+  }
+  return data;
+}
+
+async function fetchWordAiExplanation(wordObj) {
+  const key = String(wordObj.no);
+  if (aiWordMemoryCache[key]) return aiWordMemoryCache[key];
+
+  if (db) {
+    try {
+      const doc = await db.collection("word_ai_cache").doc(key).get();
+      if (doc.exists && doc.data()?.exampleEn) {
+        aiWordMemoryCache[key] = doc.data();
+        return aiWordMemoryCache[key];
+      }
+    } catch {}
+  }
+
+  const result = await callGeminiBackend({
+    mode: "word",
+    word: wordObj.word,
+    meaning: wordObj.meaning,
+  });
+
+  aiWordMemoryCache[key] = result;
+
+  if (db && currentUser) {
+    db.collection("word_ai_cache")
+      .doc(key)
+      .set({
+        ...result,
+        word: wordObj.word,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      })
+      .catch(() => {});
+  }
+
+  return result;
+}
+
+function buildAiWordCardHtml(data) {
+  const safeEx = (data.exampleEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  return `
+    <div class="space-y-2 text-[11px] leading-relaxed">
+      <div class="p-2.5 rounded-xl bg-[#0e121d] border border-indigo-500/30 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-black text-indigo-400"><i class="fa-solid fa-quote-left mr-1"></i>入試・英検2級レベル例文</span>
+          <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
+            <i class="fa-solid fa-volume-high mr-1"></i>音声
+          </button>
+        </div>
+        <p class="font-bold text-white">${data.exampleEn}</p>
+        <p class="text-slate-400">${data.exampleJa}</p>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-[#0e121d] border border-slate-800 space-y-0.5">
+        <div class="text-[10px] font-black text-amber-400"><i class="fa-solid fa-lightbulb mr-1"></i>語源・コアイメージ</div>
+        <p class="text-slate-200 font-bold">${data.etymology}</p>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-[#0e121d] border border-slate-800 space-y-0.5">
+        <div class="text-[10px] font-black text-emerald-400"><i class="fa-solid fa-scale-balanced mr-1"></i>類義語ニュアンス・使い分け</div>
+        <p class="text-slate-200 font-bold">${data.nuance}</p>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-[#0e121d] border border-slate-800 space-y-0.5">
+        <div class="text-[10px] font-black text-sky-400"><i class="fa-solid fa-link mr-1"></i>頻出コロケーション・熟語</div>
+        <p class="text-slate-200 font-bold">${data.collocation}</p>
+      </div>
+    </div>
+  `;
+}
+// ★ここまで追加
 
 const RANK_TIERS = [
   {
@@ -1521,6 +1615,13 @@ function renderCurrentQuestion() {
     if (autoNextBadge) autoNextBadge.classList.add("hidden");
   } else {
     if (feedbackBox) feedbackBox.classList.add("hidden");
+    // ★ここから追加
+    const mobileAiBox = document.getElementById("quiz-ai-mobile-box");
+    if (mobileAiBox) {
+      mobileAiBox.classList.add("hidden");
+      mobileAiBox.innerHTML = "";
+    }
+    // ★ここまで追加
   }
 
   const optionsContainer = document.getElementById("options-container");
@@ -1857,12 +1958,33 @@ function extractRelatedWords(word) {
   return items;
 }
 
+// ★ここから差し替え
 function renderSynonymsPanels(word) {
   const related = extractRelatedWords(word);
   const sideList = document.getElementById("synonyms-side-list");
   const mobileList = document.getElementById("synonyms-list");
+  const mobileAiBox = document.getElementById("quiz-ai-mobile-box");
   const encoded = encodeURIComponent(word.word || "");
   const weblioUrl = "https:" + "/" + "/ejje.weblio.jp/content/" + encoded;
+
+  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const aiSlotHtml = cachedAi
+    ? `<div id="quiz-ai-side-slot" class="pt-1">${buildAiWordCardHtml(cachedAi)}</div>`
+    : `<div id="quiz-ai-side-slot" class="pt-1">
+         <button type="button" onclick="triggerQuizAiExplanation()" class="w-full py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-300 font-black text-[11px] flex items-center justify-center gap-1.5 cursor-pointer">
+           <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>AIで例文・語源を解説</span>
+         </button>
+       </div>`;
+
+  if (mobileAiBox) {
+    if (cachedAi && !isDesktopWideActive()) {
+      mobileAiBox.innerHTML = buildAiWordCardHtml(cachedAi);
+      mobileAiBox.classList.remove("hidden");
+    } else {
+      mobileAiBox.classList.add("hidden");
+      mobileAiBox.innerHTML = "";
+    }
+  }
 
   const weblioLink = `
     <div class="pt-2 mt-2 border-t border-slate-800 flex gap-1.5" onclick="event.stopPropagation()">
@@ -1882,6 +2004,7 @@ function renderSynonymsPanels(word) {
         <div class="text-sm font-black text-white mt-0.5">${word.word}</div>
         <div class="text-xs font-bold text-slate-300 mt-0.5">${word.meaning}</div>
       </div>
+      ${aiSlotHtml}
     `;
     html += related
       .map(
@@ -1911,6 +2034,44 @@ function renderSynonymsPanels(word) {
         : `<span class="text-[11px] text-slate-400">関連語なし</span>`) + weblioLink;
   }
 }
+
+async function triggerQuizAiExplanation() {
+  const word = session.questions[session.currentIndex];
+  if (!word) return;
+
+  clearAutoNextTimers();
+  session.autoNextRemainingMs = 0;
+  const autoBadge = document.getElementById("auto-next-countdown");
+  if (autoBadge) autoBadge.classList.add("hidden");
+
+  const sideSlot = document.getElementById("quiz-ai-side-slot");
+  const mobileBox = document.getElementById("quiz-ai-mobile-box");
+  const loadingHtml = `<div class="p-3 rounded-xl bg-[#0e121d] border border-indigo-500/30 text-center text-[11px] font-bold text-indigo-300"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Geminiが例文と語源を生成中...</div>`;
+
+  if (sideSlot) sideSlot.innerHTML = loadingHtml;
+  if (mobileBox && !isDesktopWideActive()) {
+    mobileBox.innerHTML = loadingHtml;
+    mobileBox.classList.remove("hidden");
+  }
+
+  try {
+    const data = await fetchWordAiExplanation(word);
+    const cardHtml = buildAiWordCardHtml(data);
+    if (sideSlot) sideSlot.innerHTML = cardHtml;
+    if (mobileBox && !isDesktopWideActive()) {
+      mobileBox.innerHTML = cardHtml;
+      mobileBox.classList.remove("hidden");
+    }
+  } catch (e) {
+    const errHtml = `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-[11px] font-bold text-rose-300">${e.message}</div>`;
+    if (sideSlot) sideSlot.innerHTML = errHtml;
+    if (mobileBox && !isDesktopWideActive()) {
+      mobileBox.innerHTML = errHtml;
+      mobileBox.classList.remove("hidden");
+    }
+  }
+}
+// ★ここまで差し替え
 
 function updateQuizBookmarkIcon(no) {
   const icon = document.getElementById("quiz-bookmark-icon");
@@ -2063,8 +2224,113 @@ function finishQuiz() {
       commentEl.textContent = rate === 100 ? "パーフェクト達成！圧倒的な語彙力です！" : "ナイスファイト！間違えた単語を復習して定着させましょう。";
     }
   }
+  const resAiBtn = document.getElementById("result-ai-passage-btn");
+  if (resAiBtn) {
+    if (finishedType !== "score_attack" && session.sessionMistakes.length > 0) {
+      resAiBtn.classList.remove("hidden");
+    } else {
+      resAiBtn.classList.add("hidden");
+    }
+  }
 }
 
+function openAiPassageModal(source = "session") {
+  let targets = [];
+  if (source === "session" && session.sessionMistakes.length > 0) {
+    targets = session.sessionMistakes.slice(0, 5);
+  } else {
+    const weak = getFilteredReviewWords("all_weak", 1, 1500);
+    const pool = weak.length > 0 ? weak : getAllWords();
+    targets = shuffleArray(pool).slice(0, 5);
+  }
+
+  if (targets.length === 0) {
+    alert("対象の単語がありません。");
+    return;
+  }
+
+  aiPassageTargetWords = targets;
+  const chipsEl = document.getElementById("ai-passage-target-chips");
+  if (chipsEl) {
+    chipsEl.innerHTML = targets.map((w) => `<span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">${w.word}</span>`).join("");
+  }
+
+  document.getElementById("ai-passage-modal")?.classList.remove("hidden");
+  generateAiPassage("mini");
+}
+
+function closeAiPassageModal() {
+  document.getElementById("ai-passage-modal")?.classList.add("hidden");
+}
+
+async function generateAiPassage(lengthType = "mini") {
+  const miniBtn = document.getElementById("ai-len-btn-mini");
+  const longBtn = document.getElementById("ai-len-btn-long");
+  const bodyEl = document.getElementById("ai-passage-body");
+  if (!bodyEl) return;
+
+  if (miniBtn && longBtn) {
+    if (lengthType === "mini") {
+      miniBtn.className = "py-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer";
+      longBtn.className = "py-2 rounded-xl bg-[#181d2c] hover:bg-[#22283a] border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer";
+    } else {
+      longBtn.className = "py-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer";
+      miniBtn.className = "py-2 rounded-xl bg-[#181d2c] hover:bg-[#22283a] border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer";
+    }
+  }
+
+  bodyEl.innerHTML = `
+    <div class="py-10 text-center space-y-2">
+      <i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-400"></i>
+      <p class="text-xs font-black text-slate-300">Geminiがターゲット単語を組み込んだ${lengthType === "long" ? "標準長文" : "ミニ長文"}を執筆中...</p>
+    </div>
+  `;
+
+  try {
+    const data = await callGeminiBackend({
+      mode: "passage",
+      words: aiPassageTargetWords.map((w) => ({ word: w.word, meaning: w.meaning })),
+      length: lengthType,
+    });
+
+    let highlightedEn = data.passageEn || "";
+    aiPassageTargetWords.forEach((w) => {
+      const root = (w.word || "").slice(0, Math.max(4, w.word.length - 1));
+      if (root) {
+        const regex = new RegExp(`\\b(${root}[a-zA-Z]*)\\b`, "gi");
+        highlightedEn = highlightedEn.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
+      }
+    });
+
+    const safeSpeechText = (data.passageEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
+    bodyEl.innerHTML = `
+      <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="font-black text-xs text-indigo-300">${data.title || "AI Reading Passage"}</h4>
+          <button type="button" onclick="playSpeech('${safeSpeechText}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black shrink-0 cursor-pointer">
+            <i class="fa-solid fa-volume-high mr-1"></i>全文読み上げ
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-white leading-relaxed tracking-wide">${highlightedEn}</p>
+      </div>
+
+      <details class="rounded-2xl bg-[#181d2c] border border-slate-800 p-3">
+        <summary class="text-xs font-black text-emerald-400 cursor-pointer select-none">
+          <i class="fa-solid fa-language mr-1.5"></i>日本語全訳を見る（タップで開閉）
+        </summary>
+        <p class="mt-2 text-xs font-bold text-slate-300 leading-relaxed">${data.passageJa}</p>
+      </details>
+
+      <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1">
+        <div class="text-[10px] font-black text-amber-400"><i class="fa-solid fa-graduation-cap mr-1"></i>文脈・構文ワンポイント</div>
+        <p class="text-[11px] font-bold text-slate-300 leading-relaxed">${data.grammarPoint}</p>
+      </div>
+    `;
+  } catch (e) {
+    bodyEl.innerHTML = `<div class="p-4 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-xs font-bold text-rose-300 text-center">${e.message}</div>`;
+  }
+}
 function toggleResultQuickConfig() {
   document.getElementById("result-quick-config")?.classList.toggle("hidden");
 }
@@ -2172,6 +2438,10 @@ function setRefStatusFilter(filter) {
   renderReferenceList();
 }
 
+// ★ここから差し替え
+let refFilteredCache = [];
+let refRenderedCount = 0;
+
 function renderReferenceList() {
   const container = document.getElementById("reference-list-container");
   const countLabel = document.getElementById("ref-count-label");
@@ -2187,14 +2457,33 @@ function renderReferenceList() {
     list = list.filter((w) => String(w.no) === query || (w.word || "").toLowerCase().includes(query) || (w.meaning || "").includes(query));
   }
 
+  refFilteredCache = list;
+  refRenderedCount = 0;
+  container.innerHTML = "";
+  container.scrollTop = 0;
+
   if (countLabel) countLabel.textContent = `${list.length}語`;
-  const slice = list.slice(0, 150);
-  if (slice.length === 0) {
+  if (list.length === 0) {
     container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8 font-bold">該当する単語が見つかりませんでした</p>`;
     return;
   }
 
-  container.innerHTML = slice
+  appendMoreReferenceItems(100);
+  container.onscroll = () => {
+    if (refRenderedCount < refFilteredCache.length && container.scrollTop + container.clientHeight >= container.scrollHeight - 200) {
+      appendMoreReferenceItems(100);
+    }
+  };
+}
+
+function appendMoreReferenceItems(batchSize = 100) {
+  const container = document.getElementById("reference-list-container");
+  if (!container || refRenderedCount >= refFilteredCache.length) return;
+
+  const nextSlice = refFilteredCache.slice(refRenderedCount, refRenderedCount + batchSize);
+  refRenderedCount += nextSlice.length;
+
+  const html = nextSlice
     .map((w) => {
       const st = getWordStat(w.no);
       const star = st.bookmarked ? `<i class="fa-solid fa-star text-amber-400 text-[10px]"></i>` : "";
@@ -2215,6 +2504,8 @@ function renderReferenceList() {
       `;
     })
     .join("");
+
+  container.insertAdjacentHTML("beforeend", html);
 }
 
 function openWordDetailModal(no) {
@@ -2223,6 +2514,15 @@ function openWordDetailModal(no) {
   const st = getWordStat(no);
   const content = document.getElementById("word-detail-content");
   if (!content) return;
+
+  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const aiAreaHtml = cachedAi
+    ? `<div id="modal-ai-explain-area" class="mt-3 text-left">${buildAiWordCardHtml(cachedAi)}</div>`
+    : `<div id="modal-ai-explain-area" class="mt-3">
+         <button type="button" onclick="triggerModalAiExplanation(${word.no})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+           <i class="fa-solid fa-wand-magic-sparkles"></i><span>AIで例文・語源を深掘り解説</span>
+         </button>
+       </div>`;
 
   content.innerHTML = `
     <span class="px-2.5 py-0.5 rounded-full bg-indigo-950 text-indigo-300 text-xs font-black">No.${word.no} ・ ${word.pos || ""}</span>
@@ -2234,9 +2534,25 @@ function openWordDetailModal(no) {
       <button type="button" onclick="playSpeech('${(word.word || "").replace(/'/g, "\\'")}')" class="py-2 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer">発音</button>
       <button type="button" onclick="toggleBookmarkInModal(${word.no})" class="py-2 rounded-xl bg-[#181d2c] text-amber-400 font-black text-xs cursor-pointer">${st.bookmarked ? "★解除" : "☆My単語帳"}</button>
     </div>
+    ${aiAreaHtml}
   `;
   document.getElementById("word-detail-modal")?.classList.remove("hidden");
 }
+
+async function triggerModalAiExplanation(no) {
+  const word = getAllWords().find((w) => w.no === no);
+  const area = document.getElementById("modal-ai-explain-area");
+  if (!word || !area) return;
+
+  area.innerHTML = `<div class="p-3 rounded-xl bg-[#181d2c] border border-indigo-500/30 text-center text-xs font-bold text-indigo-300"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Geminiが解説を生成中...</div>`;
+  try {
+    const data = await fetchWordAiExplanation(word);
+    area.innerHTML = `<div class="text-left">${buildAiWordCardHtml(data)}</div>`;
+  } catch (e) {
+    area.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs font-bold text-rose-300">${e.message}</div>`;
+  }
+}
+// ★ここまで差し替え
 
 function closeWordDetailModal() {
   document.getElementById("word-detail-modal")?.classList.add("hidden");

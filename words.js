@@ -11708,7 +11708,7 @@ const wordsDataSet = [
     no: 1300,
     word: "ongoing",
     pos: "形容詞",
-    kana: "オンgoing",
+    kana: "アンゴウイング",
     meaning: "継続している、進行中の",
     synonyms: ["current", "continuing"],
     wrong: ["無線の", "壮大な", "ささいな"],

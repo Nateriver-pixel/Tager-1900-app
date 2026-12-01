@@ -198,6 +198,16 @@
                 <div class="text-[10px] font-bold text-slate-400">今週の獲得pt</div>
                 <strong id="weekly-score-display" class="text-xs font-black text-indigo-400">0 pt</strong>
               </div>
+              <div class="col-span-3 pt-1">
+                <button
+                  type="button"
+                  onclick="openAiPassageModal('weak')"
+                  class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600/90 to-purple-600/90 hover:from-indigo-500 hover:to-purple-500 text-white text-[11px] font-black flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                  <span>苦手単語からAI長文を生成して読む</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -898,11 +908,24 @@
                 <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm cursor-pointer">解答を確定する (Enter)</button>
               </form>
 
-              <!-- 正誤フィードバック -->
+              <!-- 正誤フィードバック ＋ AI解説トリガー -->
               <div id="feedback-box" class="hidden p-3 rounded-2xl text-xs font-black flex items-center justify-between gap-2">
-                <span id="feedback-text"></span>
-                <span id="auto-next-countdown" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-black/20 shrink-0"> <span id="auto-next-sec">2</span>秒後に次へ </span>
+                <span id="feedback-text" class="min-w-0 break-words"></span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="quiz-ai-explain-btn"
+                    onclick="triggerQuizAiExplanation()"
+                    class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black flex items-center gap-1 shadow-sm transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i><span>AI解説</span>
+                  </button>
+                  <span id="auto-next-countdown" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-black/25"> <span id="auto-next-sec">2</span>秒 </span>
+                </div>
               </div>
+
+              <!-- スマホ用 AI解説表示エリア -->
+              <div id="quiz-ai-mobile-box" class="hidden rounded-2xl bg-gradient-to-br from-[#161b2e] to-[#121622] border border-indigo-500/40 p-3 text-left space-y-2"></div>
 
               <!-- スマホ用 類義語アコーディオン（解答後のみ表示） -->
               <details id="synonyms-container" class="hidden rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 p-3">
@@ -912,6 +935,7 @@
                 </summary>
                 <div id="synonyms-list" class="mt-2 flex flex-wrap gap-1.5"></div>
               </details>
+              <!-- ★ここまで差し替え -->
             </div>
 
             <!-- PCワイド用 類義語サイドパネル（解答確定後のみ表示） -->
@@ -947,6 +971,14 @@
           <p id="result-comment" class="text-xs font-bold text-slate-300 bg-[#181d2c] p-3.5 rounded-2xl border border-slate-800"></p>
 
           <div class="space-y-2">
+            <button
+              type="button"
+              id="result-ai-passage-btn"
+              onclick="openAiPassageModal('session')"
+              class="hidden w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i><span>今回ミスした単語でAI長文を作る（ミニ / 長め）</span>
+            </button>
             <button type="button" onclick="startQuiz('session_review')" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm cursor-pointer">
               <i class="fa-solid fa-rotate-right mr-1"></i>今回間違えた単語だけすぐ復習
             </button>
@@ -1285,9 +1317,53 @@
 
     <!-- 7. 単語詳細モーダル -->
     <div id="word-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-      <div class="w-full max-w-xs bg-[#121622] rounded-3xl p-5 border border-slate-800 text-center relative">
-        <button type="button" onclick="closeWordDetailModal()" class="absolute top-3.5 right-3.5 text-slate-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <div class="w-full max-w-sm max-h-[88vh] overflow-y-auto custom-scrollbar bg-[#121622] rounded-3xl p-5 border border-slate-800 text-center relative">
+        <button type="button" onclick="closeWordDetailModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
         <div id="word-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- 11. AIオリジナル長文生成モーダル -->
+    <div id="ai-passage-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="w-full max-w-lg bg-[#121622] rounded-3xl p-5 border border-indigo-500/40 shadow-2xl space-y-3.5 max-h-[88vh] flex flex-col relative">
+        <button
+          type="button"
+          onclick="closeAiPassageModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1 pt-0.5 shrink-0">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-950/90 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>GEMINI AI READING</span>
+          </div>
+          <h3 class="font-black text-base sm:text-lg text-white">ターゲット単語の実戦長文</h3>
+          <div id="ai-passage-target-chips" class="flex flex-wrap justify-center gap-1 pt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button
+            type="button"
+            id="ai-len-btn-mini"
+            onclick="generateAiPassage('mini')"
+            class="py-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-bolt text-[10px]"></i><span>ミニ長文 (約80語)</span>
+          </button>
+          <button
+            type="button"
+            id="ai-len-btn-long"
+            onclick="generateAiPassage('long')"
+            class="py-2 rounded-xl bg-[#181d2c] hover:bg-[#22283a] border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-book-open text-[10px]"></i><span>標準長文 (約160語)</span>
+          </button>
+        </div>
+
+        <div id="ai-passage-body" class="flex-1 overflow-y-auto custom-scrollbar space-y-3 text-left pr-1"></div>
+
+        <button type="button" onclick="closeAiPassageModal()" class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs shrink-0 cursor-pointer">閉じる</button>
       </div>
     </div>
 
