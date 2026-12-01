@@ -113,8 +113,8 @@ export default async function handler(req, res) {
     const { prompt, schema, primaryTimeoutMs } = buildPromptAndSchema(body);
 
     const strategies = [
-      { model: "gemini-2.5-flash", thinkingBudget: 512, timeoutMs: primaryTimeoutMs },
-      { model: "gemini-2.5-flash-lite", thinkingBudget: 0, timeoutMs: 5000 },
+      { model: "gemini-3.5-flash", thinkingBudget: 512, timeoutMs: primaryTimeoutMs },
+      { model: "gemini-3.5-flash-lite", thinkingBudget: 0, timeoutMs: 5000 },
     ];
 
     let parsedData = null;
