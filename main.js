@@ -48,6 +48,8 @@ function sanitizeWordAiData(raw) {
   return {
     exampleEn: raw.exampleEn || "",
     exampleJa: raw.exampleJa || "",
+    exampleEn2: raw.exampleEn2 || "",
+    exampleJa2: raw.exampleJa2 || "",
     etymology: raw.etymology || "",
     nuance: raw.nuance || "",
     collocation: raw.collocation || "",
@@ -133,9 +135,7 @@ async function fetchWordAiExplanation(wordObj, forceRefresh = false) {
     }
   }
 
-  const synonyms = Array.isArray(wordObj.synonyms)
-    ? wordObj.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean)
-    : [];
+  const synonyms = Array.isArray(wordObj.synonyms) ? wordObj.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean) : [];
 
   const result = await callGeminiBackend({
     mode: "word",
@@ -190,6 +190,8 @@ async function regenerateWordAiExplanation(wordNo, btnEl) {
 
 function buildAiWordCardHtml(data, wordObj = null) {
   const safeEx = (data.exampleEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  const hasSecondExample = Boolean(data.exampleEn2 && String(data.exampleEn2).trim());
+  const safeEx2 = hasSecondExample ? String(data.exampleEn2).replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
   const wordNo = wordObj ? wordObj.no : "";
 
   const regenButtonHtml = wordNo
@@ -198,6 +200,38 @@ function buildAiWordCardHtml(data, wordObj = null) {
       </button>`
     : "";
 
+  const exampleContentHtml = hasSecondExample
+    ? `
+        <div class="space-y-2 pt-0.5">
+          <div class="space-y-0.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-bold text-white"><span class="text-indigo-400 mr-1">①</span>${data.exampleEn}</p>
+              <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
+                <i class="fa-solid fa-volume-high mr-1"></i>音声
+              </button>
+            </div>
+            <p class="text-slate-400">${data.exampleJa}</p>
+          </div>
+          <div class="space-y-0.5 pt-1.5 border-t border-slate-800/80">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-bold text-white"><span class="text-indigo-400 mr-1">②</span>${data.exampleEn2}</p>
+              <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx2}')" class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
+                <i class="fa-solid fa-volume-high mr-1"></i>音声
+              </button>
+            </div>
+            <p class="text-slate-400">${data.exampleJa2 || ""}</p>
+          </div>
+        </div>`
+    : `
+        <p class="font-bold text-white">${data.exampleEn}</p>
+        <p class="text-slate-400">${data.exampleJa}</p>`;
+
+  const headerSpeechButtonHtml = hasSecondExample
+    ? ""
+    : `<button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
+              <i class="fa-solid fa-volume-high mr-1"></i>音声
+            </button>`;
+
   return `
     <div class="ai-word-card-root space-y-2 text-[11px] leading-relaxed">
       <div class="p-2.5 rounded-xl bg-[#0e121d] border border-indigo-500/30 space-y-1">
@@ -205,13 +239,10 @@ function buildAiWordCardHtml(data, wordObj = null) {
           <span class="text-[10px] font-black text-indigo-400"><i class="fa-solid fa-quote-left mr-1"></i>入試・英検2級レベル例文</span>
           <div class="flex items-center gap-1.5">
             ${regenButtonHtml}
-            <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
-              <i class="fa-solid fa-volume-high mr-1"></i>音声
-            </button>
+            ${headerSpeechButtonHtml}
           </div>
         </div>
-        <p class="font-bold text-white">${data.exampleEn}</p>
-        <p class="text-slate-400">${data.exampleJa}</p>
+        ${exampleContentHtml}
       </div>
 
       <div class="p-2.5 rounded-xl bg-[#0e121d] border border-slate-800 space-y-0.5">

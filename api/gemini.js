@@ -11,6 +11,8 @@ const WORD_SCHEMA = {
   properties: {
     exampleEn: { type: Type.STRING, description: "大学入試・英検2級レベルの自然な英文（1文）" },
     exampleJa: { type: Type.STRING, description: "例文の自然な日本語訳" },
+    exampleEn2: { type: Type.STRING, description: "1文目とは別の自然な大学入試・英検2級レベルの英文（1文）" },
+    exampleJa2: { type: Type.STRING, description: "2文目の例文の自然な日本語訳" },
     etymology: { type: Type.STRING, description: "語源（接頭辞・語根）またはコアイメージの解説（70〜110字）" },
     nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（120〜170字・具体的な文脈や対象の違いも含めて解説）" },
     collocation: { type: Type.STRING, description: "入試頻出のコロケーション・熟語と意味・短い用例（4〜5個、「・英語表現（日本語訳）」の形式で列挙）" },
@@ -27,7 +29,7 @@ const WORD_SCHEMA = {
       },
     },
   },
-  required: ["exampleEn", "exampleJa", "etymology", "nuance", "collocation", "synonymMeanings"],
+  required: ["exampleEn", "exampleJa", "exampleEn2", "exampleJa2", "etymology", "nuance", "collocation", "synonymMeanings"],
 };
 
 // 2. AI長文生成の返却スキーマ（フロントエンド互換を完全維持）
