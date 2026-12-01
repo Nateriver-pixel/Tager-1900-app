@@ -68,10 +68,15 @@ async function fetchWordAiExplanation(wordObj, forceRefresh = false) {
     }
   }
 
+  const synonyms = Array.isArray(wordObj.synonyms)
+    ? wordObj.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean)
+    : [];
+
   const result = await callGeminiBackend({
     mode: "word",
     word: wordObj.word,
     meaning: wordObj.meaning,
+    synonyms,
   });
 
   aiWordMemoryCache[key] = result;
@@ -103,7 +108,11 @@ async function regenerateWordAiExplanation(wordNo, btnEl) {
 
   try {
     const newData = await fetchWordAiExplanation(wordObj, true);
-    cardContainer.outerHTML = buildAiWordCardHtml(newData, wordObj);
+    if (cardContainer.closest("#quiz-ai-side-slot") || cardContainer.closest("#quiz-ai-mobile-box")) {
+      renderSynonymsPanels(wordObj);
+    } else {
+      cardContainer.outerHTML = buildAiWordCardHtml(newData, wordObj);
+    }
   } catch (e) {
     alert(e.message || "再生成に失敗しました。");
     btnEl.disabled = false;
@@ -1970,10 +1979,27 @@ function showFeedbackAndSynonyms(word, isCorrect, correctDisplay, earnedPt, ptDe
 // 類義語・関連語パネル
 function extractRelatedWords(word) {
   const items = [];
+  const cachedAi = aiWordMemoryCache[String(word.no)];
+  const synonymMeaningMap = {};
+  if (Array.isArray(cachedAi?.synonymMeanings)) {
+    cachedAi.synonymMeanings.forEach((item) => {
+      if (item?.word && item?.meaning) {
+        synonymMeaningMap[String(item.word).trim().toLowerCase()] = item.meaning;
+      }
+    });
+  }
+
   if (Array.isArray(word.synonyms) && word.synonyms.length > 0) {
     word.synonyms.forEach((s) => {
-      if (typeof s === "string" && s.trim()) items.push({ word: s.trim(), meaning: "類義語", tag: "類義" });
-      else if (s && s.word) items.push({ word: s.word, meaning: s.meaning || "類義語", tag: "類義" });
+      if (typeof s === "string" && s.trim()) {
+        const wText = s.trim();
+        const aiMeaning = synonymMeaningMap[wText.toLowerCase()];
+        items.push({ word: wText, meaning: aiMeaning || "類義語", tag: aiMeaning ? "AI補填" : "類義" });
+      } else if (s && s.word) {
+        const wText = String(s.word).trim();
+        const aiMeaning = synonymMeaningMap[wText.toLowerCase()];
+        items.push({ word: wText, meaning: aiMeaning || s.meaning || "類義語", tag: aiMeaning ? "AI補填" : "類義" });
+      }
     });
   }
   if (items.length < 3) {
@@ -2004,7 +2030,7 @@ function renderSynonymsPanels(word) {
 
   const cachedAi = aiWordMemoryCache[String(word.no)];
   const aiSlotHtml = cachedAi
-    ? `<div id="quiz-ai-side-slot" class="pt-1">${buildAiWordCardHtml(cachedAi)}</div>`
+    ? `<div id="quiz-ai-side-slot" class="pt-1">${buildAiWordCardHtml(cachedAi, word)}</div>`
     : `<div id="quiz-ai-side-slot" class="pt-1">
          <button type="button" onclick="triggerQuizAiExplanation()" class="w-full py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-300 font-black text-[11px] flex items-center justify-center gap-1.5 cursor-pointer">
            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>AIで例文・語源を解説</span>
@@ -2090,13 +2116,8 @@ async function triggerQuizAiExplanation() {
   }
 
   try {
-    const data = await fetchWordAiExplanation(word);
-    const cardHtml = buildAiWordCardHtml(data);
-    if (sideSlot) sideSlot.innerHTML = cardHtml;
-    if (mobileBox && !isDesktopWideActive()) {
-      mobileBox.innerHTML = cardHtml;
-      mobileBox.classList.remove("hidden");
-    }
+    await fetchWordAiExplanation(word);
+    renderSynonymsPanels(word);
   } catch (e) {
     const errHtml = `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-[11px] font-bold text-rose-300">${e.message}</div>`;
     if (sideSlot) sideSlot.innerHTML = errHtml;
@@ -2339,6 +2360,55 @@ async function generateAiPassage(lengthType = "mini") {
 
     const safeSpeechText = (data.passageEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
+    const sentenceGuidesHtml =
+      Array.isArray(data.sentenceGuides) && data.sentenceGuides.length > 0
+        ? `
+      <details class="rounded-2xl bg-[#181d2c] border border-indigo-500/30 p-3">
+        <summary class="text-xs font-black text-indigo-300 cursor-pointer select-none">
+          <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>1文ごとの精読・スラッシュリーディング（タップで開閉）
+        </summary>
+        <div class="mt-2.5 space-y-2.5">
+          ${data.sentenceGuides
+            .map(
+              (sg, idx) => `
+            <div class="p-2.5 rounded-xl bg-[#0e121d] border border-slate-800 space-y-1">
+              <div class="text-[10px] font-black text-indigo-400">第${idx + 1}文</div>
+              <p class="text-xs font-bold text-white leading-relaxed">${sg.enSlash || ""}</p>
+              <p class="text-[11px] font-bold text-amber-300/90 leading-relaxed"><i class="fa-solid fa-diagram-project mr-1 text-[10px]"></i>${sg.structure || ""}</p>
+              <p class="text-[11px] font-bold text-slate-300 leading-relaxed">${sg.ja || ""}</p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </details>
+    `
+        : "";
+
+    const keyExpressionsHtml =
+      Array.isArray(data.keyExpressions) && data.keyExpressions.length > 0
+        ? `
+      <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-2">
+        <div class="text-[10px] font-black text-sky-400"><i class="fa-solid fa-bookmark mr-1"></i>重要構文・表現ピックアップ</div>
+        <div class="space-y-1.5">
+          ${data.keyExpressions
+            .map(
+              (ke) => `
+            <div class="p-2 rounded-xl bg-[#0e121d] border border-slate-800/80 space-y-0.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-1">
+                <span class="text-xs font-black text-white">${ke.expr || ""}</span>
+                <span class="text-[11px] font-bold text-emerald-400">${ke.meaning || ""}</span>
+              </div>
+              <p class="text-[11px] font-bold text-slate-400 leading-relaxed">${ke.note || ""}</p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+        : "";
+
     bodyEl.innerHTML = `
       <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-2">
         <div class="flex items-center justify-between gap-2">
@@ -2349,6 +2419,10 @@ async function generateAiPassage(lengthType = "mini") {
         </div>
         <p class="text-xs sm:text-sm font-bold text-white leading-relaxed tracking-wide">${highlightedEn}</p>
       </div>
+
+      ${sentenceGuidesHtml}
+
+      ${keyExpressionsHtml}
 
       <details class="rounded-2xl bg-[#181d2c] border border-slate-800 p-3">
         <summary class="text-xs font-black text-emerald-400 cursor-pointer select-none">
