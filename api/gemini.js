@@ -2,23 +2,26 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-// 1. 単語深掘り解説の返却スキーマ
+// 共通のシステム指示（プロンプトの重複を削り入力トークンを節約）
+const SYSTEM_INSTRUCTION = "日本の難関大学受験・英検2級指導のプロ英語講師として、受験生が記憶に定着し精読力が身につく実践的かつ簡潔なJSONデータのみを出力してください。";
+
+// 1. 単語深掘り解説の返却スキーマ（フロントエンド互換を完全維持）
 const WORD_SCHEMA = {
   type: Type.OBJECT,
   properties: {
     exampleEn: { type: Type.STRING, description: "大学入試・英検2級レベルの自然な英文（1文）" },
     exampleJa: { type: Type.STRING, description: "例文の自然な日本語訳" },
-    etymology: { type: Type.STRING, description: "語源（接頭辞・語根）またはコアイメージの分かりやすい解説（80〜120字）" },
-    nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（80〜120字）" },
+    etymology: { type: Type.STRING, description: "語源（接頭辞・語根）またはコアイメージの解説（70〜110字）" },
+    nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（70〜110字）" },
     collocation: { type: Type.STRING, description: "入試頻出のコロケーション・熟語と意味（2〜3個）" },
     synonymMeanings: {
       type: Type.ARRAY,
-      description: "指定された類義語リストそれぞれの少し詳しい日本語訳とニュアンス補足（指定がない場合は空配列）",
+      description: "指定された類義語リストの日本語解説（指定なしなら空配列）",
       items: {
         type: Type.OBJECT,
         properties: {
           word: { type: Type.STRING, description: "類義語の英単語（入力そのまま）" },
-          meaning: { type: Type.STRING, description: "主な意味に加え、ニュアンスや使われる文脈がわかる少し詳しい日本語解説（20〜45字程度）" },
+          meaning: { type: Type.STRING, description: "主な意味とニュアンス・文脈の補足（20〜40字）" },
         },
         required: ["word", "meaning"],
       },
@@ -27,14 +30,14 @@ const WORD_SCHEMA = {
   required: ["exampleEn", "exampleJa", "etymology", "nuance", "collocation", "synonymMeanings"],
 };
 
-// 2. AI長文生成の返却スキーマ
+// 2. AI長文生成の返却スキーマ（フロントエンド互換を完全維持）
 const PASSAGE_SCHEMA = {
   type: Type.OBJECT,
   properties: {
     title: { type: Type.STRING, description: "長文の内容を表す簡潔な英語タイトル" },
     passageEn: { type: Type.STRING, description: "指定単語をすべて自然に組み込んだ大学入試レベルの英語長文" },
     passageJa: { type: Type.STRING, description: "英語長文の自然な日本語全訳" },
-    grammarPoint: { type: Type.STRING, description: "長文全体の重要構文や文脈読解のポイント解説（100〜150字）" },
+    grammarPoint: { type: Type.STRING, description: "長文全体の重要構文や文脈読解のポイント（90〜140字）" },
     sentenceGuides: {
       type: Type.ARRAY,
       description: "長文内のすべての文についての1文ずつの精読・構文解釈ガイド",
@@ -42,7 +45,7 @@ const PASSAGE_SCHEMA = {
         type: Type.OBJECT,
         properties: {
           enSlash: { type: Type.STRING, description: "意味のまとまりごとにスラッシュ（/）で区切った英文" },
-          structure: { type: Type.STRING, description: "SVOC・修飾関係・関係詞・分詞構文など、この文の文法・構文・解釈のポイント（30〜80字）" },
+          structure: { type: Type.STRING, description: "SVOC・修飾関係・関係詞・分詞構文などの構文ポイント（30〜70字）" },
           ja: { type: Type.STRING, description: "この文の自然な日本語訳" },
         },
         required: ["enSlash", "structure", "ja"],
@@ -50,13 +53,13 @@ const PASSAGE_SCHEMA = {
     },
     keyExpressions: {
       type: Type.ARRAY,
-      description: "長文内で使われている大学入試レベルの重要構文・熟語・文法表現（2〜4個）",
+      description: "長文内の大学入試レベルの重要構文・熟語・文法表現（2〜4個）",
       items: {
         type: Type.OBJECT,
         properties: {
-          expr: { type: Type.STRING, description: "長文中の重要構文・熟語・文法表現" },
-          meaning: { type: Type.STRING, description: "その日本語の意味" },
-          note: { type: Type.STRING, description: "入試で問われやすいポイントや用法の解説（25〜60字）" },
+          expr: { type: Type.STRING, description: "重要構文・熟語・文法表現" },
+          meaning: { type: Type.STRING, description: "日本語の意味" },
+          note: { type: Type.STRING, description: "入試で問われるポイントや用法（25〜55字）" },
         },
         required: ["expr", "meaning", "note"],
       },
@@ -65,63 +68,78 @@ const PASSAGE_SCHEMA = {
   required: ["title", "passageEn", "passageJa", "grammarPoint", "sentenceGuides", "keyExpressions"],
 };
 
-function buildPromptAndSchema(body) {
+/**
+ * モードに応じたプロンプト・スキーマ・最適戦略を構築する
+ */
+function buildRequestConfig(body) {
   const mode = body.mode || "word";
 
   if (mode === "passage") {
-    const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}（${w.meaning}）`).join("、") : "";
-    const targetLength =
-      body.length === "mini" || body.length === "short"
-        ? "80〜110語"
-        : body.length === "long"
-          ? "180〜220語"
-          : "130〜160語";
+    const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning})`).join("、") : "";
+    const targetLength = body.length === "mini" || body.length === "short" ? "80〜110語" : body.length === "long" ? "180〜220語" : "130〜160語";
 
     return {
-      prompt: `あなたは日本の難関大学受験・英検2級指導のプロ英語講師です。
-次のターゲット英単語をすべて自然な文脈で組み込み、${targetLength}の知的で読み応えのある英語長文（評論文・科学・社会テーマ）を作成してください。
-さらに、受験生が英語のまま構文を理解し精読力を身につけられるよう、長文のすべての文について1文ずつスラッシュ区切り英文・構文解説・訳（sentenceGuides）を作成し、長文中の重要構文・熟語（keyExpressions）も2〜4個ピックアップしてください。
-【必須使用単語】${wordList}`,
+      prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の知的で読み応えのある英語長文（評論・科学・社会）を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n【必須単語】${wordList}`,
       schema: PASSAGE_SCHEMA,
-      primaryTimeoutMs: 12000,
-      fallbackTimeoutMs: 9000,
-      maxOutputTokens: 3200,
+      maxOutputTokens: 2800,
+      thinkingLevel: "low", // 速度と消費抑制を最優先（より自然な長文にしたい場合は "medium" に変更可）
+      // 長文は品質重視で 3.8-flash → 3.5-flash-lite → 3.6-flash の順に試行
+      strategies: [
+        { model: "gemini-3.8-flash", timeoutMs: 14000 },
+        { model: "gemini-3.5-flash-lite", timeoutMs: 11000 },
+        { model: "gemini-3.6-flash", timeoutMs: 11000 },
+      ],
     };
   }
 
-  const synonymsList = Array.isArray(body.synonyms)
-    ? body.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean)
-    : [];
+  // 単語解説モード（word）
+  const synonymsList = Array.isArray(body.synonyms) ? body.synonyms.map((s) => (typeof s === "string" ? s.trim() : s?.word || "")).filter(Boolean) : [];
+
   const synonymInstruction =
     synonymsList.length > 0
-      ? `\nまた、以下の類義語それぞれについて、単なる1語の訳にとどめず、主な意味・ニュアンスや元の単語との使い分け・使われる文脈がわかるように少し詳しく日本語で解説し、synonymMeanings に返してください。\n【類義語リスト】${synonymsList.join(", ")}`
-      : `\n類義語リストの指定はないため、synonymMeanings は空配列 [] を返してください。`;
+      ? `\n類義語リスト [${synonymsList.join(", ")}] の各語について、意味・ニュアンス・使い分けを synonymMeanings に出力してください。`
+      : `\nsynonymMeanings は空配列 [] を返してください。`;
 
   return {
-    prompt: `あなたは日本の難関大学受験・英検2級指導のプロ英語講師です。
-英単語「${body.word}」（主な意味：${body.meaning}）について、受験生が記憶に定着しやすい実践的な解説を作成してください。${synonymInstruction}`,
+    prompt: `英単語「${body.word}」（意味：${body.meaning}）の解説を作成してください。${synonymInstruction}`,
     schema: WORD_SCHEMA,
-    primaryTimeoutMs: 7000,
-    fallbackTimeoutMs: 5500,
-    maxOutputTokens: 1800,
+    maxOutputTokens: 1200, // 単語解説に十分な上限へ絞り無駄をカット
+    thinkingLevel: "low", // 思考トークンを最小化し0.8〜1.5秒で即答させる
+    // 単語解説は1日500回枠の Flash Lite を最優先にして上限枯渇を防止
+    strategies: [
+      { model: "gemini-3.5-flash-lite", timeoutMs: 6500 },
+      { model: "gemini-3.8-flash", timeoutMs: 6500 },
+      { model: "gemini-3.6-flash", timeoutMs: 6500 },
+    ],
   };
 }
 
-async function generateStructured(prompt, schema, { model, timeoutMs, maxOutputTokens = 1800 }) {
+/**
+ * Gemini API への構造化リクエスト実行
+ */
+async function generateStructured(prompt, schema, { model, timeoutMs, maxOutputTokens, thinkingLevel }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
+    const config = {
+      abortSignal: controller.signal,
+      systemInstruction: SYSTEM_INSTRUCTION,
+      responseMimeType: "application/json",
+      responseSchema: schema,
+      temperature: 0.5,
+      maxOutputTokens,
+    };
+
+    // Flash-Lite 以外（または対応モデル）では思考レベルを明示して思考トークン浪費・タイムアウトを防ぐ
+    if (!model.includes("lite")) {
+      config.thinkingConfig = { thinkingLevel };
+    }
+
     const response = await ai.models.generateContent({
       model,
       contents: prompt,
-      config: {
-        abortSignal: controller.signal,
-        responseMimeType: "application/json",
-        responseSchema: schema,
-        temperature: 0.6,
-        maxOutputTokens,
-      },
+      config,
     });
 
     const raw = (response.text || "")
@@ -167,22 +185,26 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "長文生成用の単語リストが空です。" });
     }
 
-    const { prompt, schema, primaryTimeoutMs, fallbackTimeoutMs, maxOutputTokens } = buildPromptAndSchema(body);
-
-    const strategies = [
-      { model: "gemini-3.5-flash", timeoutMs: primaryTimeoutMs, maxOutputTokens },
-      { model: "gemini-3.5-flash-lite", timeoutMs: fallbackTimeoutMs, maxOutputTokens },
-    ];
+    const { prompt, schema, maxOutputTokens, thinkingLevel, strategies } = buildRequestConfig(body);
 
     let parsedData = null;
     let lastError = null;
 
     for (const strategy of strategies) {
       try {
-        parsedData = await generateStructured(prompt, schema, strategy);
+        parsedData = await generateStructured(prompt, schema, {
+          ...strategy,
+          maxOutputTokens,
+          thinkingLevel,
+        });
         if (parsedData) break;
       } catch (err) {
         lastError = err;
+        const errMsg = err?.message || String(err);
+        // 400（不正リクエスト）や401/403（認証・APIキー不備）は別モデルでも失敗するため即中断して無駄打ちを防ぐ
+        if (errMsg.includes("400") || errMsg.includes("401") || errMsg.includes("403")) {
+          break;
+        }
       }
     }
 
