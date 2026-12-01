@@ -15353,18 +15353,21 @@ async function callGeminiBackend(payload) {
   return data;
 }
 
-async function fetchWordAiExplanation(wordObj) {
+async function fetchWordAiExplanation(wordObj, forceRefresh = false) {
   const key = String(wordObj.no);
-  if (aiWordMemoryCache[key]) return aiWordMemoryCache[key];
 
-  if (db) {
-    try {
-      const doc = await db.collection("word_ai_cache").doc(key).get();
-      if (doc.exists && doc.data()?.exampleEn) {
-        aiWordMemoryCache[key] = doc.data();
-        return aiWordMemoryCache[key];
-      }
-    } catch {}
+  if (!forceRefresh) {
+    if (aiWordMemoryCache[key]) return aiWordMemoryCache[key];
+
+    if (db) {
+      try {
+        const doc = await db.collection("word_ai_cache").doc(key).get();
+        if (doc.exists && doc.data()?.exampleEn) {
+          aiWordMemoryCache[key] = doc.data();
+          return aiWordMemoryCache[key];
+        }
+      } catch {}
+    }
   }
 
   const result = await callGeminiBackend({
@@ -15389,16 +15392,48 @@ async function fetchWordAiExplanation(wordObj) {
   return result;
 }
 
-function buildAiWordCardHtml(data) {
+async function regenerateWordAiExplanation(wordNo, btnEl) {
+  const wordObj = getAllWords().find((w) => Number(w.no) === Number(wordNo));
+  if (!wordObj) return;
+
+  const cardContainer = btnEl.closest(".ai-word-card-root");
+  if (!cardContainer) return;
+
+  const originalHtml = btnEl.innerHTML;
+  btnEl.disabled = true;
+  btnEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i>生成中...`;
+
+  try {
+    const newData = await fetchWordAiExplanation(wordObj, true);
+    cardContainer.outerHTML = buildAiWordCardHtml(newData, wordObj);
+  } catch (e) {
+    alert(e.message || "再生成に失敗しました。");
+    btnEl.disabled = false;
+    btnEl.innerHTML = originalHtml;
+  }
+}
+
+function buildAiWordCardHtml(data, wordObj = null) {
   const safeEx = (data.exampleEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  const wordNo = wordObj ? wordObj.no : "";
+
+  const regenButtonHtml = wordNo
+    ? `<button type="button" onclick="event.stopPropagation(); regenerateWordAiExplanation(${wordNo}, this)" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-black cursor-pointer transition">
+        <i class="fa-solid fa-rotate-right mr-1"></i>再生成
+      </button>`
+    : "";
+
   return `
-    <div class="space-y-2 text-[11px] leading-relaxed">
+    <div class="ai-word-card-root space-y-2 text-[11px] leading-relaxed">
       <div class="p-2.5 rounded-xl bg-[#0e121d] border border-indigo-500/30 space-y-1">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] font-black text-indigo-400"><i class="fa-solid fa-quote-left mr-1"></i>入試・英検2級レベル例文</span>
-          <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
-            <i class="fa-solid fa-volume-high mr-1"></i>音声
-          </button>
+          <div class="flex items-center gap-1.5">
+            ${regenButtonHtml}
+            <button type="button" onclick="event.stopPropagation(); playSpeech('${safeEx}')" class="px-2 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black cursor-pointer">
+              <i class="fa-solid fa-volume-high mr-1"></i>音声
+            </button>
+          </div>
         </div>
         <p class="font-bold text-white">${data.exampleEn}</p>
         <p class="text-slate-400">${data.exampleJa}</p>
@@ -17280,7 +17315,7 @@ function renderSynonymsPanels(word) {
 
   if (mobileAiBox) {
     if (cachedAi && !isDesktopWideActive()) {
-      mobileAiBox.innerHTML = buildAiWordCardHtml(cachedAi);
+      mobileAiBox.innerHTML = buildAiWordCardHtml(cachedAi, word);
       mobileAiBox.classList.remove("hidden");
     } else {
       mobileAiBox.classList.add("hidden");
@@ -17819,7 +17854,7 @@ function openWordDetailModal(no) {
 
   const cachedAi = aiWordMemoryCache[String(word.no)];
   const aiAreaHtml = cachedAi
-    ? `<div id="modal-ai-explain-area" class="mt-3 text-left">${buildAiWordCardHtml(cachedAi)}</div>`
+    ? `<div id="modal-ai-explain-area" class="mt-3 text-left">${buildAiWordCardHtml(cachedAi, word)}</div>`
     : `<div id="modal-ai-explain-area" class="mt-3">
          <button type="button" onclick="triggerModalAiExplanation(${word.no})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
            <i class="fa-solid fa-wand-magic-sparkles"></i><span>AIで例文・語源を深掘り解説</span>
@@ -17849,7 +17884,7 @@ async function triggerModalAiExplanation(no) {
   area.innerHTML = `<div class="p-3 rounded-xl bg-[#181d2c] border border-indigo-500/30 text-center text-xs font-bold text-indigo-300"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Geminiが解説を生成中...</div>`;
   try {
     const data = await fetchWordAiExplanation(word);
-    area.innerHTML = `<div class="text-left">${buildAiWordCardHtml(data)}</div>`;
+    area.innerHTML = `<div class="text-left">${buildAiWordCardHtml(data, word)}</div>`;
   } catch (e) {
     area.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs font-bold text-rose-300">${e.message}</div>`;
   }
