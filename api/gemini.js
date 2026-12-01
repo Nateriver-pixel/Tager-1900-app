@@ -24,12 +24,10 @@ async function generateBalanced(prompt, { model, thinkingBudget, timeoutMs }) {
 }
 
 export default async function handler(req, res) {
-  // GitHub Pages や外部オリジンからのアクセスを許可（CORS対策）
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 
-  // ブラウザの事前確認（プリフライトリクエスト）に即座に 200 を返す
   if (req.method === "OPTIONS") {
     return res.status(200).end();
   }
@@ -45,8 +43,18 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "ログインが必要です。" });
     }
 
-    const { prompt } = req.body || {};
+    // 文字列で送られてきた場合もオブジェクトの場合もすべて吸収
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    const prompt =
+      body.prompt ||
+      body.message ||
+      body.query ||
+      body.text ||
+      body.contents ||
+      (body.word ? `英単語「${body.word}」のコアイメージ、語源、入試レベルの例文と和訳、類義語とのニュアンスの違いを簡潔に解説してください。` : "");
+
     if (!prompt) {
+      console.error("Received empty body:", body);
       return res.status(400).json({ error: "プロンプトが空です。" });
     }
 
@@ -71,7 +79,8 @@ export default async function handler(req, res) {
       throw lastError || new Error("Empty response");
     }
 
-    return res.status(200).json({ text });
+    // フロントエンド側が text / result / reply のどれを期待していても返せるようにする
+    return res.status(200).json({ text, result: text, reply: text });
   } catch (error) {
     console.error("Gemini API Error:", error);
     return res.status(500).json({
