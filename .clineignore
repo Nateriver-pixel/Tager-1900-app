@@ -1,0 +1,20 @@
+# System & Dependencies
+/.git/
+/node_modules/
+/package-lock.json
+
+# Build Artifacts & Deploy Scripts
+/gas/
+/build-gas.cjs
+/sync.cjs
+
+# Large Static Data (コメントアウトで解除可能)
+/words.js
+
+# Secrets & Tool Configs
+.env
+.env.*
+/.vercel/
+/.firebase/
+/.vscode/
+/.clasp.json

@@ -17804,10 +17804,14 @@ function finishQuiz() {
 
 function openAiPassageModal(source = "session") {
   let targets = [];
+  let isRandomFallback = false;
   if (source === "session" && session.sessionMistakes.length > 0) {
     targets = session.sessionMistakes.slice(0, 5);
   } else {
     const weak = getFilteredReviewWords("all_weak", 1, 1500);
+    if (weak.length === 0) {
+      isRandomFallback = true;
+    }
     const pool = weak.length > 0 ? weak : getAllWords();
     targets = shuffleArray(pool).slice(0, 5);
   }
@@ -17820,7 +17824,11 @@ function openAiPassageModal(source = "session") {
   aiPassageTargetWords = targets;
   const chipsEl = document.getElementById("ai-passage-target-chips");
   if (chipsEl) {
-    chipsEl.innerHTML = targets.map((w) => `<span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">${w.word}</span>`).join("");
+    let html = targets.map((w) => `<span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">${w.word}</span>`).join("");
+    if (isRandomFallback) {
+      html += `<div class="text-[10px] text-slate-400 mt-1 w-full">※現在苦手単語が0件のため、全範囲からランダムに5語選出しました</div>`;
+    }
+    chipsEl.innerHTML = html;
   }
 
   document.getElementById("ai-passage-modal")?.classList.remove("hidden");
