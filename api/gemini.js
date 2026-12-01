@@ -12,8 +12,8 @@ const WORD_SCHEMA = {
     exampleEn: { type: Type.STRING, description: "大学入試・英検2級レベルの自然な英文（1文）" },
     exampleJa: { type: Type.STRING, description: "例文の自然な日本語訳" },
     etymology: { type: Type.STRING, description: "語源（接頭辞・語根）またはコアイメージの解説（70〜110字）" },
-    nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（70〜110字）" },
-    collocation: { type: Type.STRING, description: "入試頻出のコロケーション・熟語と意味（2〜3個）" },
+    nuance: { type: Type.STRING, description: "代表的な類義語とのニュアンス・使い分け（120〜170字・具体的な文脈や対象の違いも含めて解説）" },
+    collocation: { type: Type.STRING, description: "入試頻出のコロケーション・熟語と意味・短い用例（4〜5個、「・英語表現（日本語訳）」の形式で列挙）" },
     synonymMeanings: {
       type: Type.ARRAY,
       description: "指定された類義語リストの日本語解説（指定なしなら空配列）",
@@ -82,8 +82,7 @@ function buildRequestConfig(body) {
       prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の知的で読み応えのある英語長文（評論・科学・社会）を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n【必須単語】${wordList}`,
       schema: PASSAGE_SCHEMA,
       maxOutputTokens: 2800,
-      thinkingLevel: "low", // 速度と消費抑制を最優先（より自然な長文にしたい場合は "medium" に変更可）
-      // 長文は品質重視で 3.8-flash → 3.5-flash-lite → 3.6-flash の順に試行
+      thinkingLevel: "low",
       strategies: [
         { model: "gemini-3.8-flash", timeoutMs: 14000 },
         { model: "gemini-3.5-flash-lite", timeoutMs: 11000 },
@@ -103,13 +102,12 @@ function buildRequestConfig(body) {
   return {
     prompt: `英単語「${body.word}」（意味：${body.meaning}）の解説を作成してください。${synonymInstruction}`,
     schema: WORD_SCHEMA,
-    maxOutputTokens: 1200, // 単語解説に十分な上限へ絞り無駄をカット
-    thinkingLevel: "low", // 思考トークンを最小化し0.8〜1.5秒で即答させる
-    // 単語解説は1日500回枠の Flash Lite を最優先にして上限枯渇を防止
+    maxOutputTokens: 1600,
+    thinkingLevel: "low",
     strategies: [
-      { model: "gemini-3.5-flash-lite", timeoutMs: 6500 },
-      { model: "gemini-3.8-flash", timeoutMs: 6500 },
-      { model: "gemini-3.6-flash", timeoutMs: 6500 },
+      { model: "gemini-3.5-flash-lite", timeoutMs: 8500 },
+      { model: "gemini-3.8-flash", timeoutMs: 8500 },
+      { model: "gemini-3.6-flash", timeoutMs: 8500 },
     ],
   };
 }
@@ -131,7 +129,6 @@ async function generateStructured(prompt, schema, { model, timeoutMs, maxOutputT
       maxOutputTokens,
     };
 
-    // Flash-Lite 以外（または対応モデル）では思考レベルを明示して思考トークン浪費・タイムアウトを防ぐ
     if (!model.includes("lite")) {
       config.thinkingConfig = { thinkingLevel };
     }
@@ -177,7 +174,17 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "ログインが必要です。" });
     }
 
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    let body = {};
+    if (typeof req.body === "string") {
+      try {
+        body = JSON.parse(req.body);
+      } catch {
+        return res.status(400).json({ error: "リクエスト形式（JSON）が不正です。" });
+      }
+    } else if (req.body && typeof req.body === "object") {
+      body = req.body;
+    }
+
     if (body.mode === "word" && !body.word) {
       return res.status(400).json({ error: "単語が指定されていません。" });
     }
@@ -201,7 +208,6 @@ export default async function handler(req, res) {
       } catch (err) {
         lastError = err;
         const errMsg = err?.message || String(err);
-        // 400（不正リクエスト）や401/403（認証・APIキー不備）は別モデルでも失敗するため即中断して無駄打ちを防ぐ
         if (errMsg.includes("400") || errMsg.includes("401") || errMsg.includes("403")) {
           break;
         }
