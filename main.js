@@ -1168,6 +1168,8 @@ function hideAllOverlays() {
   if (pauseOverlay) pauseOverlay.style.display = "none";
   const quitModal = document.getElementById("quit-modal");
   if (quitModal) quitModal.style.display = "none";
+  const fcPauseOverlay = document.getElementById("fc-pause-overlay");
+  if (fcPauseOverlay) fcPauseOverlay.style.display = "none";
 }
 
 function clearAutoNextTimers() {
@@ -3934,17 +3936,44 @@ function flipFlashcard() {
 }
 
 function toggleFlashcardPause() {
-  if (!flashcardSession.active || flashcardSession.isFlipped) return;
-  flashcardSession.paused = !flashcardSession.paused;
-
-  const pauseBtn = document.querySelector("#flashcard-screen button[onclick='toggleFlashcardPause()']");
-  if (pauseBtn) {
-    pauseBtn.innerHTML = flashcardSession.paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
-  }
-
+  if (!flashcardSession.active) return;
+  const overlay = document.getElementById("fc-pause-overlay");
   if (!flashcardSession.paused) {
-    flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
-    startFlashcardTimer();
+    flashcardSession.paused = true;
+    clearFlashcardTimer();
+    if (overlay) overlay.style.display = "flex";
+  } else {
+    flashcardSession.paused = false;
+    if (overlay) overlay.style.display = "none";
+    if (!flashcardSession.isFlipped) {
+      flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
+      startFlashcardTimer();
+    }
+  }
+}
+
+function openFlashcardQuitModal() {
+  if (!flashcardSession.active) return;
+  flashcardSession.paused = true;
+  clearFlashcardTimer();
+  const overlay = document.getElementById("fc-pause-overlay");
+  if (overlay) overlay.style.display = "flex";
+}
+
+function forceFlashcardQuit(dest) {
+  clearFlashcardTimer();
+  flashcardSession.active = false;
+  flashcardSession.paused = false;
+  const overlay = document.getElementById("fc-pause-overlay");
+  if (overlay) overlay.style.display = "none";
+
+  document.getElementById("flashcard-screen")?.classList.add("hidden");
+
+  if (dest === "config") {
+    document.getElementById("dashboard-screen")?.classList.remove("hidden");
+    openFlashcardStartModal();
+  } else {
+    showStartScreen();
   }
 }
 

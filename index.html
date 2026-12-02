@@ -1073,16 +1073,63 @@
         <!-- 6. フラッシュカード実行画面 -->
         <!-- ==================================================================== -->
         <section id="flashcard-screen" class="hidden relative space-y-4">
+          <!-- フラッシュカード用一時停止オーバーレイ -->
+          <div id="fc-pause-overlay" style="display: none" class="fixed inset-0 z-40 bg-[#0b0e17]/95 backdrop-blur-md flex-col items-center justify-center p-6">
+            <div class="w-full max-w-xs bg-[#121622] border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+              <div class="w-14 h-14 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-pause"></i>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-black text-lg text-white">一時停止中</h3>
+                <p class="text-xs font-bold text-slate-400">タイマーは一時停止されています</p>
+              </div>
+              <div class="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onclick="toggleFlashcardPause()"
+                  class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                >
+                  <i class="fa-solid fa-play text-xs"></i>
+                  <span>フラッシュカードを再開する</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceFlashcardQuit('config')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-sliders text-slate-400"></i>
+                  <span>出題設定に戻る</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceFlashcardQuit('home')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-house text-slate-400"></i>
+                  <span>ホームに戻る</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="flex items-center justify-between">
-            <button type="button" onclick="quitFlashcardSession()" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer">
-              <i class="fa-solid fa-arrow-left"></i> 中断してホームへ
+            <button
+              type="button"
+              onclick="toggleFlashcardPause()"
+              class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
             </button>
             <div class="flex items-center gap-2">
               <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
               <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
             </div>
-            <button type="button" onclick="toggleFlashcardPause()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs cursor-pointer">
-              <i class="fa-solid fa-pause"></i>
+            <button
+              type="button"
+              onclick="openFlashcardQuitModal()"
+              class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark text-xs"></i><span>終了</span>
             </button>
           </div>
 
