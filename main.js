@@ -1168,6 +1168,7 @@ function openConfigScreen(isFc = false) {
   applyDeviceViewUI();
   document.getElementById("config-screen")?.classList.remove("hidden");
   updateOrderUI();
+  renderDifficultyButtons();
 
   // フラッシュカード経由の場合は出題範囲と出題数以外をロック
   const configScreen = document.getElementById("config-screen");
@@ -1369,7 +1370,7 @@ function renderDifficultyButtons() {
 
     el.innerHTML = Object.values(DIFFICULTIES)
       .map((d) => {
-        const isSel = d.id === selectedDiff;
+        const isSel = !isFlashcardPending && d.id === selectedDiff;
         const cls = isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
         return `
           <button type="button" onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
@@ -1382,7 +1383,7 @@ function renderDifficultyButtons() {
 
     const descEl = document.getElementById(context === "review" ? "review-diff-desc" : "home-diff-desc");
     if (descEl && DIFFICULTIES[selectedDiff]) {
-      descEl.textContent = DIFFICULTIES[selectedDiff].desc;
+      descEl.textContent = isFlashcardPending ? "フラッシュカードモード（制限時間3.0秒固定）" : DIFFICULTIES[selectedDiff].desc;
     }
   });
 }
