@@ -5,11 +5,26 @@
 
 # Build Artifacts & Deploy Scripts
 /gas/
+/dist/
+/build/
 /build-gas.cjs
 /sync.cjs
+*.min.js
+*.map
 
 # Large Static Data (コメントアウトで解除可能)
 /words.js
+*.json
+!package.json
+
+# Media & Assets (画像トークン消費防止)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+*.ico
+*.mp3
 
 # Secrets & Tool Configs
 .env

@@ -490,92 +490,6 @@ select {
                 <div class="text-[10px] font-bold text-slate-400">今週の獲得pt</div>
                 <strong id="weekly-score-display" class="text-xs font-black text-indigo-400">0 pt</strong>
               </div>
-              <div class="col-span-3 pt-1 space-y-2">
-                <!-- AI長文生成・学習 統合コントロールパネル -->
-                <div class="rounded-xl bg-white dark:bg-[#121622] border border-indigo-500/30 p-3 space-y-3 text-left">
-                  <div class="flex items-center justify-between text-xs font-black text-indigo-400 dark:text-indigo-300">
-                    <span class="flex items-center gap-1.5">
-                      <i class="fa-solid fa-wand-magic-sparkles"></i>
-                      <span>AI長文生成・学習（コロケーション対応）</span>
-                    </span>
-                  </div>
-
-                  <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-400 block">生成モード選択</label>
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        id="home-ai-mode-btn-weak"
-                        onclick="setHomeAiMode('weak')"
-                        class="py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
-                      >
-                        <i class="fa-solid fa-fire text-[10px]"></i><span>苦手単語から</span>
-                      </button>
-                      <button
-                        type="button"
-                        id="home-ai-mode-btn-range"
-                        onclick="setHomeAiMode('range')"
-                        class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
-                      >
-                        <i class="fa-solid fa-list-ol text-[10px]"></i><span>範囲・単語数指定</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- モードB専用設定パネル -->
-                  <div id="home-ai-range-config-box" class="hidden space-y-2.5 pt-1 border-t border-slate-200 dark:border-slate-800">
-                    <div class="space-y-1">
-                      <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
-                        <span>出題範囲 (単語No.)</span>
-                        <span class="text-slate-400">1 〜 1900</span>
-                      </label>
-                      <div class="flex items-center gap-2">
-                        <input
-                          type="number"
-                          id="home-ai-range-start"
-                          value="1"
-                          min="1"
-                          max="1900"
-                          class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
-                        />
-                        <span class="font-black text-slate-400">〜</span>
-                        <input
-                          type="number"
-                          id="home-ai-range-end"
-                          value="200"
-                          min="1"
-                          max="1900"
-                          class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
-                        />
-                      </div>
-                    </div>
-
-                    <div class="space-y-1">
-                      <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
-                        <span>抽出単語数 (5〜20語)</span>
-                        <span class="text-slate-400 font-bold">デフォルト: 10語</span>
-                      </label>
-                      <input
-                        type="number"
-                        id="home-ai-range-count"
-                        value="10"
-                        min="5"
-                        max="20"
-                        class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onclick="submitHomeAiPassageGeneration()"
-                    class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-                    <span>AI長文生成を実行する</span>
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -693,58 +607,70 @@ select {
             </div>
           </div>
 
-          <!-- 3色クイックモード（苦手特訓に統合） -->
-          <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
-            <div class="relative">
+          <!-- 中段ボタン群（3段構成・重なり解消＆ゴミ箱統合） -->
+          <div class="space-y-2">
+            <!-- 1段目: 本日の復習 ＆ 苦手特訓 -->
+            <div class="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onclick="startSrsReviewQuiz()"
-                class="w-full h-full p-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+                class="p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-brain text-[10px]"></i><span>本日の復習</span></div>
-                <div id="srs-due-badge" class="text-[9px] sm:text-[10px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
+                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-brain text-xs"></i><span>本日の復習</span></div>
+                <div id="srs-due-badge" class="text-[10px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="openReviewConfigScreen()"
+                class="p-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-fire text-xs"></i><span>苦手特訓</span></div>
+                <div id="weak-candidate-badge" class="text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
               </button>
             </div>
 
-            <div class="flex items-stretch gap-1">
-              <button
-                type="button"
-                onclick="
-                  event.stopPropagation();
-                  resetTodaySrsReview();
-                "
-                class="w-8 shrink-0 rounded-2xl bg-emerald-800/70 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center transition active:scale-[0.98] cursor-pointer"
-                title="本日の復習リストをリセット"
-              >
-                <i class="fa-regular fa-trash-can text-xs"></i>
-              </button>
+            <!-- 2段目: ★My単語帳 ＆ 統合ゴミ箱リセットボタン -->
+            <div class="flex items-center gap-2">
               <button
                 type="button"
                 onclick="startBookmarkQuiz()"
-                class="flex-1 p-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+                class="flex-1 p-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>My単語帳</span></div>
-                <div id="bookmark-count-badge" class="text-[9px] sm:text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
+                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-star text-xs"></i><span>★My単語帳</span></div>
+                <div id="bookmark-count-badge" class="text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="resetTodaySrsReview()"
+                class="w-[44px] h-[44px] shrink-0 rounded-2xl bg-emerald-800/80 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center shadow-md transition active:scale-[0.98] cursor-pointer"
+                title="今日の復習リセット"
+              >
+                <i class="fa-regular fa-trash-can text-sm"></i>
               </button>
             </div>
 
-            <button
-              type="button"
-              onclick="openReviewConfigScreen()"
-              class="p-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
-            >
-              <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-fire text-[10px]"></i><span>苦手特訓</span></div>
-              <div id="weak-candidate-badge" class="text-[9px] sm:text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
-            </button>
+            <!-- 3段目: フラッシュ ＆ 弱点即復習 -->
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openFlashcardConfigFromHome()"
+                class="p-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-clone text-xs"></i><span>フラッシュ</span></div>
+                <div class="text-[10px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
+              </button>
 
-            <button
-              type="button"
-              onclick="openFlashcardStartModal()"
-              class="p-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
-            >
-              <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-clone text-[10px]"></i><span>フラッシュ</span></div>
-              <div class="text-[9px] sm:text-[10px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
-            </button>
+              <button
+                type="button"
+                onclick="startQuickWeakReview()"
+                class="p-2.5 rounded-2xl bg-rose-500/90 hover:bg-rose-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-xs"></i><span id="weak-bar-label">弱点即復習 (0問)</span></div>
+                <div class="text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">即座に特訓</div>
+              </button>
+            </div>
           </div>
 
           <!-- 統合クイックユーティリティバー（弱点即復習＋クリア ＆ SRS間隔カスタム） -->
@@ -952,7 +878,7 @@ select {
 
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
             <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-gamepad"></i> 出題スタイル（打ち込みは日→英専用・1.4倍） </span>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 id="mode-btn-choice"
@@ -968,6 +894,14 @@ select {
                 class="py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <i class="fa-solid fa-keyboard"></i><span>スペル打ち込み</span>
+              </button>
+              <button
+                type="button"
+                id="mode-btn-flashcard"
+                onclick="selectQuizMode('flashcard')"
+                class="py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-clone"></i><span>フラッシュ</span>
               </button>
             </div>
           </div>
@@ -17094,6 +17028,11 @@ function resetCurrentRangeCoverage() {
   updateOrderUI();
 }
 
+function openFlashcardConfigFromHome() {
+  selectQuizMode("flashcard");
+  openConfigScreen();
+}
+
 function selectQuizMode(mode) {
   quizConfig.mode = mode;
   if (mode === "typing" && quizConfig.direction !== "ja_en") {
@@ -17103,7 +17042,7 @@ function selectQuizMode(mode) {
       if (el) el.value = "ja_en";
     });
   }
-  ["choice", "typing"].forEach((m) => {
+  ["choice", "typing", "flashcard"].forEach((m) => {
     const btn = document.getElementById(`mode-btn-${m}`);
     if (!btn) return;
     btn.className =
@@ -17349,6 +17288,10 @@ function buildNormalQuestions() {
 
 function startQuiz(type = "normal") {
   clearAllQuizTimers();
+  if (quizConfig.mode === "flashcard") {
+    startFlashcardSession();
+    return;
+  }
   let questions = [];
   const activeMode = quizConfig.mode;
   const activeDiff = quizConfig.difficulty;

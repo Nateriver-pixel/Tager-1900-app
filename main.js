@@ -1435,6 +1435,11 @@ function resetCurrentRangeCoverage() {
   updateOrderUI();
 }
 
+function openFlashcardConfigFromHome() {
+  selectQuizMode("flashcard");
+  openConfigScreen();
+}
+
 function selectQuizMode(mode) {
   quizConfig.mode = mode;
   if (mode === "typing" && quizConfig.direction !== "ja_en") {
@@ -1444,7 +1449,7 @@ function selectQuizMode(mode) {
       if (el) el.value = "ja_en";
     });
   }
-  ["choice", "typing"].forEach((m) => {
+  ["choice", "typing", "flashcard"].forEach((m) => {
     const btn = document.getElementById(`mode-btn-${m}`);
     if (!btn) return;
     btn.className =
@@ -1690,6 +1695,10 @@ function buildNormalQuestions() {
 
 function startQuiz(type = "normal") {
   clearAllQuizTimers();
+  if (quizConfig.mode === "flashcard") {
+    startFlashcardSession();
+    return;
+  }
   let questions = [];
   const activeMode = quizConfig.mode;
   const activeDiff = quizConfig.difficulty;
