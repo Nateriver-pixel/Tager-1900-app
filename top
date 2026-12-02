@@ -1,0 +1,141 @@
+[1mdiff --git a/index.html b/index.html[m
+[1mindex fabe11a..ea00373 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -303,6 +303,106 @@[m
+             </div>[m
+           </div>[m
+ [m
+[32m+[m[32m          <!-- AI長文生成機能 2ボタン（常時表示：学習データ詳細の下、連続学習の上） -->[m
+[32m+[m[32m          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">[m
+[32m+[m[32m            <div class="flex items-center gap-1.5 text-xs font-black text-indigo-500 dark:text-indigo-400">[m
+[32m+[m[32m              <i class="fa-solid fa-wand-magic-sparkles"></i>[m
+[32m+[m[32m              <span>AI長文生成・学習</span>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m            <div class="space-y-2">[m
+[32m+[m[32m              <button[m
+[32m+[m[32m                type="button"[m
+[32m+[m[32m                onclick="openAiPassageModal('weak')"[m
+[32m+[m[32m                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600/90 to-purple-600/90 hover:from-indigo-500 hover:to-purple-500 text-white text-[11px] font-black flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"[m
+[32m+[m[32m              >[m
+[32m+[m[32m                <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>[m
+[32m+[m[32m                <span>苦手単語からAI長文を生成して読む</span>[m
+[32m+[m[32m              </button>[m
+[32m+[m
+[32m+[m[32m              <!-- ホーム画面の指定範囲・コロケーション対応AI長文生成パネル（常時表示） -->[m
+[32m+[m[32m              <div class="rounded-xl bg-white dark:bg-[#121622] border border-indigo-500/30 overflow-hidden p-3 space-y-3 text-left">[m
+[32m+[m[32m                <div class="flex items-center gap-1.5 text-xs font-black text-indigo-400 dark:text-indigo-300">[m
+[32m+[m[32m                  <i class="fa-solid fa-sparkles"></i>[m
+[32m+[m[32m                  <span>AIで長文を生成（指定範囲・コロケーション対応）</span>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m                <div class="space-y-1.5">[m
+[32m+[m[32m                  <label class="text-[10px] font-black text-slate-400 block">生成モード選択</label>[m
+[32m+[m[32m                  <div class="grid grid-cols-2 gap-1.5">[m
+[32m+[m[32m                    <button[m
+[32m+[m[32m                      type="button"[m
+[32m+[m[32m                      id="home-ai-mode-btn-weak"[m
+[32m+[m[32m                      onclick="setHomeAiMode('weak')"[m
+[32m+[m[32m                      class="py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"[m
+[32m+[m[32m                    >[m
+[32m+[m[32m                      <i class="fa-solid fa-fire text-[10px]"></i><span>苦手単語から</span>[m
+[32m+[m[32m                    </button>[m
+[32m+[m[32m                    <button[m
+[32m+[m[32m                      type="button"[m
+[32m+[m[32m                      id="home-ai-mode-btn-range"[m
+[32m+[m[32m                      onclick="setHomeAiMode('range')"[m
+[32m+[m[32m                      class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"[m
+[32m+[m[32m                    >[m
+[32m+[m[32m                      <i class="fa-solid fa-list-ol text-[10px]"></i><span>範囲・単語数指定</span>[m
+[32m+[m[32m                    </button>[m
+[32m+[m[32m                  </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- モードB専用設定パネル -->[m
+[32m+[m[32m                <div id="home-ai-range-config-box" class="hidden space-y-2.5 pt-1 border-t border-slate-200 dark:border-slate-800">[m
+[32m+[m[32m                  <div class="space-y-1">[m
+[32m+[m[32m                    <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">[m
+[32m+[m[32m                      <span>出題範囲 (単語No.)</span>[m
+[32m+[m[32m                      <span class="text-slate-400">1 〜 1500</span>[m
+[32m+[m[32m                    </label>[m
+[32m+[m[32m                    <div class="flex items-center gap-2">[m
+[32m+[m[32m                      <input[m
+[32m+[m[32m                        type="number"[m
+[32m+[m[32m                        id="home-ai-range-start"[m
+[32m+[m[32m                        value="1"[m
+[32m+[m[32m                        min="1"[m
+[32m+[m[32m                        max="1500"[m
+[32m+[m[32m                        class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"[m
+[32m+[m[32m                      />[m
+[32m+[m[32m                      <span class="font-black text-slate-400">〜</span>[m
+[32m+[m[32m                      <input[m
+[32m+[m[32m                        type="number"[m
+[32m+[m[32m                        id="home-ai-range-end"[m
+[32m+[m[32m                        value="200"[m
+[32m+[m[32m                        min="1"[m
+[32m+[m[32m                        max="1500"[m
+[32m+[m[32m                        class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"[m
+[32m+[m[32m                      />[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                  </div>[m
+[32m+[m
+[32m+[m[32m                  <div class="space-y-1">[m
+[32m+[m[32m                    <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">[m
+[32m+[m[32m                      <span>抽出単語数 (5〜20語)</span>[m
+[32m+[m[32m                      <span class="text-slate-400 font-bold">デフォルト: 10語</span>[m
+[32m+[m[32m                    </label>[m
+[32m+[m[32m                    <input[m
+[32m+[m[32m                      type="number"[m
+[32m+[m[32m                      id="home-ai-range-count"[m
+[32m+[m[32m                      value="10"[m
+[32m+[m[32m                      min="5"[m
+[32m+[m[32m                      max="20"[m
+[32m+[m[32m                      class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"[m
+[32m+[m[32m                    />[m
+[32m+[m[32m                  </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <button[m
+[32m+[m[32m                  type="button"[m
+[32m+[m[32m                  onclick="submitHomeAiPassageGeneration()"[m
+[32m+[m[32m                  class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"[m
+[32m+[m[32m                >[m
+[32m+[m[32m                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>[m
+[32m+[m[32m                  <span>AI長文生成を実行する</span>[m
+[32m+[m[32m                </button>[m
+[32m+[m[32m              </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m
+           <!-- 連続学習 ＆ 本日のノルマ -->[m
+           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">[m
+             <div class="flex items-center gap-1.5 text-xs font-black text-amber-500 shrink-0">[m
+[36m@@ -331,14 +431,6 @@[m
+             </div>[m
+ [m
+             <div class="flex items-stretch gap-1">[m
+[31m-              <button[m
+[31m-                type="button"[m
+[31m-                onclick="startBookmarkQuiz()"[m
+[31m-                class="flex-1 p-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"[m
+[31m-              >[m
+[31m-                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>My単語帳</span></div>[m
+[31m-                <div id="bookmark-count-badge" class="text-[9px] sm:text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>[m
+[31m-              </button>[m
+               <button[m
+                 type="button"[m
+                 onclick="[m
+[36m@@ -350,6 +442,14 @@[m
+               >[m
+                 <i class="fa-regular fa-trash-can text-xs"></i>[m
+               </button>[m
+[32m+[m[32m              <button[m
+[32m+[m[32m                type="button"[m
+[32m+[m[32m                onclick="startBookmarkQuiz()"[m
+[32m+[m[32m                class="flex-1 p-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"[m
+[32m+[m[32m              >[m
+[32m+[m[32m                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>My単語帳</span></div>[m
+[32m+[m[32m                <div id="bookmark-count-badge" class="text-[9px] sm:text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>[m
+[32m+[m[32m              </button>[m
+             </div>[m
+ [m
+             <button[m
