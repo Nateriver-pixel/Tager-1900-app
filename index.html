@@ -1311,34 +1311,6 @@
       </div>
     </div>
 
-    <!-- フラッシュカード出題設定モーダル -->
-    <div id="flashcard-start-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeFlashcardStartModal()">
-      <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between">
-          <h3 class="font-black text-base text-indigo-400 flex items-center gap-2"><i class="fa-solid fa-clone"></i> フラッシュカード出題設定</h3>
-          <button type="button" onclick="closeFlashcardStartModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="space-y-3 text-xs font-bold text-slate-300">
-          <p class="text-[11px] text-slate-400">現在の出題設定（出題順序・範囲・品詞・出題数など）をそのまま流用してフラッシュカードを開始します。</p>
-          <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-2">
-            <div class="flex justify-between"><span>出題モード:</span> <strong id="fc-modal-order-label" class="text-indigo-400">完全ランダム</strong></div>
-            <div class="flex justify-between"><span>出題範囲:</span> <strong id="fc-modal-range-label" class="text-white">No.1 〜 1500</strong></div>
-            <div class="flex justify-between"><span>問題数:</span> <strong id="fc-modal-count-label" class="text-emerald-400">10問</strong></div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onclick="startFlashcardSession()"
-          class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <i class="fa-solid fa-play"></i> フラッシュカードを開始 (0pt)
-        </button>
-      </div>
-    </div>
     <!-- 苦手単語一覧モーダル -->
     <div id="weak-words-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeWeakWordsModal()">
       <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-3" onclick="event.stopPropagation()">

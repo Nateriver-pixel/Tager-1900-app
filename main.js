@@ -2645,14 +2645,6 @@ function finishQuiz() {
 let homeAiAccordionOpen = false;
 let homeAiMode = "weak"; // "weak" or "range"
 
-function toggleHomeAiAccordion() {
-  homeAiAccordionOpen = !homeAiAccordionOpen;
-  const bodyEl = document.getElementById("home-ai-accordion-body");
-  const chevronEl = document.getElementById("home-ai-chevron");
-  if (bodyEl) bodyEl.classList.toggle("hidden", !homeAiAccordionOpen);
-  if (chevronEl) chevronEl.classList.toggle("rotate-180", homeAiAccordionOpen);
-}
-
 function setHomeAiMode(mode) {
   homeAiMode = mode;
   const btnWeak = document.getElementById("home-ai-mode-btn-weak");
