@@ -15580,6 +15580,144 @@ const wordsDataSet = [
 
 </script>
     <script>
+let rangeAiPassageState = {
+  active: false,
+  words: [],
+  currentData: null,
+  showSlashed: false,
+};
+
+function openRangeAiPassageModal(words, rangeMeta) {
+  rangeAiPassageState = {
+    active: true,
+    words: words,
+    currentData: null,
+    showSlashed: false,
+  };
+
+  const chipsEl = document.getElementById("ai-passage-target-chips");
+  if (chipsEl) {
+    let html = words.map((w) => `<span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">${w.word}(${w.meaning})</span>`).join("");
+    html += `<div class="text-[10px] text-indigo-400 mt-1 w-full font-bold">※指定範囲 (No.${rangeMeta.start}〜${rangeMeta.end}) から抽出した ${words.length}語で長文を生成中...</div>`;
+    chipsEl.innerHTML = html;
+  }
+
+  const lenBox = document.querySelector("#ai-passage-modal .grid.grid-cols-2");
+  if (lenBox) lenBox.classList.add("hidden");
+
+  document.getElementById("ai-passage-modal")?.classList.remove("hidden");
+  generateRangeAiPassage();
+}
+
+async function generateRangeAiPassage() {
+  const bodyEl = document.getElementById("ai-passage-body");
+  if (!bodyEl) return;
+
+  bodyEl.innerHTML = `
+    <div class="py-10 text-center space-y-2">
+      <i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-400"></i>
+      <p class="text-xs font-black text-slate-300">Geminiが指定単語とコロケーションを組み込んだ高品質長文を執筆中...</p>
+    </div>
+  `;
+
+  try {
+    const data = await callGeminiBackend({
+      mode: "range_passage",
+      words: rangeAiPassageState.words.map((w) => ({ word: w.word, meaning: w.meaning, pos: w.pos || "" })),
+    });
+
+    rangeAiPassageState.currentData = data;
+    renderRangeAiPassageResult();
+  } catch (err) {
+    bodyEl.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/50 text-xs font-bold text-rose-300 text-center">生成エラー: ${err.message || err}</div>`;
+  }
+}
+
+function toggleRangePassageSlash() {
+  rangeAiPassageState.showSlashed = !rangeAiPassageState.showSlashed;
+  renderRangeAiPassageResult();
+}
+
+function renderRangeAiPassageResult() {
+  const bodyEl = document.getElementById("ai-passage-body");
+  if (!bodyEl || !rangeAiPassageState.currentData) return;
+  const data = rangeAiPassageState.currentData;
+
+  const displayEn = rangeAiPassageState.showSlashed ? data.slashed || data.english : data.english || "";
+  const safeSpeechText = (data.english || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
+  let highlightedEn = displayEn;
+  rangeAiPassageState.words.forEach((w) => {
+    const root = (w.word || "").slice(0, Math.max(4, w.word.length - 1));
+    if (root) {
+      const regex = new RegExp(`\\b(${root}[a-zA-Z]*)\\b`, "gi");
+      highlightedEn = highlightedEn.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
+    }
+  });
+
+  const collocationsHtml =
+    Array.isArray(data.collocations) && data.collocations.length > 0
+      ? `
+      <div class="space-y-1.5 pt-2">
+        <div class="text-[11px] font-black text-sky-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-link"></i><span>本文中の重要コロケーション・熟語</span>
+        </div>
+        <div class="grid grid-cols-1 gap-1.5">
+          ${data.collocations
+            .map(
+              (c) => `
+            <div class="p-2.5 rounded-xl bg-[#0e121d] border border-sky-500/30 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white">${c.phrase}</div>
+                <div class="text-[11px] font-bold text-slate-300 mt-0.5">${c.meaning}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-md bg-sky-950 border border-sky-500/40 text-sky-300 text-[10px] font-black">元: ${c.baseWord}</span>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+      : "";
+
+  bodyEl.innerHTML = `
+    <div class="space-y-3">
+      <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-indigo-500/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-black text-indigo-400 uppercase tracking-wider"><i class="fa-solid fa-book-open-reader mr-1"></i>生成された長文 (英語)</span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="toggleRangePassageSlash()"
+              class="px-2.5 py-1 rounded-lg ${rangeAiPassageState.showSlashed ? "bg-indigo-600 text-white" : "bg-[#10131e] border border-slate-700 text-slate-300"} text-[10px] font-black transition cursor-pointer"
+            >
+              <i class="fa-solid fa-slash mr-1"></i>スラッシュ ${rangeAiPassageState.showSlashed ? "ON" : "OFF"}
+            </button>
+            <button
+              type="button"
+              onclick="playSpeech('${safeSpeechText}')"
+              class="px-2.5 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black transition cursor-pointer"
+            >
+              <i class="fa-solid fa-volume-high mr-1"></i>音声
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm font-bold text-white leading-relaxed font-sans">${highlightedEn}</p>
+      </div>
+
+      <details class="rounded-2xl bg-[#181d2c] border border-slate-800 p-3">
+        <summary class="text-xs font-black text-emerald-400 cursor-pointer select-none">
+          <i class="fa-solid fa-language mr-1.5"></i>日本語全訳を表示・非表示
+        </summary>
+        <p class="mt-2 text-xs font-bold text-slate-300 leading-relaxed">${data.japanese || ""}</p>
+      </details>
+
+      ${collocationsHtml}
+    </div>
+  `;
+}
 // ==========================================
 // フラッシュカード機能 (Task 2)
 // ==========================================
@@ -18285,6 +18423,7 @@ async function submitHomeAiPassageGeneration() {
 }
 
 function openAiPassageModal(source = "session") {
+  document.querySelector("#ai-passage-modal .grid.grid-cols-2")?.classList.remove("hidden");
   let targets = [];
   let isRandomFallback = false;
   if (source === "session" && session.sessionMistakes.length > 0) {
