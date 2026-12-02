@@ -15607,6 +15607,11 @@ function closeFlashcardStartModal() {
   if (modal) modal.classList.add("hidden");
 }
 
+function quitFlashcardSession() {
+  clearFlashcardTimer();
+  flashcardSession.active = false;
+  showStartScreen();
+}
 function startFlashcardSession() {
   closeFlashcardStartModal();
   clearFlashcardTimer();
@@ -15639,10 +15644,44 @@ function startFlashcardSession() {
   renderCurrentFlashcard();
 }
 
-function quitFlashcardSession() {
+function launchFlashcardFromSettings() {
+  window.isFlashcardPending = false;
+  isFlashcardPending = false;
   clearFlashcardTimer();
-  flashcardSession.active = false;
-  showStartScreen();
+
+  const { start, end } = getNormalizedRange("range-start", "range-end");
+  const allWords = getAllWords();
+  const basePool = allWords.filter((w) => {
+    const no = Number(w.no);
+    return !isNaN(no) && no >= start && no <= end;
+  });
+
+  if (basePool.length === 0) {
+    alert("条件に一致する単語がありません！");
+    return;
+  }
+
+  let questions = shuffleArray(basePool);
+  const countInput = document.getElementById("question-count-input");
+  const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
+  questions = questions.slice(0, count);
+
+  flashcardSession = {
+    active: true,
+    questions: questions,
+    currentIndex: 0,
+    isFlipped: false,
+    paused: false,
+    remainingMs: 3000,
+    timerInterval: null,
+    timerStartTimestamp: 0,
+  };
+
+  hideAllScreens();
+  hideAllOverlays();
+  document.getElementById("flashcard-screen")?.classList.remove("hidden");
+
+  renderCurrentFlashcard();
 }
 
 function clearFlashcardTimer() {
@@ -17287,12 +17326,11 @@ function buildNormalQuestions() {
 }
 
 function startQuiz(type = "normal") {
-  clearAllQuizTimers();
-  if (isFlashcardPending) {
-    isFlashcardPending = false;
-    startFlashcardSession();
+  if (window.isFlashcardPending) {
+    launchFlashcardFromSettings();
     return;
   }
+  clearAllQuizTimers();
   if (quizConfig.mode === "flashcard") {
     startFlashcardSession();
     return;
