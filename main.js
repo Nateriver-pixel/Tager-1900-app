@@ -1156,7 +1156,10 @@ function showStartScreen() {
   updateDashboardUI();
 }
 
-function openConfigScreen() {
+let isFlashcardPending = false;
+
+function openConfigScreen(isFc = false) {
+  isFlashcardPending = isFc;
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -1165,6 +1168,28 @@ function openConfigScreen() {
   applyDeviceViewUI();
   document.getElementById("config-screen")?.classList.remove("hidden");
   updateOrderUI();
+
+  // フラッシュカード経由の場合は出題範囲と出題数以外をロック
+  const configScreen = document.getElementById("config-screen");
+  if (configScreen) {
+    const lockBlocks = configScreen.querySelectorAll(
+      ".grid-cols-2 > div, div:has(> .grid-cols-3 > #order-btn-random), div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)",
+    );
+    lockBlocks.forEach((block) => {
+      const inputs = block.querySelectorAll("input, select, button");
+      if (isFlashcardPending) {
+        block.classList.add("opacity-50", "pointer-events-none");
+        inputs.forEach((el) => {
+          el.disabled = true;
+        });
+      } else {
+        block.classList.remove("opacity-50", "pointer-events-none");
+        inputs.forEach((el) => {
+          el.disabled = false;
+        });
+      }
+    });
+  }
 }
 
 function openReviewConfigScreen() {
@@ -1437,7 +1462,7 @@ function resetCurrentRangeCoverage() {
 
 function openFlashcardConfigFromHome() {
   selectQuizMode("flashcard");
-  openConfigScreen();
+  openConfigScreen(true);
 }
 
 function selectQuizMode(mode) {
@@ -1695,6 +1720,11 @@ function buildNormalQuestions() {
 
 function startQuiz(type = "normal") {
   clearAllQuizTimers();
+  if (isFlashcardPending) {
+    isFlashcardPending = false;
+    startFlashcardSession();
+    return;
+  }
   if (quizConfig.mode === "flashcard") {
     startFlashcardSession();
     return;
@@ -2617,9 +2647,9 @@ async function submitHomeAiPassageGeneration() {
   const endInput = document.getElementById("home-ai-range-end");
   const countInput = document.getElementById("home-ai-range-count");
 
-  let startNo = parseInt(startInput?.value, 10) || 1;
-  let endNo = parseInt(endInput?.value, 10) || 200;
-  let sampleCount = parseInt(countInput?.value, 10) || 10;
+  let startNo = Math.max(1, Math.min(1500, parseInt(startInput?.value, 10) || 1));
+  let endNo = Math.max(1, Math.min(1500, parseInt(endInput?.value, 10) || 200));
+  let sampleCount = Math.max(1, Math.min(1500, parseInt(countInput?.value, 10) || 10));
 
   if (startNo > endNo) {
     const temp = startNo;
