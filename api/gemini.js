@@ -74,8 +74,8 @@ const PASSAGE_SCHEMA = {
 const RANGE_PASSAGE_SCHEMA = {
   type: Type.OBJECT,
   properties: {
-    english: { type: Type.STRING, description: "指定された単語をすべて自然に組み込んだ、河合・進研模試レベルの論理的な英文（150〜250語程度）" },
-    slashed: { type: Type.STRING, description: "読解のまとまりを掴みやすくするため、前置詞・接続詞・関係詞・主語の切れ目の前で / （スラッシュ）を入れた英文" },
+    english: { type: Type.STRING, description: "1つの一貫したテーマを深掘りし、指定単語を文脈に自然に溶け込ませた論理的な英文（150〜230語程度）" },
+    slashed: { type: Type.STRING, description: "意味のまとまりごとに / （スラッシュ）を入れた英文（前置詞句・接続詞・関係詞節・長い主語の後で区切り、他動詞と直後の目的語の間では切らない）" },
     japanese: { type: Type.STRING, description: "英語長文の自然な全訳" },
     collocations: {
       type: Type.ARRAY,
@@ -116,7 +116,7 @@ function buildRequestConfig(body) {
   if (mode === "range_passage") {
     const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning}${w.pos ? "/" + w.pos : ""})`).join("、") : "";
     return {
-      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、模試・入試・英検本番さながらの自然で論理的な英文（150〜250語程度）を作成してください。\n${diffInstruction}\n${NATURAL_JA_INSTRUCTION}\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
+      prompt: `以下の指定単語リストを活用し、模試・入試・英検本番さながらの自然で論理的な英文（150〜230語程度）を作成してください。\n${diffInstruction}\n${NATURAL_JA_INSTRUCTION}\n【最優先ルール：テーマの一貫性と単語の厳選】\n1. 1文ごとに話題が変わる「単語詰め込み文」は厳禁です。最初に決めた1つのテーマ（話題）について、導入→具体例・根拠→結論へと最初から最後まで一貫した論理展開で書いてください。\n2. 指定単語リストからそのテーマに自然に溶け込む単語を優先的に組み込み（可能な限り自然なコロケーションや熟語で使用）、文脈に全く合わない単語は無理に使わず除外して構いません（目安としてリストの6〜8割以上を自然に消化）。\n【指定単語リスト】${wordList}`,
       schema: RANGE_PASSAGE_SCHEMA,
       maxOutputTokens: 3000,
       thinkingLevel: "low",
