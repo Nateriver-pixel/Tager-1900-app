@@ -49,12 +49,19 @@ function startFlashcardSession() {
   closeFlashcardStartModal();
   clearFlashcardTimer();
 
-  let questions = buildQuizQuestionsList();
-  if (!questions || questions.length === 0) {
+  const { start, end } = getNormalizedRange("range-start", "range-end");
+  const allWords = getAllWords();
+  const basePool = allWords.filter((w) => {
+    const no = Number(w.no);
+    return !isNaN(no) && no >= start && no <= end;
+  });
+
+  if (basePool.length === 0) {
     alert("条件に一致する単語がありません！");
     return;
   }
 
+  let questions = shuffleArray(basePool);
   const countInput = document.getElementById("question-count-input");
   const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
   questions = questions.slice(0, count);
