@@ -70,11 +70,50 @@ const PASSAGE_SCHEMA = {
   required: ["title", "passageEn", "passageJa", "grammarPoint", "sentenceGuides", "keyExpressions"],
 };
 
+// 3. 指定範囲・コロケーション・スラッシュ対応AI長文生成の返却スキーマ
+const RANGE_PASSAGE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    english: { type: Type.STRING, description: "指定された単語をすべて自然に組み込んだ、河合・進研模試レベルの論理的な英文（150〜250語程度）" },
+    slashed: { type: Type.STRING, description: "読解のまとまりを掴みやすくするため、前置詞・接続詞・関係詞・主語の切れ目の前で / （スラッシュ）を入れた英文" },
+    japanese: { type: Type.STRING, description: "英語長文の自然な全訳" },
+    collocations: {
+      type: Type.ARRAY,
+      description: "本文中で使われた重要コロケーション・熟語の配列（3〜5個）",
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          phrase: { type: Type.STRING, description: "文中で使われたコロケーション・熟語の英語表現" },
+          meaning: { type: Type.STRING, description: "日本語の意味" },
+          baseWord: { type: Type.STRING, description: "もとのターゲット単語" },
+        },
+        required: ["phrase", "meaning", "baseWord"],
+      },
+    },
+  },
+  required: ["english", "slashed", "japanese", "collocations"],
+};
+
 /**
  * モードに応じたプロンプト・スキーマ・最適戦略を構築する
  */
 function buildRequestConfig(body) {
   const mode = body.mode || "word";
+
+  if (mode === "range_passage") {
+    const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning}${w.pos ? "/" + w.pos : ""})`).join("、") : "";
+    return {
+      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、河合・進研模試レベルの自然で論理的な英文（150〜250語程度）を作成してください。\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
+      schema: RANGE_PASSAGE_SCHEMA,
+      maxOutputTokens: 3000,
+      thinkingLevel: "low",
+      strategies: [
+        { model: "gemini-3.8-flash", timeoutMs: 14000 },
+        { model: "gemini-3.5-flash-lite", timeoutMs: 11000 },
+        { model: "gemini-3.6-flash", timeoutMs: 11000 },
+      ],
+    };
+  }
 
   if (mode === "passage") {
     const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning})`).join("、") : "";
@@ -190,7 +229,7 @@ export default async function handler(req, res) {
     if (body.mode === "word" && !body.word) {
       return res.status(400).json({ error: "単語が指定されていません。" });
     }
-    if (body.mode === "passage" && (!Array.isArray(body.words) || body.words.length === 0)) {
+    if ((body.mode === "passage" || body.mode === "range_passage") && (!Array.isArray(body.words) || body.words.length === 0)) {
       return res.status(400).json({ error: "長文生成用の単語リストが空です。" });
     }
 

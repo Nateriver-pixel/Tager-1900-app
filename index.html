@@ -198,7 +198,7 @@
                 <div class="text-[10px] font-bold text-slate-400">今週の獲得pt</div>
                 <strong id="weekly-score-display" class="text-xs font-black text-indigo-400">0 pt</strong>
               </div>
-              <div class="col-span-3 pt-1">
+              <div class="col-span-3 pt-1 space-y-2">
                 <button
                   type="button"
                   onclick="openAiPassageModal('weak')"
@@ -207,6 +207,98 @@
                   <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
                   <span>苦手単語からAI長文を生成して読む</span>
                 </button>
+
+                <!-- ホーム画面の独立ボタン＆折りたたみ式詳細設定UI (Task 3-A) -->
+                <div class="rounded-xl bg-white dark:bg-[#121622] border border-indigo-500/30 overflow-hidden">
+                  <button
+                    type="button"
+                    onclick="toggleHomeAiAccordion()"
+                    class="w-full p-2.5 bg-gradient-to-r from-indigo-600/20 to-purple-600/20 hover:from-indigo-600/30 hover:to-purple-600/30 flex items-center justify-between text-xs font-black text-indigo-400 dark:text-indigo-300 cursor-pointer"
+                  >
+                    <span class="flex items-center gap-1.5">
+                      <i class="fa-solid fa-sparkles"></i>
+                      <span>AIで長文を生成（指定範囲・コロケーション対応）</span>
+                    </span>
+                    <i id="home-ai-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                  </button>
+
+                  <div id="home-ai-accordion-body" class="hidden p-3 space-y-3 border-t border-indigo-500/20 text-left">
+                    <div class="space-y-1.5">
+                      <label class="text-[10px] font-black text-slate-400 block">生成モード選択</label>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          id="home-ai-mode-btn-weak"
+                          onclick="setHomeAiMode('weak')"
+                          class="py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <i class="fa-solid fa-fire text-[10px]"></i><span>苦手単語から</span>
+                        </button>
+                        <button
+                          type="button"
+                          id="home-ai-mode-btn-range"
+                          onclick="setHomeAiMode('range')"
+                          class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <i class="fa-solid fa-list-ol text-[10px]"></i><span>範囲・単語数指定</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- モードB専用設定パネル -->
+                    <div id="home-ai-range-config-box" class="hidden space-y-2.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+                      <div class="space-y-1">
+                        <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
+                          <span>出題範囲 (単語No.)</span>
+                          <span class="text-slate-400">1 〜 1500</span>
+                        </label>
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="number"
+                            id="home-ai-range-start"
+                            value="1"
+                            min="1"
+                            max="1500"
+                            class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                          />
+                          <span class="font-black text-slate-400">〜</span>
+                          <input
+                            type="number"
+                            id="home-ai-range-end"
+                            value="200"
+                            min="1"
+                            max="1500"
+                            class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                          />
+                        </div>
+                      </div>
+
+                      <div class="space-y-1">
+                        <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
+                          <span>抽出単語数 (5〜20語)</span>
+                          <span class="text-slate-400 font-bold">デフォルト: 10語</span>
+                        </label>
+                        <input
+                          type="number"
+                          id="home-ai-range-count"
+                          value="10"
+                          min="5"
+                          max="20"
+                          class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="submitHomeAiPassageGeneration()"
+                      class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                      <span>AI長文生成を実行する</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -226,42 +318,56 @@
           </div>
 
           <!-- 3色クイックモード（苦手特訓に統合） -->
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
             <div class="relative">
               <button
                 type="button"
                 onclick="startSrsReviewQuiz()"
-                class="w-full h-full p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+                class="w-full h-full p-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
               >
-                <div class="font-black text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-brain text-[11px]"></i><span>本日の復習</span></div>
-                <div id="srs-due-badge" class="text-[10px] font-extrabold text-emerald-100 mt-0.5">0語 期限</div>
+                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-brain text-[10px]"></i><span>本日の復習</span></div>
+                <div id="srs-due-badge" class="text-[9px] sm:text-[10px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
+              </button>
+            </div>
+
+            <div class="flex items-stretch gap-1">
+              <button
+                type="button"
+                onclick="startBookmarkQuiz()"
+                class="flex-1 p-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+              >
+                <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>My単語帳</span></div>
+                <div id="bookmark-count-badge" class="text-[9px] sm:text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
               </button>
               <button
                 type="button"
-                onclick="event.stopPropagation(); resetTodaySrsReview()"
-                class="absolute top-1 right-1 w-5 h-5 rounded-full bg-emerald-800/60 hover:bg-emerald-900/90 text-emerald-100/80 hover:text-white flex items-center justify-center transition cursor-pointer"
+                onclick="
+                  event.stopPropagation();
+                  resetTodaySrsReview();
+                "
+                class="w-8 shrink-0 rounded-2xl bg-emerald-800/70 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center transition active:scale-[0.98] cursor-pointer"
                 title="本日の復習リストをリセット"
               >
-                <i class="fa-regular fa-trash-can text-[9px]"></i>
+                <i class="fa-regular fa-trash-can text-xs"></i>
               </button>
             </div>
 
             <button
               type="button"
-              onclick="startBookmarkQuiz()"
-              class="p-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+              onclick="openReviewConfigScreen()"
+              class="p-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
             >
-              <div class="font-black text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-star text-[11px]"></i><span>My単語帳</span></div>
-              <div id="bookmark-count-badge" class="text-[10px] font-extrabold text-amber-100 mt-0.5">0語 登録</div>
+              <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-fire text-[10px]"></i><span>苦手特訓</span></div>
+              <div id="weak-candidate-badge" class="text-[9px] sm:text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
             </button>
 
             <button
               type="button"
-              onclick="openReviewConfigScreen()"
-              class="p-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
+              onclick="openFlashcardStartModal()"
+              class="p-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer"
             >
-              <div class="font-black text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-fire text-[11px]"></i><span>苦手特訓</span></div>
-              <div id="weak-candidate-badge" class="text-[10px] font-extrabold text-rose-100 mt-0.5">0語 候補</div>
+              <div class="font-black text-[11px] sm:text-xs flex items-center justify-center gap-0.5 whitespace-nowrap"><i class="fa-solid fa-clone text-[10px]"></i><span>フラッシュ</span></div>
+              <div class="text-[9px] sm:text-[10px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
             </button>
           </div>
 
@@ -972,8 +1078,94 @@
         </section>
 
         <!-- ==================================================================== -->
-        <!-- 5. リザルト画面 -->
+        <!-- 6. フラッシュカード実行画面 -->
         <!-- ==================================================================== -->
+        <section id="flashcard-screen" class="hidden relative space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="quitFlashcardSession()" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> 中断してホームへ
+            </button>
+            <div class="flex items-center gap-2">
+              <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
+              <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
+            </div>
+            <button type="button" onclick="toggleFlashcardPause()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs cursor-pointer">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+          </div>
+
+          <!-- タイマープログレスバー -->
+          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="fc-timer-bar" class="h-full bg-indigo-500 transition-all duration-75" style="width: 100%"></div>
+          </div>
+
+          <!-- カード本体 (タップまたはSpaceキーで裏表反転) -->
+          <div
+            id="fc-card-container"
+            onclick="flipFlashcard()"
+            class="w-full min-h-[320px] sm:min-h-[380px] p-6 rounded-3xl bg-gradient-to-br from-[#181d2c] to-[#121622] border border-slate-700/80 shadow-2xl flex flex-col justify-between cursor-pointer transition active:scale-[0.99] select-none"
+          >
+            <div class="flex items-center justify-between">
+              <span id="fc-word-no" class="text-xs font-black text-indigo-400">No. 1</span>
+              <div class="flex items-center gap-2">
+                <span id="fc-pos-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold text-xs">名詞</span>
+                <button
+                  type="button"
+                  onclick="
+                    event.stopPropagation();
+                    playFlashcardSpeech();
+                  "
+                  class="w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-xs"
+                >
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 表面 / 裏面コンテンツ -->
+            <div class="my-auto py-6 text-center space-y-4">
+              <div id="fc-front-content" class="space-y-2">
+                <div id="fc-word-text" class="text-3xl sm:text-4xl font-black text-white tracking-wide">apple</div>
+                <div id="fc-kana-text" class="text-sm font-bold text-slate-400">アップル</div>
+                <div class="text-[11px] font-bold text-indigo-400/80 pt-2"><i class="fa-solid fa-hand-pointer mr-1"></i>タップ or Spaceキーで裏面（日本語訳）へ</div>
+              </div>
+
+              <div id="fc-back-content" class="hidden space-y-3">
+                <div id="fc-meaning-text" class="text-2xl sm:text-3xl font-black text-amber-400">リンゴ</div>
+                <button
+                  type="button"
+                  onclick="
+                    event.stopPropagation();
+                    openFlashcardAiExplanation();
+                  "
+                  class="px-3 py-1.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/40 text-purple-300 text-xs font-black inline-flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> AI単語解説を見る
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center text-[10px] font-bold text-slate-500">※フラッシュカードモードはポイント加算対象外（0pt）です</div>
+          </div>
+
+          <!-- 裏面表示後の2択判定ボタン -->
+          <div id="fc-action-buttons" class="hidden grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onclick="answerFlashcard(false)"
+              class="py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark"></i> まだ（不正解扱い / ←キー）
+            </button>
+            <button
+              type="button"
+              onclick="answerFlashcard(true)"
+              class="py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <i class="fa-solid fa-check"></i> 覚えた（正解扱い / →キー）
+            </button>
+          </div>
+        </section>
         <section id="result-screen" class="hidden p-2 text-center space-y-4">
           <div id="result-icon-bg" class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-3xl bg-indigo-600/20 text-indigo-400">
             <i id="result-icon" class="fa-solid fa-trophy"></i>
@@ -1084,7 +1276,34 @@
       </div>
     </div>
 
-    <!-- 3. 忘却曲線（SRS）間隔設定モーダル -->
+    <!-- フラッシュカード出題設定モーダル -->
+    <div id="flashcard-start-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeFlashcardStartModal()">
+      <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-base text-indigo-400 flex items-center gap-2"><i class="fa-solid fa-clone"></i> フラッシュカード出題設定</h3>
+          <button type="button" onclick="closeFlashcardStartModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs font-bold text-slate-300">
+          <p class="text-[11px] text-slate-400">現在の出題設定（出題順序・範囲・品詞・出題数など）をそのまま流用してフラッシュカードを開始します。</p>
+          <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-2">
+            <div class="flex justify-between"><span>出題モード:</span> <strong id="fc-modal-order-label" class="text-indigo-400">完全ランダム</strong></div>
+            <div class="flex justify-between"><span>出題範囲:</span> <strong id="fc-modal-range-label" class="text-white">No.1 〜 1500</strong></div>
+            <div class="flex justify-between"><span>問題数:</span> <strong id="fc-modal-count-label" class="text-emerald-400">10問</strong></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="startFlashcardSession()"
+          class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-play"></i> フラッシュカードを開始 (0pt)
+        </button>
+      </div>
+    </div>
     <!-- 苦手単語一覧モーダル -->
     <div id="weak-words-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeWeakWordsModal()">
       <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-3" onclick="event.stopPropagation()">
@@ -1093,7 +1312,11 @@
             <i class="fa-solid fa-fire text-rose-400 text-sm"></i>
             <h3 class="text-sm font-black text-white">苦手単語一覧</h3>
           </div>
-          <button type="button" onclick="closeWeakWordsModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer">
+          <button
+            type="button"
+            onclick="closeWeakWordsModal()"
+            class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer"
+          >
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
@@ -1101,7 +1324,10 @@
         <button
           id="weak-words-modal-start-btn"
           type="button"
-          onclick="closeWeakWordsModal(); startQuickWeakReview();"
+          onclick="
+            closeWeakWordsModal();
+            startQuickWeakReview();
+          "
           class="w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer"
         >
           <i class="fa-solid fa-bolt"></i><span>苦手単語だけで復習スタート</span>

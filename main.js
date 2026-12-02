@@ -1,3 +1,90 @@
+// ==========================================
+// フラッシュカード機能 (Task 2)
+// ==========================================
+let flashcardSession = {
+  active: false,
+  questions: [],
+  currentIndex: 0,
+  isFlipped: false,
+  paused: false,
+  remainingMs: 3000,
+  timerInterval: null,
+  timerStartTimestamp: 0,
+};
+
+function openFlashcardStartModal() {
+  const modal = document.getElementById("flashcard-start-modal");
+  if (!modal) return;
+
+  const orderLabelMap = {
+    random: "完全ランダム",
+    cover_all: "網羅(1周)",
+    weak_pool: "弱点プール",
+  };
+  const orderEl = document.getElementById("fc-modal-order-label");
+  const rangeEl = document.getElementById("fc-modal-range-label");
+  const countEl = document.getElementById("fc-modal-count-label");
+
+  if (orderEl) orderEl.textContent = orderLabelMap[quizConfig.order] || "完全ランダム";
+  const { start, end } = getNormalizedRange("range-start", "range-end");
+  if (rangeEl) rangeEl.textContent = `No.${start} 〜 ${end}`;
+  const countInput = document.getElementById("question-count-input");
+  const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
+  if (countEl) countEl.textContent = `${count}問`;
+
+  modal.classList.remove("hidden");
+}
+
+function closeFlashcardStartModal() {
+  const modal = document.getElementById("flashcard-start-modal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function startFlashcardSession() {
+  closeFlashcardStartModal();
+  clearFlashcardTimer();
+
+  let questions = buildQuizQuestionsList();
+  if (!questions || questions.length === 0) {
+    alert("条件に一致する単語がありません！");
+    return;
+  }
+
+  const countInput = document.getElementById("question-count-input");
+  const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
+  questions = questions.slice(0, count);
+
+  flashcardSession = {
+    active: true,
+    questions: questions,
+    currentIndex: 0,
+    isFlipped: false,
+    paused: false,
+    remainingMs: 3000,
+    timerInterval: null,
+    timerStartTimestamp: 0,
+  };
+
+  hideAllScreens();
+  hideAllOverlays();
+  document.getElementById("flashcard-screen")?.classList.remove("hidden");
+
+  renderCurrentFlashcard();
+}
+
+function quitFlashcardSession() {
+  clearFlashcardTimer();
+  flashcardSession.active = false;
+  showStartScreen();
+}
+
+function clearFlashcardTimer() {
+  if (flashcardSession.timerInterval) {
+    clearInterval(flashcardSession.timerInterval);
+    flashcardSession.timerInterval = null;
+  }
+}
+
 // ============================================================================
 // 英単語ターゲット1900 Ultimate v9.0 - main.js
 // ============================================================================
@@ -95,6 +182,23 @@ function saveLocalWordAiCache(wordObj, data) {
 initWordAiLocalCache();
 
 async function callGeminiBackend(payload) {
+  if (typeof google !== "undefined" && google.script && google.script.run) {
+    return new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.error) {
+            reject(new Error(res.error));
+          } else {
+            resolve(res);
+          }
+        })
+        .withFailureHandler((err) => {
+          reject(new Error(err?.message || "GAS側のAI呼び出しに失敗しました。"));
+        })
+        .callGeminiFromGas(payload);
+    });
+  }
+
   if (!currentUser) {
     throw new Error("AI機能を使うには右上の「ログイン」からログインしてください。");
   }
@@ -919,8 +1023,15 @@ function resetTodaySrsReview() {
       appState.wordStats[w.no].nextReviewAt = 0;
     }
   });
-  saveState();
-  renderHomeStats();
+  // 1. メモリ上の復習データは上でループ初期化済み。
+  // 2. localStorage 内の該当キーを更新（saveState(true) で強制保存＋storageイベント発火等）
+  saveState(true);
+  // 3. Firebaseログイン中（Firestore同期有効時）はクラウド側にも空/初期化データを上書き保存
+  if (typeof syncToFirestore === "function") {
+    syncToFirestore().catch((e) => console.error("SRSリセット同期エラー:", e));
+  }
+  // 4. ホーム画面の「今日の復習」件数バッジ・ボタン活性状態の即時再描画
+  updateDashboardUI();
 }
 
 function openWeakWordsModal() {
@@ -2453,6 +2564,216 @@ function finishQuiz() {
   }
 }
 
+// ==========================================
+// ホーム画面AI長文生成アコーディオン＆指定範囲モード制御 (Task 3-A)
+// ==========================================
+let homeAiAccordionOpen = false;
+let homeAiMode = "weak"; // "weak" or "range"
+
+function toggleHomeAiAccordion() {
+  homeAiAccordionOpen = !homeAiAccordionOpen;
+  const bodyEl = document.getElementById("home-ai-accordion-body");
+  const chevronEl = document.getElementById("home-ai-chevron");
+  if (bodyEl) bodyEl.classList.toggle("hidden", !homeAiAccordionOpen);
+  if (chevronEl) chevronEl.classList.toggle("rotate-180", homeAiAccordionOpen);
+}
+
+function setHomeAiMode(mode) {
+  homeAiMode = mode;
+  const btnWeak = document.getElementById("home-ai-mode-btn-weak");
+  const btnRange = document.getElementById("home-ai-mode-btn-range");
+  const rangeBox = document.getElementById("home-ai-range-config-box");
+
+  if (btnWeak && btnRange) {
+    if (mode === "weak") {
+      btnWeak.className = "py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer";
+      btnRange.className = "py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer";
+    } else {
+      btnRange.className = "py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer";
+      btnWeak.className = "py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer";
+    }
+  }
+  if (rangeBox) {
+    rangeBox.classList.toggle("hidden", mode === "weak");
+  }
+}
+
+async function submitHomeAiPassageGeneration() {
+  if (homeAiMode === "weak") {
+    openAiPassageModal("weak");
+    return;
+  }
+
+  const startInput = document.getElementById("home-ai-range-start");
+  const endInput = document.getElementById("home-ai-range-end");
+  const countInput = document.getElementById("home-ai-range-count");
+
+  let startNo = parseInt(startInput?.value, 10) || 1;
+  let endNo = parseInt(endInput?.value, 10) || 200;
+  let sampleCount = parseInt(countInput?.value, 10) || 10;
+
+  if (startNo > endNo) {
+    const temp = startNo;
+    let rangeAiPassageState = {
+      active: false,
+      words: [],
+      currentData: null,
+      showSlashed: false,
+    };
+
+    function openRangeAiPassageModal(words, rangeMeta) {
+      rangeAiPassageState = {
+        active: true,
+        words: words,
+        currentData: null,
+        showSlashed: false,
+      };
+
+      const chipsEl = document.getElementById("ai-passage-target-chips");
+      if (chipsEl) {
+        let html = words.map((w) => `<span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">${w.word}(${w.meaning})</span>`).join("");
+        html += `<div class="text-[10px] text-indigo-400 mt-1 w-full font-bold">※指定範囲 (No.${rangeMeta.start}〜${rangeMeta.end}) から抽出した ${words.length}語で長文を生成中...</div>`;
+        chipsEl.innerHTML = html;
+      }
+
+      const lenBox = document.querySelector("#ai-passage-modal .grid.grid-cols-2");
+      if (lenBox) lenBox.classList.add("hidden");
+
+      document.getElementById("ai-passage-modal")?.classList.remove("hidden");
+      generateRangeAiPassage();
+    }
+
+    async function generateRangeAiPassage() {
+      const bodyEl = document.getElementById("ai-passage-body");
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = `
+    <div class="py-10 text-center space-y-2">
+      <i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-400"></i>
+      <p class="text-xs font-black text-slate-300">Geminiが指定単語とコロケーションを組み込んだ高品質長文を執筆中...</p>
+    </div>
+  `;
+
+      try {
+        const data = await callGeminiBackend({
+          mode: "range_passage",
+          words: rangeAiPassageState.words.map((w) => ({ word: w.word, meaning: w.meaning, pos: w.pos || "" })),
+        });
+
+        rangeAiPassageState.currentData = data;
+        renderRangeAiPassageResult();
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/50 text-xs font-bold text-rose-300 text-center">生成エラー: ${err.message || err}</div>`;
+      }
+    }
+
+    function toggleRangePassageSlash() {
+      rangeAiPassageState.showSlashed = !rangeAiPassageState.showSlashed;
+      renderRangeAiPassageResult();
+    }
+
+    function renderRangeAiPassageResult() {
+      const bodyEl = document.getElementById("ai-passage-body");
+      if (!bodyEl || !rangeAiPassageState.currentData) return;
+      const data = rangeAiPassageState.currentData;
+
+      const displayEn = rangeAiPassageState.showSlashed ? data.slashed || data.english : data.english || "";
+      const safeSpeechText = (data.english || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
+      let highlightedEn = displayEn;
+      rangeAiPassageState.words.forEach((w) => {
+        const root = (w.word || "").slice(0, Math.max(4, w.word.length - 1));
+        if (root) {
+          const regex = new RegExp(`\\b(${root}[a-zA-Z]*)\\b`, "gi");
+          highlightedEn = highlightedEn.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
+        }
+      });
+
+      const collocationsHtml =
+        Array.isArray(data.collocations) && data.collocations.length > 0
+          ? `
+      <div class="space-y-1.5 pt-2">
+        <div class="text-[11px] font-black text-sky-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-link"></i><span>本文中の重要コロケーション・熟語</span>
+        </div>
+        <div class="grid grid-cols-1 gap-1.5">
+          ${data.collocations
+            .map(
+              (c) => `
+            <div class="p-2.5 rounded-xl bg-[#0e121d] border border-sky-500/30 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white">${c.phrase}</div>
+                <div class="text-[11px] font-bold text-slate-300 mt-0.5">${c.meaning}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-md bg-sky-950 border border-sky-500/40 text-sky-300 text-[10px] font-black">元: ${c.baseWord}</span>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+          : "";
+
+      bodyEl.innerHTML = `
+    <div class="space-y-3">
+      <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-indigo-500/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-black text-indigo-400 uppercase tracking-wider"><i class="fa-solid fa-book-open-reader mr-1"></i>生成された長文 (英語)</span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="toggleRangePassageSlash()"
+              class="px-2.5 py-1 rounded-lg ${rangeAiPassageState.showSlashed ? "bg-indigo-600 text-white" : "bg-[#10131e] border border-slate-700 text-slate-300"} text-[10px] font-black transition cursor-pointer"
+            >
+              <i class="fa-solid fa-slash mr-1"></i>スラッシュ ${rangeAiPassageState.showSlashed ? "ON" : "OFF"}
+            </button>
+            <button
+              type="button"
+              onclick="playSpeech('${safeSpeechText}')"
+              class="px-2.5 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-black transition cursor-pointer"
+            >
+              <i class="fa-solid fa-volume-high mr-1"></i>音声
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm font-bold text-white leading-relaxed font-sans">${highlightedEn}</p>
+      </div>
+
+      <details class="rounded-2xl bg-[#181d2c] border border-slate-800 p-3">
+        <summary class="text-xs font-black text-emerald-400 cursor-pointer select-none">
+          <i class="fa-solid fa-language mr-1.5"></i>日本語全訳を表示・非表示
+        </summary>
+        <p class="mt-2 text-xs font-bold text-slate-300 leading-relaxed">${data.japanese || ""}</p>
+      </details>
+
+      ${collocationsHtml}
+    </div>
+  `;
+    }
+
+    startNo = endNo;
+    endNo = temp;
+    if (startInput) startInput.value = startNo;
+    if (endInput) endInput.value = endNo;
+  }
+
+  const allWords = getAllWords();
+  const rangeWords = allWords.filter((w) => Number(w.no) >= startNo && Number(w.no) <= endNo);
+
+  if (rangeWords.length === 0) {
+    alert(`指定範囲 (No.${startNo} 〜 ${endNo}) 内に単語が存在しません。`);
+    return;
+  }
+
+  const actualCount = Math.min(sampleCount, rangeWords.length);
+  const shuffled = shuffleArray([...rangeWords]);
+  const selectedWords = shuffled.slice(0, actualCount);
+
+  openRangeAiPassageModal(selectedWords, { start: startNo, end: endNo });
+}
+
 function openAiPassageModal(source = "session") {
   let targets = [];
   let isRandomFallback = false;
@@ -3433,3 +3754,177 @@ async function loadLeaderboard() {
     listEl.innerHTML = `<p class="text-xs text-rose-400 text-center py-6">ランキング取得失敗<br><span class="text-[10px] opacity-80">${e.code || e.message}</span></p>`;
   }
 }
+function renderCurrentFlashcard() {
+  clearFlashcardTimer();
+  const q = flashcardSession.questions[flashcardSession.currentIndex];
+  if (!q) {
+    alert("フラッシュカードが完了しました！お疲れ様でした。");
+    quitFlashcardSession();
+    return;
+  }
+
+  flashcardSession.isFlipped = false;
+  flashcardSession.remainingMs = 3000;
+  flashcardSession.paused = false;
+
+  const progressEl = document.getElementById("fc-progress-text");
+  if (progressEl) progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length}`;
+
+  const noEl = document.getElementById("fc-word-no");
+  if (noEl) noEl.textContent = `No. ${q.no}`;
+
+  const posEl = document.getElementById("fc-pos-badge");
+  if (posEl) posEl.textContent = q.pos || "名詞";
+
+  const wordEl = document.getElementById("fc-word-text");
+  if (wordEl) wordEl.textContent = q.word;
+
+  const kanaEl = document.getElementById("fc-kana-text");
+  if (kanaEl) {
+    kanaEl.textContent = q.kana || "";
+    kanaEl.style.display = appState.showKana && q.kana ? "block" : "none";
+  }
+
+  const meaningEl = document.getElementById("fc-meaning-text");
+  if (meaningEl) meaningEl.textContent = q.meaning;
+
+  const frontEl = document.getElementById("fc-front-content");
+  const backEl = document.getElementById("fc-back-content");
+  const actionBtns = document.getElementById("fc-action-buttons");
+
+  if (frontEl) frontEl.classList.remove("hidden");
+  if (backEl) backEl.classList.add("hidden");
+  if (actionBtns) actionBtns.classList.add("hidden");
+
+  const autoSpeech = document.getElementById("auto-speech-toggle")?.checked ?? true;
+  if (autoSpeech && typeof playSpeech === "function") {
+    playSpeech(q.word);
+  }
+
+  startFlashcardTimer();
+}
+
+function startFlashcardTimer() {
+  clearFlashcardTimer();
+  flashcardSession.timerStartTimestamp = Date.now();
+  const totalMs = flashcardSession.remainingMs;
+
+  const timerBar = document.getElementById("fc-timer-bar");
+  if (timerBar) timerBar.style.width = "100%";
+
+  flashcardSession.timerInterval = setInterval(() => {
+    if (flashcardSession.paused || flashcardSession.isFlipped) return;
+
+    const elapsed = Date.now() - flashcardSession.timerStartTimestamp;
+    const currentRemaining = Math.max(0, totalMs - elapsed);
+    flashcardSession.remainingMs = currentRemaining;
+
+    const pct = (currentRemaining / 3000) * 100;
+    if (timerBar) timerBar.style.width = `${pct}%`;
+
+    if (currentRemaining <= 0) {
+      clearFlashcardTimer();
+      flipFlashcard();
+    }
+  }, 50);
+}
+
+function flipFlashcard() {
+  if (!flashcardSession.active || flashcardSession.isFlipped || flashcardSession.paused) return;
+  clearFlashcardTimer();
+  flashcardSession.isFlipped = true;
+
+  const frontEl = document.getElementById("fc-front-content");
+  const backEl = document.getElementById("fc-back-content");
+  const actionBtns = document.getElementById("fc-action-buttons");
+  const timerBar = document.getElementById("fc-timer-bar");
+
+  if (frontEl) frontEl.classList.add("hidden");
+  if (backEl) backEl.classList.remove("hidden");
+  if (actionBtns) actionBtns.classList.remove("hidden");
+  if (timerBar) timerBar.style.width = "0%";
+}
+
+function toggleFlashcardPause() {
+  if (!flashcardSession.active || flashcardSession.isFlipped) return;
+  flashcardSession.paused = !flashcardSession.paused;
+
+  const pauseBtn = document.querySelector("#flashcard-screen button[onclick='toggleFlashcardPause()']");
+  if (pauseBtn) {
+    pauseBtn.innerHTML = flashcardSession.paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+  }
+
+  if (!flashcardSession.paused) {
+    flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
+    startFlashcardTimer();
+  }
+}
+
+function playFlashcardSpeech() {
+  const q = flashcardSession.questions[flashcardSession.currentIndex];
+  if (q && typeof playSpeech === "function") {
+    playSpeech(q.word);
+  }
+}
+
+function openFlashcardAiExplanation() {
+  const q = flashcardSession.questions[flashcardSession.currentIndex];
+  if (!q) return;
+  if (typeof openWordDetailModal === "function") {
+    openWordDetailModal(q.no);
+  }
+}
+
+function answerFlashcard(isCorrect) {
+  if (!flashcardSession.active) return;
+  const q = flashcardSession.questions[flashcardSession.currentIndex];
+  if (!q) return;
+
+  const st = getWordStat(q.no);
+  if (isCorrect) {
+    st.correct = (st.correct || 0) + 1;
+    st.mastered = true;
+    updateSrsOnAnswer(q.no, true);
+  } else {
+    st.wrong = (st.wrong || 0) + 1;
+    st.mastered = false;
+    updateSrsOnAnswer(q.no, false);
+    if (!session.sessionMistakes) session.sessionMistakes = [];
+    if (!session.sessionMistakes.some((m) => m.no === q.no)) {
+      session.sessionMistakes.push(q);
+    }
+  }
+
+  const rangeKey = `${quizConfig.rangeStart}-${quizConfig.rangeEnd}`;
+  if (!appState.coveredMap[rangeKey]) appState.coveredMap[rangeKey] = [];
+  if (!appState.coveredMap[rangeKey].includes(q.no)) {
+    appState.coveredMap[rangeKey].push(q.no);
+  }
+
+  saveState(true);
+
+  flashcardSession.currentIndex++;
+  renderCurrentFlashcard();
+}
+
+document.addEventListener("keydown", (e) => {
+  const fcScreen = document.getElementById("flashcard-screen");
+  if (!fcScreen || fcScreen.classList.contains("hidden") || !flashcardSession.active) return;
+
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!flashcardSession.isFlipped) {
+      flipFlashcard();
+    }
+  } else if (e.code === "ArrowLeft") {
+    e.preventDefault();
+    if (flashcardSession.isFlipped) {
+      answerFlashcard(false);
+    }
+  } else if (e.code === "ArrowRight") {
+    e.preventDefault();
+    if (flashcardSession.isFlipped) {
+      answerFlashcard(true);
+    }
+  }
+});
