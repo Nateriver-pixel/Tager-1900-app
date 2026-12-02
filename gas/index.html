@@ -493,23 +493,17 @@ select {
             </div>
           </div>
 
-          <!-- AI長文生成機能 2ボタン（常時表示：学習データ詳細の下、連続学習の上） -->
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center gap-1.5 text-xs font-black text-indigo-500 dark:text-indigo-400">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-              <span>AI長文生成・学習</span>
-            </div>
-            <div class="space-y-2">
-              <button
-                type="button"
-                onclick="openAiPassageModal('weak')"
-                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600/90 to-purple-600/90 hover:from-indigo-500 hover:to-purple-500 text-white text-[11px] font-black flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-              >
-                <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-                <span>苦手単語からAI長文を生成して読む</span>
-              </button>
-
-              <!-- ホーム画面の指定範囲・コロケーション対応AI長文生成パネル（常時表示） -->
+          <!-- AI長文生成機能（折りたたみアコーディオン・初期非展開） -->
+          <details class="group p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <summary class="flex items-center justify-between cursor-pointer select-none list-none">
+              <div class="flex items-center gap-1.5 text-xs font-black text-indigo-500 dark:text-indigo-400">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI長文生成・学習</span>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <!-- ホーム画面の指定範囲・コロケーション対応AI長文生成パネル -->
               <div class="rounded-xl bg-white dark:bg-[#121622] border border-indigo-500/30 overflow-hidden p-3 space-y-3 text-left">
                 <div class="flex items-center gap-1.5 text-xs font-black text-indigo-400 dark:text-indigo-300">
                   <i class="fa-solid fa-sparkles"></i>
@@ -591,7 +585,7 @@ select {
                 </button>
               </div>
             </div>
-          </div>
+          </details>
 
           <!-- 連続学習 ＆ 本日のノルマ -->
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
@@ -607,97 +601,77 @@ select {
             </div>
           </div>
 
-          <!-- 中段ボタン群（3段構成・重なり解消＆ゴミ箱統合） -->
-          <div class="space-y-2">
-            <!-- 1段目: 本日の復習 ＆ 苦手特訓 -->
-            <div class="grid grid-cols-2 gap-2">
+          <!-- 中段ボタン群（2行レイアウト・コンパクト） -->
+          <div class="space-y-1.5">
+            <!-- 1行目: 本日の復習 ＆ 苦手特訓 ＆ フラッシュ（3列） -->
+            <div class="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 onclick="startSrsReviewQuiz()"
-                class="p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                class="py-2 px-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-brain text-xs"></i><span>本日の復習</span></div>
-                <div id="srs-due-badge" class="text-[10px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-brain text-[10px]"></i><span>本日の復習</span></div>
+                <div id="srs-due-badge" class="text-[9px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
               </button>
 
               <button
                 type="button"
                 onclick="openReviewConfigScreen()"
-                class="p-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                class="py-2 px-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-fire text-xs"></i><span>苦手特訓</span></div>
-                <div id="weak-candidate-badge" class="text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-fire text-[10px]"></i><span>苦手特訓</span></div>
+                <div id="weak-candidate-badge" class="text-[9px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="openFlashcardConfigFromHome()"
+                class="py-2 px-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-clone text-[10px]"></i><span>フラッシュ</span></div>
+                <div class="text-[9px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
               </button>
             </div>
 
-            <!-- 2段目: ★My単語帳 ＆ 統合ゴミ箱リセットボタン -->
-            <div class="flex items-center gap-2">
+            <!-- 2行目: ★My単語帳 ＆ 弱点即復習 ＆ 今日の復習リセットゴミ箱 -->
+            <div class="flex items-center gap-1.5">
               <button
                 type="button"
                 onclick="startBookmarkQuiz()"
-                class="flex-1 p-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                class="flex-1 py-2 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-star text-xs"></i><span>★My単語帳</span></div>
-                <div id="bookmark-count-badge" class="text-[10px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>★My単語帳</span></div>
+                <div id="bookmark-count-badge" class="text-[9px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="startQuickWeakReview()"
+                class="flex-1 py-2 px-2 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-bolt text-[10px]"></i><span id="weak-bar-label">弱点即復習 (0問)</span>
+                </div>
+                <div class="text-[9px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">即座に特訓</div>
               </button>
 
               <button
                 type="button"
                 onclick="resetTodaySrsReview()"
-                class="w-[44px] h-[44px] shrink-0 rounded-2xl bg-emerald-800/80 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center shadow-md transition active:scale-[0.98] cursor-pointer"
+                class="w-[42px] h-[42px] shrink-0 rounded-xl bg-emerald-800/80 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center shadow-sm transition active:scale-[0.98] cursor-pointer"
                 title="今日の復習リセット"
               >
                 <i class="fa-regular fa-trash-can text-sm"></i>
               </button>
             </div>
-
-            <!-- 3段目: フラッシュ ＆ 弱点即復習 -->
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onclick="openFlashcardConfigFromHome()"
-                class="p-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
-              >
-                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-clone text-xs"></i><span>フラッシュ</span></div>
-                <div class="text-[10px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
-              </button>
-
-              <button
-                type="button"
-                onclick="startQuickWeakReview()"
-                class="p-2.5 rounded-2xl bg-rose-500/90 hover:bg-rose-600 text-white text-center shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
-              >
-                <div class="font-black text-xs flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-xs"></i><span id="weak-bar-label">弱点即復習 (0問)</span></div>
-                <div class="text-[10px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">即座に特訓</div>
-              </button>
-            </div>
           </div>
 
-          <!-- 統合クイックユーティリティバー（弱点即復習＋クリア ＆ SRS間隔カスタム） -->
-          <div class="flex items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-1.5">
-              <button
-                type="button"
-                onclick="startQuickWeakReview()"
-                class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-500 dark:text-rose-400 font-black text-[11px] flex items-center gap-1.5 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-bolt text-[10px]"></i>
-                <span id="weak-bar-label">弱点即復習 (0問)</span>
-              </button>
-              <button
-                type="button"
-                onclick="resetWeakWordsOnly()"
-                class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:text-rose-400 border border-slate-200 dark:border-slate-800 text-slate-400 flex items-center justify-center shrink-0 transition cursor-pointer"
-                title="弱点履歴のみクリア"
-              >
-                <i class="fa-regular fa-trash-can text-[11px]"></i>
-              </button>
-            </div>
-
+          <!-- SRS間隔設定バー（左下の重複要素は削除済み） -->
+          <div class="flex items-center justify-end px-1">
             <button
               type="button"
               onclick="openSrsConfigModal()"
-              class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:text-indigo-400 border border-slate-200 dark:border-slate-800 text-[10px] font-bold text-slate-400 flex items-center gap-1 transition cursor-pointer"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:text-indigo-400 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-400 flex items-center gap-1 transition cursor-pointer"
             >
               <i class="fa-solid fa-sliders"></i><span>SRS間隔</span>
             </button>
