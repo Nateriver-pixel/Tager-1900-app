@@ -12,34 +12,6 @@ let flashcardSession = {
   timerStartTimestamp: 0,
 };
 
-function openFlashcardStartModal() {
-  const modal = document.getElementById("flashcard-start-modal");
-  if (!modal) return;
-
-  const orderLabelMap = {
-    random: "完全ランダム",
-    cover_all: "網羅(1周)",
-    weak_pool: "弱点プール",
-  };
-  const orderEl = document.getElementById("fc-modal-order-label");
-  const rangeEl = document.getElementById("fc-modal-range-label");
-  const countEl = document.getElementById("fc-modal-count-label");
-
-  if (orderEl) orderEl.textContent = orderLabelMap[quizConfig.order] || "完全ランダム";
-  const { start, end } = getNormalizedRange("range-start", "range-end");
-  if (rangeEl) rangeEl.textContent = `No.${start} 〜 ${end}`;
-  const countInput = document.getElementById("question-count-input");
-  const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
-  if (countEl) countEl.textContent = `${count}問`;
-
-  modal.classList.remove("hidden");
-}
-
-function closeFlashcardStartModal() {
-  const modal = document.getElementById("flashcard-start-modal");
-  if (modal) modal.classList.add("hidden");
-}
-
 function quitFlashcardSession() {
   clearFlashcardTimer();
   flashcardSession.active = false;
@@ -47,10 +19,10 @@ function quitFlashcardSession() {
   showStartScreen();
 }
 function startFlashcardSession() {
-  closeFlashcardStartModal();
   clearFlashcardTimer();
-  document.getElementById("flashcard-start-modal")?.classList.add("hidden");
+  document.getElementById("flashcard-screen")?.classList.remove("hidden");
   document.getElementById("dashboard-screen")?.classList.add("hidden");
+  document.getElementById("config-screen")?.classList.add("hidden");
 
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const allWords = getAllWords();
@@ -1416,15 +1388,19 @@ function renderDifficultyButtons() {
   containers.forEach(({ id, context }) => {
     const el = document.getElementById(id);
     if (!el) return;
+    const isFlashcardPending = context === "normal" && quizConfig.mode === "flashcard";
     const selectedDiff = context === "review" ? reviewConfig.difficulty : quizConfig.difficulty;
     const activeCls = context === "review" ? "bg-rose-600 text-white" : "bg-indigo-600 text-white";
 
     el.innerHTML = Object.values(DIFFICULTIES)
       .map((d) => {
         const isSel = !isFlashcardPending && d.id === selectedDiff;
-        const cls = isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
+        const cls = isFlashcardPending
+          ? "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 opacity-50 pointer-events-none"
+          : (isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300");
+        const disabledAttr = isFlashcardPending ? "disabled" : "";
         return `
-          <button type="button" onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
+          <button type="button" ${disabledAttr} onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
             <div class="font-black text-xs leading-tight">${d.label}</div>
             <div class="text-[9px] opacity-85 font-bold mt-0.5">${d.time}秒</div>
           </button>
@@ -1519,6 +1495,9 @@ function openFlashcardConfigFromHome() {
 
 function selectQuizMode(mode) {
   quizConfig.mode = mode;
+  if (mode !== "flashcard") {
+    quizConfig.difficulty = "basic";
+  }
   if (mode === "typing" && quizConfig.direction !== "ja_en") {
     quizConfig.direction = "ja_en";
     ["direction-select-home", "review-direction-select", "direction-select-result"].forEach((id) => {
@@ -1534,6 +1513,7 @@ function selectQuizMode(mode) {
         ? "py-2.5 px-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
         : "py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer";
   });
+  renderDifficultyButtons();
 }
 
 function selectPosFilter(pos) {
@@ -3971,7 +3951,7 @@ function forceFlashcardQuit(dest) {
 
   if (dest === "config") {
     document.getElementById("dashboard-screen")?.classList.remove("hidden");
-    openFlashcardStartModal();
+    openConfigScreen(true);
   } else {
     showStartScreen();
   }
