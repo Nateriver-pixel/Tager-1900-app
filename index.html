@@ -283,6 +283,42 @@
                   </div>
                 </div>
 
+                <div class="space-y-1.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  <label class="text-[10px] font-black text-slate-400 flex items-center justify-between">
+                    <span>英文の難易度レベル</span>
+                    <span id="home-ai-diff-desc" class="text-indigo-400 font-bold">英検2級〜共通テスト寸前</span>
+                  </label>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-easy"
+                      onclick="setHomeAiDifficulty('easy')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>やさしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">準2級相当</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-normal"
+                      onclick="setHomeAiDifficulty('normal')"
+                      class="py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>ふつう</span>
+                      <span class="text-[9px] opacity-90 mt-0.5">2級〜共テ寸前</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-hard"
+                      onclick="setHomeAiDifficulty('hard')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>むずかしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">共テ〜難関私大</span>
+                    </button>
+                  </div>
+                </div>
+
                 <button
                   type="button"
                   onclick="submitHomeAiPassageGeneration()"

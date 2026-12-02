@@ -97,13 +97,24 @@ const RANGE_PASSAGE_SCHEMA = {
 /**
  * モードに応じたプロンプト・スキーマ・最適戦略を構築する
  */
+function getDifficultyInstruction(difficulty) {
+  if (difficulty === "easy") {
+    return "【難易度設定：英検準2級相当（やさしい）】指定単語以外の語彙は中学〜高校基礎レベルの平易な単語のみを使用してください。1文の長さは10〜16語程度と短めに抑え、複雑な関係詞節や分詞構文の多重修飾を避け、日常・身近な話題やストーリー中心で意味がまっすぐ取れる読みやすい英文にしてください。";
+  }
+  if (difficulty === "hard") {
+    return "【難易度設定：共通テスト標準〜難関私大（GMARCH・早慶基礎）・河合/進研模試レベル（むずかしい）】知的で論理的・抽象的な評論や科学・社会系の英文にしてください。分詞構文・関係詞節・無生物主語・強調・挿入などの大学入試重要構文を自然に織り交ぜ、精読しがいのある骨太な文章にしてください。";
+  }
+  return "【難易度設定：英検2級〜共通テスト寸前レベル（ふつう）】指定単語以外は高校標準レベルの語彙を使用してください。1文の長さは15〜22語程度を目安に、基本的な関係代名詞・接続詞・不定詞・動名詞を自然な範囲で使い、論旨が明確でスムーズに意味が取れる標準的な説明文・エッセイにしてください。";
+}
+
 function buildRequestConfig(body) {
   const mode = body.mode || "word";
+  const diffInstruction = getDifficultyInstruction(body.difficulty);
 
   if (mode === "range_passage") {
     const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning}${w.pos ? "/" + w.pos : ""})`).join("、") : "";
     return {
-      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、河合・進研模試レベルの自然で論理的な英文（150〜250語程度）を作成してください。\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
+      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、自然で論理的な英文（150〜250語程度）を作成してください。\n${diffInstruction}\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
       schema: RANGE_PASSAGE_SCHEMA,
       maxOutputTokens: 3000,
       thinkingLevel: "low",
@@ -120,7 +131,7 @@ function buildRequestConfig(body) {
     const targetLength = body.length === "mini" || body.length === "short" ? "80〜110語" : body.length === "long" ? "180〜220語" : "130〜160語";
 
     return {
-      prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の知的で読み応えのある英語長文（評論・科学・社会）を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n【必須単語】${wordList}`,
+      prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の英語長文を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n${diffInstruction}\n【必須単語】${wordList}`,
       schema: PASSAGE_SCHEMA,
       maxOutputTokens: 2800,
       thinkingLevel: "low",

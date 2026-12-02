@@ -575,6 +575,42 @@ select {
                   </div>
                 </div>
 
+                <div class="space-y-1.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  <label class="text-[10px] font-black text-slate-400 flex items-center justify-between">
+                    <span>英文の難易度レベル</span>
+                    <span id="home-ai-diff-desc" class="text-indigo-400 font-bold">英検2級〜共通テスト寸前</span>
+                  </label>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-easy"
+                      onclick="setHomeAiDifficulty('easy')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>やさしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">準2級相当</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-normal"
+                      onclick="setHomeAiDifficulty('normal')"
+                      class="py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>ふつう</span>
+                      <span class="text-[9px] opacity-90 mt-0.5">2級〜共テ寸前</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-hard"
+                      onclick="setHomeAiDifficulty('hard')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>むずかしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">共テ〜難関私大</span>
+                    </button>
+                  </div>
+                </div>
+
                 <button
                   type="button"
                   onclick="submitHomeAiPassageGeneration()"
@@ -15623,6 +15659,7 @@ async function generateRangeAiPassage() {
   try {
     const data = await callGeminiBackend({
       mode: "range_passage",
+      difficulty: homeAiDifficulty,
       words: rangeAiPassageState.words.map((w) => ({ word: w.word, meaning: w.meaning, pos: w.pos || "" })),
     });
 
@@ -18364,6 +18401,30 @@ function finishQuiz() {
 // ==========================================
 let homeAiAccordionOpen = false;
 let homeAiMode = "weak"; // "weak" or "range"
+let homeAiDifficulty = "normal"; // "easy" | "normal" | "hard"
+
+function setHomeAiDifficulty(diff) {
+  homeAiDifficulty = diff;
+  const levels = ["easy", "normal", "hard"];
+  const descMap = {
+    easy: "英検準2級相当（平易・短め）",
+    normal: "英検2級〜共通テスト寸前",
+    hard: "共通テスト標準〜難関私大レベル",
+  };
+  levels.forEach((lv) => {
+    const btn = document.getElementById(`home-ai-diff-btn-${lv}`);
+    if (!btn) return;
+    if (lv === diff) {
+      btn.className = "py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer";
+    } else {
+      btn.className = "py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer";
+    }
+  });
+  const descEl = document.getElementById("home-ai-diff-desc");
+  if (descEl) {
+    descEl.textContent = descMap[diff] || descMap.normal;
+  }
+}
 
 function setHomeAiMode(mode) {
   homeAiMode = mode;
@@ -18486,6 +18547,7 @@ async function generateAiPassage(lengthType = "mini") {
   try {
     const data = await callGeminiBackend({
       mode: "passage",
+      difficulty: homeAiDifficulty,
       words: aiPassageTargetWords.map((w) => ({ word: w.word, meaning: w.meaning })),
       length: lengthType,
     });
