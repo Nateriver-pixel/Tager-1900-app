@@ -43,11 +43,14 @@ function closeFlashcardStartModal() {
 function quitFlashcardSession() {
   clearFlashcardTimer();
   flashcardSession.active = false;
+  document.getElementById("flashcard-screen")?.classList.add("hidden");
   showStartScreen();
 }
 function startFlashcardSession() {
   closeFlashcardStartModal();
   clearFlashcardTimer();
+  document.getElementById("flashcard-start-modal")?.classList.add("hidden");
+  document.getElementById("dashboard-screen")?.classList.add("hidden");
 
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const allWords = getAllWords();
@@ -3995,6 +3998,15 @@ function answerFlashcard(isCorrect) {
   saveState(true);
 
   flashcardSession.currentIndex++;
+  if (flashcardSession.currentIndex >= flashcardSession.questions.length) {
+    clearFlashcardTimer();
+    flashcardSession.active = false;
+    document.getElementById("flashcard-screen")?.classList.add("hidden");
+    document.getElementById("dashboard-screen")?.classList.remove("hidden");
+    updateDashboardUI();
+    alert("フラッシュカードが完了しました！お疲れ様でした。");
+    return;
+  }
   renderCurrentFlashcard();
 }
 
