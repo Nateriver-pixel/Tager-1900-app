@@ -2,7 +2,7 @@ function doGet() {
   return HtmlService.createHtmlOutputFromFile("index").setTitle("英単語アプリ").addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
-const GAS_SYSTEM_INSTRUCTION = "日本の難関大学受験・英検2級指導のプロ英語講師として、受験生が記憶に定着し精読力が身につく実践的かつ簡潔なJSONデータのみを出力してください。";
+const GAS_SYSTEM_INSTRUCTION = "日本の難関大学受験・河合/進研模試・英検指導のプロ英語講師として、実際の入試や英検で出題される本格的で知的な英文と、英語の語順や無生物主語・関係詞を引きずらない自然でこなれた日本語訳（直訳調は厳禁）を含むJSONデータのみを出力してください。";
 
 const GAS_WORD_SCHEMA = {
   type: "OBJECT",
@@ -92,13 +92,15 @@ const GAS_RANGE_PASSAGE_SCHEMA = {
 
 function getGasDifficultyInstruction(difficulty) {
   if (difficulty === "easy") {
-    return "【難易度設定：英検準2級相当（やさしい）】指定単語以外の語彙は中学〜高校基礎レベルの平易な単語のみを使用してください。1文の長さは10〜16語程度と短めに抑え、複雑な関係詞節や分詞構文の多重修飾を避け、日常・身近な話題やストーリー中心で意味がまっすぐ取れる読みやすい英文にしてください。";
+    return "【難易度設定：英検準2級相当（やさしい）】テーマは英検準2級の長文読解で頻出の「身近な社会習慣・異文化理解・環境保護・テクノロジーと日常の変化・健康・ボランティア」から1つ選んでください。指定単語以外は中学〜高校基礎レベルの平易な語彙のみを使用し、1文は10〜16語程度と短めに抑え、多重修飾を避けた読みやすい英文にしてください。";
   }
   if (difficulty === "hard") {
-    return "【難易度設定：共通テスト標準〜難関私大（GMARCH・早慶基礎）・河合/進研模試レベル（むずかしい）】知的で論理的・抽象的な評論や科学・社会系の英文にしてください。分詞構文・関係詞節・無生物主語・強調・挿入などの大学入試重要構文を自然に織り交ぜ、精読しがいのある骨太な文章にしてください。";
+    return "【難易度設定：共通テスト標準〜難関私大（GMARCH・早慶基礎）・河合/進研模試レベル（むずかしい）】テーマは河合全統記述・進研模試・難関私大入試で頻出の「認知心理学・行動経済学・AIと倫理・言語学と文化・科学哲学・環境倫理・歴史的パラダイムシフト」から1つ選び、本格的で論理的な評論文にしてください。分詞構文・関係詞節・無生物主語・強調・挿入などの重要構文を自然に織り交ぜ、精読しがいのある骨太な文章にしてください。";
   }
-  return "【難易度設定：英検2級〜共通テスト寸前レベル（ふつう）】指定単語以外は高校標準レベルの語彙を使用してください。1文の長さは15〜22語程度を目安に、基本的な関係代名詞・接続詞・不定詞・動名詞を自然な範囲で使い、論旨が明確でスムーズに意味が取れる標準的な説明文・エッセイにしてください。";
+  return "【難易度設定：英検2級〜共通テスト寸前レベル（ふつう）】テーマは英検2級や共通テストリーディングで頻出の「SNSとコミュニケーション・都市と自然の共生・教育や働き方の変化・科学の発見や技術革新・消費者心理」から1つ選んでください。指定単語以外は高校標準レベルの語彙を使用し、1文は15〜22語程度を目安に、基本的な関係代名詞・接続詞・不定詞を自然な範囲で使い、論旨が明確な標準的説明文にしてください。";
 }
+
+const GAS_NATURAL_JA_INSTRUCTION = "【日本語訳の厳守事項】英語の語順や無生物主語・受動態・関係代名詞をそのまま直訳した不自然な翻訳調は絶対に避け、日本語として違和感なくスッと頭に入る自然で洗練された文章に意訳・整形してください。";
 
 function buildGasRequestConfig(body) {
   const mode = body.mode || "word";
@@ -107,7 +109,7 @@ function buildGasRequestConfig(body) {
   if (mode === "range_passage") {
     const wordList = Array.isArray(body.words) ? body.words.map((w) => `${w.word}(${w.meaning}${w.pos ? "/" + w.pos : ""})`).join("、") : "";
     return {
-      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、自然で論理的な英文（150〜250語程度）を作成してください。\n${diffInstruction}\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
+      prompt: `以下の指定単語リスト（品詞・意味を含む）をすべて使用し、模試・入試・英検本番さながらの自然で論理的な英文（150〜250語程度）を作成してください。\n${diffInstruction}\n${GAS_NATURAL_JA_INSTRUCTION}\n【最重要条件】渡された単語は単なる羅列ではなく、可能な限り自然なコロケーション（動詞＋目的語、形容詞＋名詞）や熟語表現として文中に組み込んでください。\n【指定単語リスト】${wordList}`,
       schema: GAS_RANGE_PASSAGE_SCHEMA,
       maxOutputTokens: 3000,
       thinkingLevel: "LOW",
@@ -120,7 +122,7 @@ function buildGasRequestConfig(body) {
     const targetLength = body.length === "mini" || body.length === "short" ? "80〜110語" : body.length === "long" ? "180〜220語" : "130〜160語";
 
     return {
-      prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の英語長文を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n${diffInstruction}\n【必須単語】${wordList}`,
+      prompt: `次の英単語をすべて自然に組み込んだ${targetLength}の模試・入試・英検レベルの英語長文を作成し、全訳・読解ポイント・全1文ずつの精読ガイド(sentenceGuides)・重要表現2〜4個(keyExpressions)を出力してください。\n${diffInstruction}\n${GAS_NATURAL_JA_INSTRUCTION}\n【必須単語】${wordList}`,
       schema: GAS_PASSAGE_SCHEMA,
       maxOutputTokens: 2800,
       thinkingLevel: "LOW",
