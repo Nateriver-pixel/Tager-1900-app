@@ -1129,7 +1129,7 @@ async function resetStatsData() {
 
 // 画面遷移・テーマ・表示切替
 function hideAllScreens() {
-  ["dashboard-screen", "review-config-screen", "config-screen", "quiz-screen", "result-screen"].forEach((id) => {
+  ["dashboard-screen", "review-config-screen", "config-screen", "quiz-screen", "result-screen", "flashcard-screen"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.classList.add("hidden");
   });
@@ -1171,6 +1171,9 @@ function clearAllQuizTimers() {
 function showStartScreen() {
   session.active = false;
   session.isPaused = false;
+  flashcardSession.active = false;
+  flashcardSession.paused = false;
+  clearFlashcardTimer();
   clearAllQuizTimers();
   hideAllOverlays();
   hideAllScreens();
@@ -1397,7 +1400,9 @@ function renderDifficultyButtons() {
         const isSel = !isFlashcardPending && d.id === selectedDiff;
         const cls = isFlashcardPending
           ? "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 opacity-50 pointer-events-none"
-          : (isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300");
+          : isSel
+            ? activeCls
+            : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
         const disabledAttr = isFlashcardPending ? "disabled" : "";
         return `
           <button type="button" ${disabledAttr} onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">

@@ -1112,11 +1112,21 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-center">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="toggleFlashcardPause()"
+              class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
+            </button>
+
             <div class="flex items-center gap-2">
               <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
               <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
             </div>
+
+            <div class="w-16"></div>
           </div>
 
           <!-- タイマープログレスバー -->

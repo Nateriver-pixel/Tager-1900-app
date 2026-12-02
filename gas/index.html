@@ -1404,11 +1404,21 @@ select {
             </div>
           </div>
 
-          <div class="flex items-center justify-center">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="toggleFlashcardPause()"
+              class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
+            </button>
+
             <div class="flex items-center gap-2">
               <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
               <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
             </div>
+
+            <div class="w-16"></div>
           </div>
 
           <!-- タイマープログレスバー -->
@@ -16729,7 +16739,7 @@ async function resetStatsData() {
 
 // 画面遷移・テーマ・表示切替
 function hideAllScreens() {
-  ["dashboard-screen", "review-config-screen", "config-screen", "quiz-screen", "result-screen"].forEach((id) => {
+  ["dashboard-screen", "review-config-screen", "config-screen", "quiz-screen", "result-screen", "flashcard-screen"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.classList.add("hidden");
   });
@@ -16771,6 +16781,9 @@ function clearAllQuizTimers() {
 function showStartScreen() {
   session.active = false;
   session.isPaused = false;
+  flashcardSession.active = false;
+  flashcardSession.paused = false;
+  clearFlashcardTimer();
   clearAllQuizTimers();
   hideAllOverlays();
   hideAllScreens();
@@ -16997,7 +17010,9 @@ function renderDifficultyButtons() {
         const isSel = !isFlashcardPending && d.id === selectedDiff;
         const cls = isFlashcardPending
           ? "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 opacity-50 pointer-events-none"
-          : (isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300");
+          : isSel
+            ? activeCls
+            : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
         const disabledAttr = isFlashcardPending ? "disabled" : "";
         return `
           <button type="button" ${disabledAttr} onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
