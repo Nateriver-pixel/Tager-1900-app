@@ -3966,14 +3966,20 @@ function answerFlashcard(isCorrect) {
   if (!q) return;
 
   const st = getWordStat(q.no);
+  const DAY_MS = 24 * 60 * 60 * 1000;
   if (isCorrect) {
     st.correct = (st.correct || 0) + 1;
-    st.mastered = true;
-    updateSrsOnAnswer(q.no, true);
+    st.streak = (st.streak || 0) + 1;
+    if (st.streak >= 2) st.mastered = true;
+    const intervals = appState.srsIntervals || [1, 3, 7, 14, 30];
+    const stepDays = intervals[Math.min(intervals.length - 1, Math.max(0, st.streak - 1))] || 1;
+    st.nextReviewAt = Date.now() + stepDays * DAY_MS;
   } else {
     st.wrong = (st.wrong || 0) + 1;
+    st.streak = 0;
     st.mastered = false;
-    updateSrsOnAnswer(q.no, false);
+    st.lastMistakeAt = Date.now();
+    st.nextReviewAt = Date.now();
     if (!session.sessionMistakes) session.sessionMistakes = [];
     if (!session.sessionMistakes.some((m) => m.no === q.no)) {
       session.sessionMistakes.push(q);
