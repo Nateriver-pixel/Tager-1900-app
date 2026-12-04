@@ -760,6 +760,11 @@ function loadState() {
       const parsed = JSON.parse(raw);
       appState = { ...appState, ...parsed };
       if (!appState.wordStats) appState.wordStats = {};
+      for (const st of Object.values(appState.wordStats)) {
+        if (st && (st.correct || 0) === 0 && st.mastered === true) {
+          st.mastered = false;
+        }
+      }
       if (!appState.coveredMap) appState.coveredMap = {};
       if (!appState.coveredLapMap) appState.coveredLapMap = {};
       if (!appState.flashWeakMap) appState.flashWeakMap = {};
@@ -1372,7 +1377,11 @@ function resetWeakWordsOnly() {
   if (!confirm("弱点リストのミス記録だけをリセットしますか？")) return;
   for (const st of Object.values(appState.wordStats)) {
     st.wrong = 0;
-    st.mastered = true;
+    if ((st.correct || 0) === 0) {
+      st.mastered = false;
+    } else if ((st.streak || 0) >= 2 || (st.correct || 0) > 0) {
+      st.mastered = true;
+    }
   }
   saveState(true);
   updateDashboardUI();
@@ -3330,9 +3339,16 @@ function renderReferenceList() {
   if (!container) return;
 
   let list = getAllWords();
-  if (session.refFilter === "weak") list = list.filter((w) => (getWordStat(w.no).wrong || 0) > 0 && !getWordStat(w.no).mastered);
-  else if (session.refFilter === "unmastered") list = list.filter((w) => !getWordStat(w.no).mastered);
-  else if (session.refFilter === "bookmarked") list = list.filter((w) => !!getWordStat(w.no).bookmarked);
+  if (session.refFilter === "weak") {
+    list = list.filter((w) => {
+      const st = appState.wordStats[w.no];
+      return st && (st.wrong || 0) > 0 && !st.mastered;
+    });
+  } else if (session.refFilter === "unmastered") {
+    list = list.filter((w) => !appState.wordStats[w.no]?.mastered);
+  } else if (session.refFilter === "bookmarked") {
+    list = list.filter((w) => !!appState.wordStats[w.no]?.bookmarked);
+  }
 
   if (query) {
     list = list.filter((w) => String(w.no) === query || (w.word || "").toLowerCase().includes(query) || (w.meaning || "").includes(query));
