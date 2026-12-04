@@ -428,7 +428,10 @@
           >
             <span class="flex items-center gap-1.5">
               <i class="fa-solid fa-list-check text-rose-400 text-[11px]"></i>
-              <span>苦手単語を確認（現在の登録数: <span id="weak-check-count" class="text-rose-400 font-black">0</span>語）</span>
+              <span
+                >苦手単語を確認（4択・スペル: <span id="weak-check-count" class="text-rose-400 font-black">0</span>語 / フラッシュ:
+                <span id="flash-weak-check-count" class="text-indigo-400 font-black">0</span>語）</span
+              >
             </span>
             <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
           </button>
@@ -588,7 +591,7 @@
                 onclick="selectQuizOrder('weak_pool')"
                 class="py-2 px-1.5 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
               >
-                <i class="fa-solid fa-fire text-rose-500"></i><span>弱点プール</span>
+                <i class="fa-solid fa-fire text-rose-500"></i><span>苦手単語</span>
               </button>
             </div>
             <p id="order-desc-text" class="text-[10px] font-bold text-slate-400">毎回範囲内からランダムに抽出します</p>
@@ -1248,7 +1251,7 @@
             <p id="result-range-info" class="text-xs font-bold text-slate-400">獲得ポイント: +0 pt</p>
           </div>
 
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black">
+          <div id="result-combo-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black">
             <i class="fa-solid fa-fire"></i>
             <span>最大連続コンボ: <strong id="max-combo-num">0</strong> COMBO</span>
           </div>
@@ -1264,16 +1267,26 @@
             >
               <i class="fa-solid fa-wand-magic-sparkles"></i><span>今回ミスした単語でAI長文を作る（ミニ / 長め）</span>
             </button>
-            <button type="button" onclick="startQuiz('session_review')" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm cursor-pointer">
-              <i class="fa-solid fa-rotate-right mr-1"></i>今回間違えた単語だけすぐ復習
+            <button
+              type="button"
+              id="result-review-btn"
+              onclick="handleResultReviewClick()"
+              class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-rotate-right mr-1"></i><span id="result-review-btn-text">今回間違えた単語だけすぐ復習</span>
             </button>
-            <button type="button" onclick="startQuiz('normal')" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm cursor-pointer">
-              <i class="fa-solid fa-play mr-1"></i>同じ条件でもう1セット挑戦！
+            <button
+              type="button"
+              id="result-retry-btn"
+              onclick="handleResultRetryClick()"
+              class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-play mr-1"></i><span id="result-retry-btn-text">同じ条件でもう1セット挑戦！</span>
             </button>
 
             <div class="pt-1">
-              <button type="button" onclick="toggleResultQuickConfig()" class="text-[11px] font-bold text-indigo-400 hover:underline cursor-pointer">
-                <i class="fa-solid fa-sliders mr-1"></i>出題数・難易度・方向を変更
+              <button type="button" id="result-quick-config-toggle" onclick="toggleResultQuickConfig()" class="text-[11px] font-bold text-indigo-400 hover:underline cursor-pointer">
+                <i class="fa-solid fa-sliders mr-1"></i><span id="result-quick-config-toggle-text">出題数・難易度・方向を変更</span>
               </button>
               <div id="result-quick-config" class="hidden mt-2 p-3 rounded-2xl bg-[#181d2c] border border-slate-800 text-left space-y-2.5">
                 <select id="direction-select-result" onchange="setQuizDirection(this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs">
@@ -1285,11 +1298,62 @@
                   <input type="range" id="result-count-slider" min="5" max="200" step="5" value="10" oninput="syncResultCount(this.value)" class="w-full accent-indigo-600 cursor-pointer" />
                 </div>
                 <div id="result-diff-container" class="grid grid-cols-5 gap-1"></div>
+                <div id="result-fc-config" class="hidden space-y-2.5">
+                  <div>
+                    <div class="text-[10px] font-black text-slate-400 mb-1">範囲（開始 No. 〜 終了 No.）</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <input
+                        type="number"
+                        id="result-fc-range-start"
+                        min="1"
+                        max="1900"
+                        value="1"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs text-center text-white"
+                      />
+                      <input
+                        type="number"
+                        id="result-fc-range-end"
+                        min="1"
+                        max="1900"
+                        value="1900"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs text-center text-white"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-black text-slate-400 mb-1">出題順</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        id="result-fc-order-random"
+                        onclick="setResultFlashcardOrder('random')"
+                        class="py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer"
+                      >
+                        完全ランダム
+                      </button>
+                      <button
+                        type="button"
+                        id="result-fc-order-cover"
+                        onclick="setResultFlashcardOrder('cover_all')"
+                        class="py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+                      >
+                        網羅(1周)
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="openConfigScreen()" class="py-2.5 rounded-xl bg-[#181d2c] border border-slate-800 text-xs font-bold text-slate-300 cursor-pointer">出題設定へ</button>
+              <button
+                type="button"
+                id="result-config-btn"
+                onclick="handleResultConfigClick()"
+                class="py-2.5 rounded-xl bg-[#181d2c] border border-slate-800 text-xs font-bold text-slate-300 cursor-pointer"
+              >
+                出題設定へ
+              </button>
               <button type="button" onclick="showStartScreen()" class="py-2.5 rounded-xl bg-[#181d2c] border border-slate-800 text-xs font-bold text-slate-300 cursor-pointer">ホームへ戻る</button>
             </div>
           </div>
@@ -1363,17 +1427,32 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
+        <div class="flex rounded-xl bg-slate-900/80 p-1 border border-slate-800 text-xs font-bold">
+          <button
+            type="button"
+            id="weak-modal-tab-quiz"
+            onclick="switchWeakModalTab('quiz')"
+            class="flex-1 py-1.5 rounded-lg bg-indigo-600 text-white font-black text-center transition cursor-pointer"
+          >
+            4択・スペル
+          </button>
+          <button
+            type="button"
+            id="weak-modal-tab-flash"
+            onclick="switchWeakModalTab('flash')"
+            class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white font-bold text-center transition cursor-pointer"
+          >
+            フラッシュカード
+          </button>
+        </div>
         <div id="weak-words-modal-list" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
         <button
           id="weak-words-modal-start-btn"
           type="button"
-          onclick="
-            closeWeakWordsModal();
-            startQuickWeakReview();
-          "
+          onclick="startWeakModalReview()"
           class="w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer"
         >
-          <i class="fa-solid fa-bolt"></i><span>苦手単語だけで復習スタート</span>
+          <i class="fa-solid fa-bolt"></i><span id="weak-words-modal-start-btn-text">4択・スペルで復習スタート</span>
         </button>
       </div>
     </div>

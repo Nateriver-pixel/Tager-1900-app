@@ -158,16 +158,18 @@ function quitFlashcardSession() {
   showStartScreen();
 }
 function startFlashcardSession() {
+  window.isFlashcardPending = false;
+  isFlashcardPending = false;
   clearFlashcardTimer();
-  document.getElementById("flashcard-screen")?.classList.remove("hidden");
-  document.getElementById("dashboard-screen")?.classList.add("hidden");
-  document.getElementById("config-screen")?.classList.add("hidden");
 
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const allWords = getAllWords();
+  const posFilter = quizConfig.posFilter || "all";
   const basePool = allWords.filter((w) => {
     const no = Number(w.no);
-    return !isNaN(no) && no >= start && no <= end;
+    if (isNaN(no) || no < start || no > end) return false;
+    if (posFilter !== "all" && w.pos !== posFilter) return false;
+    return true;
   });
 
   if (basePool.length === 0) {
@@ -175,10 +177,32 @@ function startFlashcardSession() {
     return;
   }
 
-  let questions = shuffleArray(basePool);
   const countInput = document.getElementById("question-count-input");
   const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
-  questions = questions.slice(0, count);
+  const order = quizConfig.order || "random";
+  let questions = [];
+
+  if (order === "weak_pool") {
+    const flashWeakMap = appState.flashWeakMap || {};
+    const weakPool = basePool.filter((w) => !!flashWeakMap[w.no]);
+    if (weakPool.length === 0) {
+      alert("苦手単語が指定範囲内にありません！");
+      return;
+    }
+    questions = shuffleArray(weakPool).slice(0, count);
+  } else if (order === "cover_all") {
+    if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+    const rangeKey = `${start}-${end}`;
+    const coveredSet = new Set(appState.flashCoveredMap[rangeKey] || []);
+    let uncovered = basePool.filter((w) => !coveredSet.has(w.no));
+    if (uncovered.length === 0) {
+      appState.flashCoveredMap[rangeKey] = [];
+      uncovered = [...basePool];
+    }
+    questions = shuffleArray(uncovered).slice(0, count);
+  } else {
+    questions = shuffleArray(basePool).slice(0, count);
+  }
 
   flashcardSession = {
     active: true,
@@ -189,6 +213,12 @@ function startFlashcardSession() {
     remainingMs: 3000,
     timerInterval: null,
     timerStartTimestamp: 0,
+    order: order,
+    rangeStart: start,
+    rangeEnd: end,
+    count: questions.length,
+    mistakes: [],
+    correctCount: 0,
   };
 
   hideAllScreens();
@@ -199,43 +229,7 @@ function startFlashcardSession() {
 }
 
 function launchFlashcardFromSettings() {
-  window.isFlashcardPending = false;
-  isFlashcardPending = false;
-  clearFlashcardTimer();
-
-  const { start, end } = getNormalizedRange("range-start", "range-end");
-  const allWords = getAllWords();
-  const basePool = allWords.filter((w) => {
-    const no = Number(w.no);
-    return !isNaN(no) && no >= start && no <= end;
-  });
-
-  if (basePool.length === 0) {
-    alert("条件に一致する単語がありません！");
-    return;
-  }
-
-  let questions = shuffleArray(basePool);
-  const countInput = document.getElementById("question-count-input");
-  const count = parseInt(countInput?.value, 10) || quizConfig.count || 10;
-  questions = questions.slice(0, count);
-
-  flashcardSession = {
-    active: true,
-    questions: questions,
-    currentIndex: 0,
-    isFlipped: false,
-    paused: false,
-    remainingMs: 3000,
-    timerInterval: null,
-    timerStartTimestamp: 0,
-  };
-
-  hideAllScreens();
-  hideAllOverlays();
-  document.getElementById("flashcard-screen")?.classList.remove("hidden");
-
-  renderCurrentFlashcard();
+  startFlashcardSession();
 }
 
 function clearFlashcardTimer() {
@@ -650,6 +644,8 @@ let appState = {
   srsIntervals: [1, 3, 7, 14, 30],
   wordStats: {},
   coveredMap: {},
+  flashWeakMap: {},
+  flashCoveredMap: {},
 };
 
 let quizConfig = {
@@ -764,6 +760,8 @@ function loadState() {
       appState = { ...appState, ...parsed };
       if (!appState.wordStats) appState.wordStats = {};
       if (!appState.coveredMap) appState.coveredMap = {};
+      if (!appState.flashWeakMap) appState.flashWeakMap = {};
+      if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
       if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7];
       const statsSum = computeTotalAnswersFromStats(appState.wordStats);
       appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, statsSum);
@@ -1087,6 +1085,11 @@ function updateDashboardUI() {
   const weakCheckCount = document.getElementById("weak-check-count");
   if (weakCheckCount) weakCheckCount.textContent = weakCount;
 
+  const flashWeakCheckCount = document.getElementById("flash-weak-check-count");
+  if (flashWeakCheckCount) {
+    flashWeakCheckCount.textContent = Object.keys(appState.flashWeakMap || {}).length;
+  }
+
   setStatsDisplayMode(appState.statsDisplayMode || "mastery", false);
 }
 
@@ -1194,38 +1197,161 @@ function resetTodaySrsReview() {
   updateDashboardUI();
 }
 
-function openWeakWordsModal() {
+let currentWeakModalTab = "quiz";
+
+function openWeakWordsModal(defaultTab = "quiz") {
   const modal = document.getElementById("weak-words-modal");
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  switchWeakModalTab(defaultTab);
+}
+
+function switchWeakModalTab(tab = "quiz") {
+  currentWeakModalTab = tab;
+  const tabQuiz = document.getElementById("weak-modal-tab-quiz");
+  const tabFlash = document.getElementById("weak-modal-tab-flash");
   const listEl = document.getElementById("weak-words-modal-list");
   const startBtn = document.getElementById("weak-words-modal-start-btn");
-  if (!modal || !listEl) return;
+  const startBtnText = document.getElementById("weak-words-modal-start-btn-text");
 
-  const weakWords = getFilteredReviewWords("all_weak", 1, 1500);
-  if (weakWords.length === 0) {
-    listEl.innerHTML = `<div class="py-8 text-center text-xs font-bold text-slate-400">現在苦手単語はありません</div>`;
+  if (tabQuiz && tabFlash) {
+    if (tab === "quiz") {
+      tabQuiz.className = "flex-1 py-1.5 rounded-lg bg-indigo-600 text-white font-black text-center transition cursor-pointer";
+      tabFlash.className = "flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white font-bold text-center transition cursor-pointer";
+    } else {
+      tabFlash.className = "flex-1 py-1.5 rounded-lg bg-indigo-600 text-white font-black text-center transition cursor-pointer";
+      tabQuiz.className = "flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white font-bold text-center transition cursor-pointer";
+    }
+  }
+
+  if (startBtnText) {
+    startBtnText.textContent = tab === "quiz" ? "4択・スペルで復習スタート" : "フラッシュカードで復習スタート";
+  }
+
+  if (!listEl) return;
+
+  if (tab === "quiz") {
+    const weakWords = getFilteredReviewWords("all_weak", 1, 1500);
+    if (weakWords.length === 0) {
+      listEl.innerHTML = `<div class="py-8 text-center text-xs font-bold text-slate-400">現在4択・スペルの苦手単語はありません</div>`;
+      if (startBtn) startBtn.classList.add("hidden");
+    } else {
+      listEl.innerHTML = weakWords
+        .map((w) => {
+          const st = getWordStat(w.no);
+          const wrongCount = st.wrong || 0;
+          return `
+            <div class="p-2.5 rounded-xl bg-[#181d2c] border border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-black text-indigo-400">No.${w.no}</span>
+                  <span class="text-xs font-black text-white truncate">${w.word}</span>
+                </div>
+                <div class="text-[11px] font-bold text-slate-400 truncate mt-0.5">${w.meaning}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-black">ミス ${wrongCount}回</span>
+            </div>
+          `;
+        })
+        .join("");
+      if (startBtn) startBtn.classList.remove("hidden");
+    }
+  } else {
+    renderFlashWeakList(listEl, startBtn);
+  }
+}
+
+function renderFlashWeakList(listEl, startBtn) {
+  const flashWeak = appState.flashWeakMap || {};
+  const wordMap = new Map(getAllWords().map((w) => [Number(w.no), w]));
+  const entries = Object.entries(flashWeak)
+    .map(([noStr, info]) => ({ no: Number(noStr), info, wordObj: wordMap.get(Number(noStr)) }))
+    .filter((item) => item.wordObj)
+    .sort((a, b) => a.no - b.no);
+
+  if (entries.length === 0) {
+    listEl.innerHTML = `<div class="py-8 text-center text-xs font-bold text-slate-400">現在フラッシュカードの苦手単語はありません</div>`;
     if (startBtn) startBtn.classList.add("hidden");
   } else {
-    listEl.innerHTML = weakWords
-      .map((w) => {
-        const st = getWordStat(w.no);
-        const wrongCount = st.wrong || 0;
+    listEl.innerHTML = entries
+      .map(({ no, info, wordObj }) => {
+        const wrongCount = info.wrongCount || 1;
+        const streak = info.streak || 0;
+        const remaining = Math.max(1, 2 - streak);
         return `
           <div class="p-2.5 rounded-xl bg-[#181d2c] border border-slate-800 flex items-center justify-between gap-2">
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-black text-indigo-400">No.${w.no}</span>
-                <span class="text-xs font-black text-white truncate">${w.word}</span>
+                <span class="text-[10px] font-black text-indigo-400">No.${no}</span>
+                <span class="text-xs font-black text-white truncate">${wordObj.word}</span>
               </div>
-              <div class="text-[11px] font-bold text-slate-400 truncate mt-0.5">${w.meaning}</div>
+              <div class="text-[11px] font-bold text-slate-400 truncate mt-0.5">${wordObj.meaning}</div>
             </div>
-            <span class="shrink-0 px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-black">ミス ${wrongCount}回</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-black">ミス ${wrongCount}回</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-400 text-[10px] font-black">あと${remaining}回で解除</span>
+              <button
+                type="button"
+                onclick="removeFlashWeakWord(${no})"
+                class="p-1 px-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-400 hover:text-rose-300 text-[10px] font-bold transition cursor-pointer"
+                title="苦手リストから解除"
+              >
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
           </div>
         `;
       })
       .join("");
     if (startBtn) startBtn.classList.remove("hidden");
   }
-  modal.classList.remove("hidden");
+}
+
+function removeFlashWeakWord(no) {
+  if (!appState.flashWeakMap) return;
+  delete appState.flashWeakMap[no];
+  saveState(true);
+  updateDashboardUI();
+  switchWeakModalTab("flash");
+}
+
+function startWeakModalReview() {
+  closeWeakWordsModal();
+  if (currentWeakModalTab === "flash") {
+    startFlashWeakReview();
+  } else {
+    startQuickWeakReview();
+  }
+}
+
+function startFlashWeakReview() {
+  const flashWeak = appState.flashWeakMap || {};
+  const wordMap = new Map(getAllWords().map((w) => [Number(w.no), w]));
+  const weakWords = Object.keys(flashWeak)
+    .map((no) => wordMap.get(Number(no)))
+    .filter(Boolean);
+
+  if (weakWords.length === 0) {
+    alert("現在フラッシュカードの苦手単語はありません！");
+    return;
+  }
+
+  clearFlashcardTimer();
+  flashcardSession = {
+    active: true,
+    questions: shuffleArray([...weakWords]),
+    currentIndex: 0,
+    isFlipped: false,
+    paused: false,
+    remainingMs: 3000,
+    timerInterval: null,
+    timerStartTimestamp: 0,
+  };
+
+  hideAllScreens();
+  hideAllOverlays();
+  document.getElementById("flashcard-screen")?.classList.remove("hidden");
+  renderCurrentFlashcard();
 }
 
 function closeWeakWordsModal() {
@@ -1248,6 +1374,8 @@ async function resetStatsData() {
   appState.wordStats = {};
   appState.coveredMap = {};
   appState.coveredLapMap = {};
+  appState.flashWeakMap = {};
+  appState.flashCoveredMap = {};
   saveState(false);
   updateDashboardUI();
   updateOrderUI();
@@ -1261,6 +1389,8 @@ async function resetStatsData() {
         wordStats: {},
         coveredMap: {},
         coveredLapMap: {},
+        flashWeakMap: {},
+        flashCoveredMap: {},
       })
       .catch(() => {});
   }
@@ -1335,15 +1465,14 @@ function openConfigScreen(isFc = false) {
   updateOrderUI();
   renderDifficultyButtons();
 
-  // フラッシュカード経由の場合は出題範囲と出題数以外をロック
+  // フラッシュカード経由の場合は出題範囲・出題数・出題順序以外をロック
   const configScreen = document.getElementById("config-screen");
   if (configScreen) {
-    const lockBlocks = configScreen.querySelectorAll(
-      ".grid-cols-2 > div, div:has(> .grid-cols-3 > #order-btn-random), div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)",
-    );
+    const isFcMode = isFlashcardPending || quizConfig.mode === "flashcard";
+    const lockBlocks = configScreen.querySelectorAll(".grid-cols-2 > div, div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)");
     lockBlocks.forEach((block) => {
       const inputs = block.querySelectorAll("input, select, button");
-      if (isFlashcardPending) {
+      if (isFcMode) {
         block.classList.add("opacity-50", "pointer-events-none");
         inputs.forEach((el) => {
           el.disabled = true;
@@ -1579,10 +1708,11 @@ function setQuizDirection(dir) {
 
 function selectQuizOrder(order) {
   quizConfig.order = order;
+  const isFc = isFlashcardPending || quizConfig.mode === "flashcard";
   const descs = {
     random: "毎回範囲内からランダムに抽出します",
     cover_all: "指定範囲の未出題単語を優先し、抜け漏れなく1周網羅します",
-    weak_pool: "指定範囲内のミス履歴・未定着単語だけを集中出題します",
+    weak_pool: isFc ? "過去に「まだ（不正解扱い）」に分類した英単語のみ出題します" : "指定範囲内のミス履歴・未定着単語だけを集中出題します",
   };
   ["random", "cover_all", "weak_pool"].forEach((o) => {
     const btn = document.getElementById(`order-btn-${o}`);
@@ -1606,13 +1736,20 @@ function updateOrderUI() {
   const rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
 
   if (quizConfig.order === "cover_all") {
-    const covered = new Set(appState.coveredMap[rangeKey] || []);
+    const coveredMap = quizConfig.mode === "flashcard" ? appState.flashCoveredMap || {} : appState.coveredMap || {};
+    const covered = new Set(coveredMap[rangeKey] || []);
     const validCovered = rangeWords.filter((w) => covered.has(w.no)).length;
     badge.textContent = `網羅済: ${validCovered}/${rangeWords.length}語`;
     badge.classList.remove("hidden");
     if (resetBtn) resetBtn.classList.remove("hidden");
   } else if (quizConfig.order === "weak_pool") {
-    const weakCount = getFilteredReviewWords("all_weak", start, end).length;
+    let weakCount = 0;
+    if (quizConfig.mode === "flashcard") {
+      const flashWeakMap = appState.flashWeakMap || {};
+      weakCount = rangeWords.filter((w) => !!flashWeakMap[w.no]).length;
+    } else {
+      weakCount = getFilteredReviewWords("all_weak", start, end).length;
+    }
     badge.textContent = `弱点: ${weakCount}語`;
     badge.classList.remove("hidden");
     if (resetBtn) resetBtn.classList.add("hidden");
@@ -1627,7 +1764,12 @@ function resetCurrentRangeCoverage() {
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const rangeKey = `${start}-${end}`;
   if (!confirm(`No.${start}〜${end} の網羅進捗をリセットしますか？`)) return;
-  appState.coveredMap[rangeKey] = [];
+  if (quizConfig.mode === "flashcard") {
+    if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+    appState.flashCoveredMap[rangeKey] = [];
+  } else {
+    appState.coveredMap[rangeKey] = [];
+  }
   saveState(true);
   updateOrderUI();
 }
@@ -2743,7 +2885,19 @@ function finishQuiz() {
 
   saveState(true);
   hideAllScreens();
+  window.resultScreenMode = "quiz";
   document.getElementById("result-screen")?.classList.remove("hidden");
+  document.getElementById("result-combo-badge")?.classList.remove("hidden");
+  document.getElementById("result-review-btn")?.classList.remove("hidden");
+  const reviewBtnText = document.getElementById("result-review-btn-text");
+  if (reviewBtnText) reviewBtnText.textContent = "今回間違えた単語だけすぐ復習";
+  const retryBtnText = document.getElementById("result-retry-btn-text");
+  if (retryBtnText) retryBtnText.textContent = "同じ条件でもう1セット挑戦！";
+  const quickToggleText = document.getElementById("result-quick-config-toggle-text");
+  if (quickToggleText) quickToggleText.textContent = "出題数・難易度・方向を変更";
+  document.getElementById("direction-select-result")?.classList.remove("hidden");
+  document.getElementById("result-diff-container")?.classList.remove("hidden");
+  document.getElementById("result-fc-config")?.classList.add("hidden");
 
   const finalScoreEl = document.getElementById("final-score");
   const rangeInfoEl = document.getElementById("result-range-info");
@@ -2799,7 +2953,8 @@ function setHomeAiDifficulty(diff) {
     if (lv === diff) {
       btn.className = "py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer";
     } else {
-      btn.className = "py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer";
+      btn.className =
+        "py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer";
     }
   });
   const descEl = document.getElementById("home-ai-diff-desc");
@@ -3511,6 +3666,8 @@ async function logoutFirebase() {
   appState.wordStats = {};
   appState.coveredMap = {};
   appState.coveredLapMap = {};
+  appState.flashWeakMap = {};
+  appState.flashCoveredMap = {};
   updateAuthHeaderUI();
   showStartScreen();
   closeAuthModal();
@@ -3537,6 +3694,8 @@ async function pullFromFirestore() {
     appState.wordStats = {};
     appState.coveredMap = {};
     appState.coveredLapMap = {};
+    appState.flashWeakMap = {};
+    appState.flashCoveredMap = {};
   }
   appState.ownerUid = currentUser.uid;
   try {
@@ -3579,6 +3738,32 @@ async function pullFromFirestore() {
         lSt.bookmarked = Boolean(lSt.bookmarked || rSt.bookmarked);
         lSt.lastMistakeAt = Math.max(lSt.lastMistakeAt || 0, rSt.lastMistakeAt || 0);
         lSt.nextReviewAt = Math.max(lSt.nextReviewAt || 0, rSt.nextReviewAt || 0);
+      }
+    }
+    if (d.flashWeakMap && typeof d.flashWeakMap === "object") {
+      if (!appState.flashWeakMap) appState.flashWeakMap = {};
+      for (const [no, rData] of Object.entries(d.flashWeakMap)) {
+        if (!rData) continue;
+        const lData = appState.flashWeakMap[no];
+        if (!lData) {
+          appState.flashWeakMap[no] = {
+            streak: rData.streak || 0,
+            wrongCount: rData.wrongCount || 0,
+            lastMistakeAt: rData.lastMistakeAt || 0,
+          };
+        } else {
+          lData.wrongCount = Math.max(lData.wrongCount || 0, rData.wrongCount || 0);
+          lData.lastMistakeAt = Math.max(lData.lastMistakeAt || 0, rData.lastMistakeAt || 0);
+          lData.streak = Math.max(lData.streak || 0, rData.streak || 0);
+        }
+      }
+    }
+    if (d.flashCoveredMap && typeof d.flashCoveredMap === "object") {
+      if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+      for (const [rangeKey, arr] of Object.entries(d.flashCoveredMap)) {
+        if (!Array.isArray(arr)) continue;
+        const existing = appState.flashCoveredMap[rangeKey] || [];
+        appState.flashCoveredMap[rangeKey] = Array.from(new Set([...existing, ...arr]));
       }
     }
     appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, computeTotalAnswersFromStats(appState.wordStats));
@@ -3634,6 +3819,8 @@ async function syncToFirestore() {
           wordStats: appState.wordStats,
           coveredMap: appState.coveredMap || {},
           coveredLapMap: appState.coveredLapMap || {},
+          flashWeakMap: appState.flashWeakMap || {},
+          flashCoveredMap: appState.flashCoveredMap || {},
           hideLastLoginUntil: appState.hideLastLoginUntil || 0,
         },
         { merge: true },
@@ -4000,46 +4187,173 @@ function answerFlashcard(isCorrect) {
   const q = flashcardSession.questions[flashcardSession.currentIndex];
   if (!q) return;
 
-  const st = getWordStat(q.no);
-  const DAY_MS = 24 * 60 * 60 * 1000;
+  if (!appState.flashWeakMap) appState.flashWeakMap = {};
   if (isCorrect) {
-    st.correct = (st.correct || 0) + 1;
-    st.streak = (st.streak || 0) + 1;
-    if (st.streak >= 2) st.mastered = true;
-    const intervals = appState.srsIntervals || [1, 3, 7, 14, 30];
-    const stepDays = intervals[Math.min(intervals.length - 1, Math.max(0, st.streak - 1))] || 1;
-    st.nextReviewAt = Date.now() + stepDays * DAY_MS;
+    flashcardSession.correctCount = (flashcardSession.correctCount || 0) + 1;
+    if (appState.flashWeakMap[q.no]) {
+      appState.flashWeakMap[q.no].streak = (appState.flashWeakMap[q.no].streak || 0) + 1;
+      if (appState.flashWeakMap[q.no].streak >= 2) {
+        delete appState.flashWeakMap[q.no];
+      }
+    }
   } else {
-    st.wrong = (st.wrong || 0) + 1;
-    st.streak = 0;
-    st.mastered = false;
-    st.lastMistakeAt = Date.now();
-    st.nextReviewAt = Date.now();
-    if (!session.sessionMistakes) session.sessionMistakes = [];
-    if (!session.sessionMistakes.some((m) => m.no === q.no)) {
-      session.sessionMistakes.push(q);
+    const prev = appState.flashWeakMap[q.no];
+    appState.flashWeakMap[q.no] = {
+      streak: 0,
+      wrongCount: (prev?.wrongCount || 0) + 1,
+      lastMistakeAt: Date.now(),
+    };
+    if (!flashcardSession.mistakes) flashcardSession.mistakes = [];
+    if (!flashcardSession.mistakes.some((m) => m.no === q.no)) {
+      flashcardSession.mistakes.push(q);
     }
   }
 
-  const rangeKey = `${quizConfig.rangeStart}-${quizConfig.rangeEnd}`;
-  if (!appState.coveredMap[rangeKey]) appState.coveredMap[rangeKey] = [];
-  if (!appState.coveredMap[rangeKey].includes(q.no)) {
-    appState.coveredMap[rangeKey].push(q.no);
+  if (flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
+    if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+    const rangeKey = `${flashcardSession.rangeStart}-${flashcardSession.rangeEnd}`;
+    if (!appState.flashCoveredMap[rangeKey]) appState.flashCoveredMap[rangeKey] = [];
+    if (!appState.flashCoveredMap[rangeKey].includes(q.no)) {
+      appState.flashCoveredMap[rangeKey].push(q.no);
+    }
   }
 
   saveState(true);
 
   flashcardSession.currentIndex++;
   if (flashcardSession.currentIndex >= flashcardSession.questions.length) {
-    clearFlashcardTimer();
-    flashcardSession.active = false;
-    document.getElementById("flashcard-screen")?.classList.add("hidden");
-    document.getElementById("dashboard-screen")?.classList.remove("hidden");
-    updateDashboardUI();
-    alert("フラッシュカードが完了しました！お疲れ様でした。");
+    finishFlashcardSession();
     return;
   }
   renderCurrentFlashcard();
+}
+
+function finishFlashcardSession() {
+  clearFlashcardTimer();
+  flashcardSession.active = false;
+  hideAllScreens();
+  window.resultScreenMode = "flashcard";
+  document.getElementById("result-screen")?.classList.remove("hidden");
+
+  const total = flashcardSession.questions.length;
+  const correct = flashcardSession.correctCount || 0;
+  const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  const finalScoreEl = document.getElementById("final-score");
+  const rangeInfoEl = document.getElementById("result-range-info");
+  const commentEl = document.getElementById("result-comment");
+  if (finalScoreEl) finalScoreEl.textContent = `${correct} / ${total}`;
+  if (rangeInfoEl) rangeInfoEl.textContent = `フラッシュカード完了（ポイント加算対象外・正答率 ${rate}%）`;
+  if (commentEl) {
+    commentEl.textContent = rate === 100 ? "パーフェクト！すべて「覚えた」を達成しました！" : "お疲れ様でした！「まだ」の単語を復習して定着させましょう。";
+  }
+
+  document.getElementById("result-combo-badge")?.classList.add("hidden");
+  document.getElementById("result-ai-passage-btn")?.classList.add("hidden");
+
+  const reviewBtn = document.getElementById("result-review-btn");
+  const reviewBtnText = document.getElementById("result-review-btn-text");
+  if (reviewBtn) {
+    if (flashcardSession.mistakes && flashcardSession.mistakes.length > 0) {
+      reviewBtn.classList.remove("hidden");
+    } else {
+      reviewBtn.classList.add("hidden");
+    }
+  }
+  if (reviewBtnText) reviewBtnText.textContent = "今回「まだ」にした単語だけすぐ復習";
+
+  const retryBtnText = document.getElementById("result-retry-btn-text");
+  if (retryBtnText) retryBtnText.textContent = "この設定でもう1セット挑戦！";
+
+  const quickToggleText = document.getElementById("result-quick-config-toggle-text");
+  if (quickToggleText) quickToggleText.textContent = "出題数・範囲・出題順を変更";
+
+  document.getElementById("direction-select-result")?.classList.add("hidden");
+  document.getElementById("result-diff-container")?.classList.add("hidden");
+  document.getElementById("result-fc-config")?.classList.remove("hidden");
+
+  const startInput = document.getElementById("result-fc-range-start");
+  const endInput = document.getElementById("result-fc-range-end");
+  if (startInput) startInput.value = flashcardSession.rangeStart || quizConfig.rangeStart || 1;
+  if (endInput) endInput.value = flashcardSession.rangeEnd || quizConfig.rangeEnd || 1900;
+
+  const currentOrder = flashcardSession.order === "cover_all" ? "cover_all" : "random";
+  setResultFlashcardOrder(currentOrder);
+}
+
+function setResultFlashcardOrder(order) {
+  window.resultFcOrder = order;
+  const randomBtn = document.getElementById("result-fc-order-random");
+  const coverBtn = document.getElementById("result-fc-order-cover");
+  if (randomBtn && coverBtn) {
+    if (order === "cover_all") {
+      randomBtn.className = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
+      coverBtn.className = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
+    } else {
+      randomBtn.className = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
+      coverBtn.className = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
+    }
+  }
+}
+
+function startFlashcardSessionReview() {
+  if (!flashcardSession.mistakes || flashcardSession.mistakes.length === 0) return;
+  clearFlashcardTimer();
+  const questions = shuffleArray([...flashcardSession.mistakes]);
+  flashcardSession = {
+    active: true,
+    questions: questions,
+    currentIndex: 0,
+    isFlipped: false,
+    paused: false,
+    remainingMs: 3000,
+    timerInterval: null,
+    timerStartTimestamp: 0,
+    order: "session_review",
+    rangeStart: flashcardSession.rangeStart || 1,
+    rangeEnd: flashcardSession.rangeEnd || 1900,
+    count: questions.length,
+    mistakes: [],
+    correctCount: 0,
+  };
+  hideAllScreens();
+  document.getElementById("flashcard-screen")?.classList.remove("hidden");
+  renderCurrentFlashcard();
+}
+
+function handleResultReviewClick() {
+  if (window.resultScreenMode === "flashcard") {
+    startFlashcardSessionReview();
+  } else {
+    startQuiz("session_review");
+  }
+}
+
+function handleResultRetryClick() {
+  if (window.resultScreenMode === "flashcard") {
+    const startVal = parseInt(document.getElementById("result-fc-range-start")?.value, 10) || 1;
+    const endVal = parseInt(document.getElementById("result-fc-range-end")?.value, 10) || 1900;
+    const rsEl = document.getElementById("range-start");
+    const reEl = document.getElementById("range-end");
+    if (rsEl) rsEl.value = startVal;
+    if (reEl) reEl.value = endVal;
+    quizConfig.rangeStart = startVal;
+    quizConfig.rangeEnd = endVal;
+    if (window.resultFcOrder) {
+      quizConfig.order = window.resultFcOrder;
+    }
+    startFlashcardSession();
+  } else {
+    startQuiz("normal");
+  }
+}
+
+function handleResultConfigClick() {
+  if (window.resultScreenMode === "flashcard") {
+    openFlashcardConfigFromHome();
+  } else {
+    openConfigScreen();
+  }
 }
 
 document.addEventListener("keydown", (e) => {
