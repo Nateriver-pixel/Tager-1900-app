@@ -954,21 +954,24 @@
             <!-- メイン問題エリア -->
             <div class="flex-1 min-w-0 space-y-3 relative">
               <!-- 上部バー（中断 / モードバッジ / 終了） -->
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onclick="togglePause()"
-                  class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <i class="fa-solid fa-pause text-[10px]"></i><span>中断</span>
                 </button>
 
-                <span id="quiz-mode-badge" class="px-3 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black"> 通常モード </span>
+                <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                  <span id="quiz-mode-badge" class="px-3 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black"> 通常モード </span>
+                  <span id="quiz-coverage-live-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"></span>
+                </div>
 
                 <button
                   type="button"
                   onclick="openQuitModal()"
-                  class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <i class="fa-solid fa-xmark text-xs"></i><span>終了</span>
                 </button>
@@ -1160,9 +1163,10 @@
               <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
             </button>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center justify-center gap-1.5 flex-wrap">
               <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
               <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
+              <span id="fc-coverage-live-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"></span>
             </div>
 
             <div class="w-16"></div>

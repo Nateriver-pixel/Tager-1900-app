@@ -1246,21 +1246,24 @@ select {
             <!-- メイン問題エリア -->
             <div class="flex-1 min-w-0 space-y-3 relative">
               <!-- 上部バー（中断 / モードバッジ / 終了） -->
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onclick="togglePause()"
-                  class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <i class="fa-solid fa-pause text-[10px]"></i><span>中断</span>
                 </button>
 
-                <span id="quiz-mode-badge" class="px-3 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black"> 通常モード </span>
+                <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                  <span id="quiz-mode-badge" class="px-3 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black"> 通常モード </span>
+                  <span id="quiz-coverage-live-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"></span>
+                </div>
 
                 <button
                   type="button"
                   onclick="openQuitModal()"
-                  class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <i class="fa-solid fa-xmark text-xs"></i><span>終了</span>
                 </button>
@@ -1452,9 +1455,10 @@ select {
               <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
             </button>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center justify-center gap-1.5 flex-wrap">
               <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
               <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
+              <span id="fc-coverage-live-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"></span>
             </div>
 
             <div class="w-16"></div>
@@ -17961,6 +17965,52 @@ function updateScoreAttackTimerDisplay() {
   if (barEl) barEl.style.width = `${Math.max(0, Math.min(100, (session.saRemainingSec / 60) * 100))}%`;
 }
 
+function updateLiveCoverageBadge(modeType) {
+  let badge = null;
+  let start = 0;
+  let end = 0;
+  let coveredMap = {};
+
+  if (modeType === "quiz") {
+    badge = document.getElementById("quiz-coverage-live-badge");
+    if (!badge) return;
+    if (!(session.active && session.type === "normal" && quizConfig.order === "cover_all")) {
+      badge.classList.add("hidden");
+      return;
+    }
+    start = quizConfig.rangeStart;
+    end = quizConfig.rangeEnd;
+    coveredMap = appState.coveredMap || {};
+  } else if (modeType === "flashcard") {
+    badge = document.getElementById("fc-coverage-live-badge");
+    if (!badge) return;
+    if (!(flashcardSession.active && flashcardSession.order === "cover_all")) {
+      badge.classList.add("hidden");
+      return;
+    }
+    start = flashcardSession.rangeStart;
+    end = flashcardSession.rangeEnd;
+    coveredMap = appState.flashCoveredMap || {};
+  } else {
+    return;
+  }
+
+  const rangeWords = getAllWords().filter((w) => Number(w.no) >= start && Number(w.no) <= end);
+  const total = rangeWords.length;
+  if (total === 0) {
+    badge.classList.add("hidden");
+    return;
+  }
+
+  const rangeKey = `${start}-${end}`;
+  const coveredSet = new Set(coveredMap[rangeKey] || []);
+  const done = rangeWords.filter((w) => coveredSet.has(w.no)).length;
+  const remain = Math.max(0, total - done);
+
+  badge.classList.remove("hidden");
+  badge.textContent = remain === 0 ? `${done}/${total} (範囲網羅達成!!)` : `${done}/${total} (あと${remain}単語で網羅!!)`;
+}
+
 function initQuizSession({ type, questions, direction, mode, difficulty, badgeLabel, carryCombo }) {
   hideAllOverlays();
   hideAllScreens();
@@ -17984,6 +18034,7 @@ function initQuizSession({ type, questions, direction, mode, difficulty, badgeLa
 
   const modeBadge = document.getElementById("quiz-mode-badge");
   if (modeBadge) modeBadge.textContent = badgeLabel;
+  updateLiveCoverageBadge("quiz");
 
   renderCurrentQuestion();
 }
@@ -18246,10 +18297,11 @@ function evaluateAnswer(isCorrect, userAnswer, elapsedSec) {
   appState.weeklyLearnedCount = (appState.weeklyLearnedCount || 0) + 1;
   appState.totalLearnedCount = (appState.totalLearnedCount || 0) + 1;
 
-  if (quizConfig.order === "cover_all" && session.type === "normal") {
+  if (isCorrect && quizConfig.order === "cover_all" && session.type === "normal") {
     const rangeKey = `${quizConfig.rangeStart}-${quizConfig.rangeEnd}`;
     if (!appState.coveredMap[rangeKey]) appState.coveredMap[rangeKey] = [];
     if (!appState.coveredMap[rangeKey].includes(word.no)) appState.coveredMap[rangeKey].push(word.no);
+    updateLiveCoverageBadge("quiz");
   }
 
   let earnedPt = 0;
@@ -19887,6 +19939,7 @@ function renderCurrentFlashcard() {
       progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length}`;
     }
   }
+  updateLiveCoverageBadge("flashcard");
 
   const noEl = document.getElementById("fc-word-no");
   if (noEl) noEl.textContent = `No. ${q.no}`;
@@ -20049,13 +20102,14 @@ function answerFlashcard(isCorrect) {
     }
   }
 
-  if (flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
+  if (isCorrect && flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
     if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
     const rangeKey = `${flashcardSession.rangeStart}-${flashcardSession.rangeEnd}`;
     if (!appState.flashCoveredMap[rangeKey]) appState.flashCoveredMap[rangeKey] = [];
     if (!appState.flashCoveredMap[rangeKey].includes(q.no)) {
       appState.flashCoveredMap[rangeKey].push(q.no);
     }
+    updateLiveCoverageBadge("flashcard");
   }
 
   recordDailyProgress();

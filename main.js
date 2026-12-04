@@ -2264,6 +2264,52 @@ function updateScoreAttackTimerDisplay() {
   if (barEl) barEl.style.width = `${Math.max(0, Math.min(100, (session.saRemainingSec / 60) * 100))}%`;
 }
 
+function updateLiveCoverageBadge(modeType) {
+  let badge = null;
+  let start = 0;
+  let end = 0;
+  let coveredMap = {};
+
+  if (modeType === "quiz") {
+    badge = document.getElementById("quiz-coverage-live-badge");
+    if (!badge) return;
+    if (!(session.active && session.type === "normal" && quizConfig.order === "cover_all")) {
+      badge.classList.add("hidden");
+      return;
+    }
+    start = quizConfig.rangeStart;
+    end = quizConfig.rangeEnd;
+    coveredMap = appState.coveredMap || {};
+  } else if (modeType === "flashcard") {
+    badge = document.getElementById("fc-coverage-live-badge");
+    if (!badge) return;
+    if (!(flashcardSession.active && flashcardSession.order === "cover_all")) {
+      badge.classList.add("hidden");
+      return;
+    }
+    start = flashcardSession.rangeStart;
+    end = flashcardSession.rangeEnd;
+    coveredMap = appState.flashCoveredMap || {};
+  } else {
+    return;
+  }
+
+  const rangeWords = getAllWords().filter((w) => Number(w.no) >= start && Number(w.no) <= end);
+  const total = rangeWords.length;
+  if (total === 0) {
+    badge.classList.add("hidden");
+    return;
+  }
+
+  const rangeKey = `${start}-${end}`;
+  const coveredSet = new Set(coveredMap[rangeKey] || []);
+  const done = rangeWords.filter((w) => coveredSet.has(w.no)).length;
+  const remain = Math.max(0, total - done);
+
+  badge.classList.remove("hidden");
+  badge.textContent = remain === 0 ? `${done}/${total} (範囲網羅達成!!)` : `${done}/${total} (あと${remain}単語で網羅!!)`;
+}
+
 function initQuizSession({ type, questions, direction, mode, difficulty, badgeLabel, carryCombo }) {
   hideAllOverlays();
   hideAllScreens();
@@ -2287,6 +2333,7 @@ function initQuizSession({ type, questions, direction, mode, difficulty, badgeLa
 
   const modeBadge = document.getElementById("quiz-mode-badge");
   if (modeBadge) modeBadge.textContent = badgeLabel;
+  updateLiveCoverageBadge("quiz");
 
   renderCurrentQuestion();
 }
@@ -2549,10 +2596,11 @@ function evaluateAnswer(isCorrect, userAnswer, elapsedSec) {
   appState.weeklyLearnedCount = (appState.weeklyLearnedCount || 0) + 1;
   appState.totalLearnedCount = (appState.totalLearnedCount || 0) + 1;
 
-  if (quizConfig.order === "cover_all" && session.type === "normal") {
+  if (isCorrect && quizConfig.order === "cover_all" && session.type === "normal") {
     const rangeKey = `${quizConfig.rangeStart}-${quizConfig.rangeEnd}`;
     if (!appState.coveredMap[rangeKey]) appState.coveredMap[rangeKey] = [];
     if (!appState.coveredMap[rangeKey].includes(word.no)) appState.coveredMap[rangeKey].push(word.no);
+    updateLiveCoverageBadge("quiz");
   }
 
   let earnedPt = 0;
@@ -4190,6 +4238,7 @@ function renderCurrentFlashcard() {
       progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length}`;
     }
   }
+  updateLiveCoverageBadge("flashcard");
 
   const noEl = document.getElementById("fc-word-no");
   if (noEl) noEl.textContent = `No. ${q.no}`;
@@ -4352,13 +4401,14 @@ function answerFlashcard(isCorrect) {
     }
   }
 
-  if (flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
+  if (isCorrect && flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
     if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
     const rangeKey = `${flashcardSession.rangeStart}-${flashcardSession.rangeEnd}`;
     if (!appState.flashCoveredMap[rangeKey]) appState.flashCoveredMap[rangeKey] = [];
     if (!appState.flashCoveredMap[rangeKey].includes(q.no)) {
       appState.flashCoveredMap[rangeKey].push(q.no);
     }
+    updateLiveCoverageBadge("flashcard");
   }
 
   recordDailyProgress();
