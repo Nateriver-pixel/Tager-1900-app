@@ -17607,6 +17607,8 @@ function selectQuizMode(mode) {
         : "py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer";
   });
   renderDifficultyButtons();
+  selectQuizOrder(quizConfig.order || "random");
+  updateOrderUI();
 }
 
 function selectPosFilter(pos) {
