@@ -1810,6 +1810,39 @@ function resetCurrentRangeCoverage() {
   updateOrderUI();
 }
 
+function checkAndPromptCoverageComplete(modeType, start, end) {
+  const rangeKey = `${start}-${end}`;
+  const rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
+  if (rangeWords.length === 0) return;
+
+  let coveredMap, lapMap;
+  if (modeType === "quiz") {
+    if (!appState.coveredMap) appState.coveredMap = {};
+    if (!appState.coveredLapMap) appState.coveredLapMap = {};
+    coveredMap = appState.coveredMap;
+    lapMap = appState.coveredLapMap;
+  } else if (modeType === "flashcard") {
+    if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+    if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
+    coveredMap = appState.flashCoveredMap;
+    lapMap = appState.flashCoveredLapMap;
+  } else {
+    return;
+  }
+
+  const coveredSet = new Set(coveredMap[rangeKey] || []);
+  if (rangeWords.every((w) => coveredSet.has(w.no))) {
+    const currentLap = lapMap[rangeKey] || 1;
+    const ok = confirm(`指定範囲 (No.${start}〜${end}) がすべて網羅できました！！\n周数を1追加して（${currentLap + 1}周目）、進捗をリセットしますか？`);
+    if (ok) {
+      lapMap[rangeKey] = currentLap + 1;
+      coveredMap[rangeKey] = [];
+      saveState(true);
+      updateOrderUI();
+    }
+  }
+}
+
 function openFlashcardConfigFromHome() {
   selectQuizMode("flashcard");
   openConfigScreen(true);
@@ -2970,6 +3003,12 @@ function finishQuiz() {
     } else {
       resAiBtn.classList.add("hidden");
     }
+  }
+
+  if (finishedType === "normal" && quizConfig.order === "cover_all") {
+    setTimeout(() => {
+      checkAndPromptCoverageComplete("quiz", quizConfig.rangeStart, quizConfig.rangeEnd);
+    }, 150);
   }
 }
 
@@ -4387,6 +4426,12 @@ function finishFlashcardSession() {
 
   const currentOrder = flashcardSession.order === "weak_pool" ? "weak_pool" : flashcardSession.order === "cover_all" ? "cover_all" : "random";
   setResultFlashcardOrder(currentOrder);
+
+  if (flashcardSession.order === "cover_all") {
+    setTimeout(() => {
+      checkAndPromptCoverageComplete("flashcard", flashcardSession.rangeStart, flashcardSession.rangeEnd);
+    }, 150);
+  }
 }
 
 function setResultFlashcardOrder(order) {
