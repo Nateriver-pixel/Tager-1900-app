@@ -63,7 +63,7 @@ function renderRangeAiPassageResult() {
   const data = rangeAiPassageState.currentData;
 
   const displayEn = rangeAiPassageState.showSlashed ? data.slashed || data.english : data.english || "";
-  const safeSpeechText = (data.english || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  const safeSpeechText = (data.english || "").replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
   let highlightedEn = displayEn;
   rangeAiPassageState.words.forEach((w) => {
@@ -158,18 +158,14 @@ function quitFlashcardSession() {
   showStartScreen();
 }
 function startFlashcardSession() {
-  window.isFlashcardPending = false;
   isFlashcardPending = false;
   clearFlashcardTimer();
 
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const allWords = getAllWords();
-  const posFilter = quizConfig.posFilter || "all";
   const basePool = allWords.filter((w) => {
     const no = Number(w.no);
-    if (isNaN(no) || no < start || no > end) return false;
-    if (posFilter !== "all" && w.pos !== posFilter) return false;
-    return true;
+    return !isNaN(no) && no >= start && no <= end;
   });
 
   if (basePool.length === 0) {
@@ -197,6 +193,9 @@ function startFlashcardSession() {
     let uncovered = basePool.filter((w) => !coveredSet.has(w.no));
     if (uncovered.length === 0) {
       appState.flashCoveredMap[rangeKey] = [];
+      if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
+      appState.flashCoveredLapMap[rangeKey] = (appState.flashCoveredLapMap[rangeKey] || 1) + 1;
+      saveState(false);
       uncovered = [...basePool];
     }
     questions = shuffleArray(uncovered).slice(0, count);
@@ -447,9 +446,9 @@ async function regenerateWordAiExplanation(wordNo, btnEl) {
 }
 
 function buildAiWordCardHtml(data, wordObj = null) {
-  const safeEx = (data.exampleEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  const safeEx = (data.exampleEn || "").replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;");
   const hasSecondExample = Boolean(data.exampleEn2 && String(data.exampleEn2).trim());
-  const safeEx2 = hasSecondExample ? String(data.exampleEn2).replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
+  const safeEx2 = hasSecondExample ? String(data.exampleEn2).replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
   const wordNo = wordObj ? wordObj.no : "";
 
   const regenButtonHtml = wordNo
@@ -644,8 +643,10 @@ let appState = {
   srsIntervals: [1, 3, 7, 14, 30],
   wordStats: {},
   coveredMap: {},
+  coveredLapMap: {},
   flashWeakMap: {},
   flashCoveredMap: {},
+  flashCoveredLapMap: {},
 };
 
 let quizConfig = {
@@ -760,8 +761,10 @@ function loadState() {
       appState = { ...appState, ...parsed };
       if (!appState.wordStats) appState.wordStats = {};
       if (!appState.coveredMap) appState.coveredMap = {};
+      if (!appState.coveredLapMap) appState.coveredLapMap = {};
       if (!appState.flashWeakMap) appState.flashWeakMap = {};
       if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
+      if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
       if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7];
       const statsSum = computeTotalAnswersFromStats(appState.wordStats);
       appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, statsSum);
@@ -1346,6 +1349,12 @@ function startFlashWeakReview() {
     remainingMs: 3000,
     timerInterval: null,
     timerStartTimestamp: 0,
+    order: "weak_pool",
+    rangeStart: 1,
+    rangeEnd: 1500,
+    count: weakWords.length,
+    mistakes: [],
+    correctCount: 0,
   };
 
   hideAllScreens();
@@ -1376,6 +1385,7 @@ async function resetStatsData() {
   appState.coveredLapMap = {};
   appState.flashWeakMap = {};
   appState.flashCoveredMap = {};
+  appState.flashCoveredLapMap = {};
   saveState(false);
   updateDashboardUI();
   updateOrderUI();
@@ -1391,6 +1401,7 @@ async function resetStatsData() {
         coveredLapMap: {},
         flashWeakMap: {},
         flashCoveredMap: {},
+        flashCoveredLapMap: {},
       })
       .catch(() => {});
   }
@@ -1442,6 +1453,10 @@ function showStartScreen() {
   session.isPaused = false;
   flashcardSession.active = false;
   flashcardSession.paused = false;
+  isFlashcardPending = false;
+  if (quizConfig.mode === "flashcard") {
+    selectQuizMode("choice");
+  }
   clearFlashcardTimer();
   clearAllQuizTimers();
   hideAllOverlays();
@@ -1455,6 +1470,11 @@ let isFlashcardPending = false;
 
 function openConfigScreen(isFc = false) {
   isFlashcardPending = isFc;
+  if (!isFc && quizConfig.mode === "flashcard") {
+    selectQuizMode("choice");
+  } else if (isFc) {
+    quizConfig.mode = "flashcard";
+  }
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -1465,11 +1485,11 @@ function openConfigScreen(isFc = false) {
   updateOrderUI();
   renderDifficultyButtons();
 
-  // フラッシュカード経由の場合は出題範囲・出題数・出題順序以外をロック
+  // フラッシュカード経由の場合は出題範囲・出題数・出題順序以外をロック（自動音声は操作可能）
   const configScreen = document.getElementById("config-screen");
   if (configScreen) {
     const isFcMode = isFlashcardPending || quizConfig.mode === "flashcard";
-    const lockBlocks = configScreen.querySelectorAll(".grid-cols-2 > div, div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)");
+    const lockBlocks = configScreen.querySelectorAll("div:has(> #direction-select-home), div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)");
     lockBlocks.forEach((block) => {
       const inputs = block.querySelectorAll("input, select, button");
       if (isFcMode) {
@@ -1485,6 +1505,7 @@ function openConfigScreen(isFc = false) {
       }
     });
   }
+  selectQuizOrder(quizConfig.order || "random");
 }
 
 function openReviewConfigScreen() {
@@ -1659,19 +1680,19 @@ function renderDifficultyButtons() {
   containers.forEach(({ id, context }) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const isFlashcardPending = context === "normal" && quizConfig.mode === "flashcard";
+    const isFcMode = context === "normal" && (isFlashcardPending || quizConfig.mode === "flashcard");
     const selectedDiff = context === "review" ? reviewConfig.difficulty : quizConfig.difficulty;
     const activeCls = context === "review" ? "bg-rose-600 text-white" : "bg-indigo-600 text-white";
 
     el.innerHTML = Object.values(DIFFICULTIES)
       .map((d) => {
-        const isSel = !isFlashcardPending && d.id === selectedDiff;
-        const cls = isFlashcardPending
+        const isSel = !isFcMode && d.id === selectedDiff;
+        const cls = isFcMode
           ? "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 opacity-50 pointer-events-none"
           : isSel
             ? activeCls
             : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
-        const disabledAttr = isFlashcardPending ? "disabled" : "";
+        const disabledAttr = isFcMode ? "disabled" : "";
         return `
           <button type="button" ${disabledAttr} onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
             <div class="font-black text-xs leading-tight">${d.label}</div>
@@ -1683,7 +1704,7 @@ function renderDifficultyButtons() {
 
     const descEl = document.getElementById(context === "review" ? "review-diff-desc" : "home-diff-desc");
     if (descEl && DIFFICULTIES[selectedDiff]) {
-      descEl.textContent = isFlashcardPending ? "フラッシュカードモード（制限時間3.0秒固定）" : DIFFICULTIES[selectedDiff].desc;
+      descEl.textContent = isFcMode ? "フラッシュカードモード（制限時間3.0秒固定）" : DIFFICULTIES[selectedDiff].desc;
     }
   });
 }
@@ -1737,9 +1758,11 @@ function updateOrderUI() {
 
   if (quizConfig.order === "cover_all") {
     const coveredMap = quizConfig.mode === "flashcard" ? appState.flashCoveredMap || {} : appState.coveredMap || {};
+    const lapMap = quizConfig.mode === "flashcard" ? appState.flashCoveredLapMap || {} : appState.coveredLapMap || {};
+    const lap = lapMap[rangeKey] || 1;
     const covered = new Set(coveredMap[rangeKey] || []);
     const validCovered = rangeWords.filter((w) => covered.has(w.no)).length;
-    badge.textContent = `網羅済: ${validCovered}/${rangeWords.length}語`;
+    badge.textContent = `${lap}周目・網羅済: ${validCovered}/${rangeWords.length}語`;
     badge.classList.remove("hidden");
     if (resetBtn) resetBtn.classList.remove("hidden");
   } else if (quizConfig.order === "weak_pool") {
@@ -1767,8 +1790,12 @@ function resetCurrentRangeCoverage() {
   if (quizConfig.mode === "flashcard") {
     if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
     appState.flashCoveredMap[rangeKey] = [];
+    if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
+    appState.flashCoveredLapMap[rangeKey] = 1;
   } else {
     appState.coveredMap[rangeKey] = [];
+    if (!appState.coveredLapMap) appState.coveredLapMap = {};
+    appState.coveredLapMap[rangeKey] = 1;
   }
   saveState(true);
   updateOrderUI();
@@ -2022,6 +2049,8 @@ function buildNormalQuestions() {
     let uncovered = basePool.filter((w) => !coveredSet.has(w.no));
     if (uncovered.length === 0) {
       appState.coveredMap[rangeKey] = [];
+      if (!appState.coveredLapMap) appState.coveredLapMap = {};
+      appState.coveredLapMap[rangeKey] = (appState.coveredLapMap[rangeKey] || 1) + 1;
       saveState(false);
       uncovered = [...basePool];
     }
@@ -2037,7 +2066,7 @@ function buildNormalQuestions() {
 }
 
 function startQuiz(type = "normal") {
-  if (window.isFlashcardPending) {
+  if (isFlashcardPending) {
     launchFlashcardFromSettings();
     return;
   }
@@ -2062,8 +2091,11 @@ function startQuiz(type = "normal") {
   } else {
     questions = buildNormalQuestions();
     if (questions.length === 0) return;
-    if (quizConfig.order === "cover_all") badgeLabel = "網羅モード(1周)";
-    else if (quizConfig.order === "weak_pool") badgeLabel = "弱点プール";
+    if (quizConfig.order === "cover_all") {
+      const rangeKey = `${quizConfig.rangeStart}-${quizConfig.rangeEnd}`;
+      const lap = (appState.coveredLapMap && appState.coveredLapMap[rangeKey]) || 1;
+      badgeLabel = `網羅モード (${lap}周目)`;
+    } else if (quizConfig.order === "weak_pool") badgeLabel = "弱点プール";
   }
 
   initQuizSession({ type, questions, direction: activeDir, mode: activeMode, difficulty: activeDiff, badgeLabel, carryCombo: true });
@@ -3098,7 +3130,7 @@ async function generateAiPassage(lengthType = "mini") {
       }
     });
 
-    const safeSpeechText = (data.passageEn || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    const safeSpeechText = (data.passageEn || "").replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
     const sentenceGuidesHtml =
       Array.isArray(data.sentenceGuides) && data.sentenceGuides.length > 0
@@ -3405,6 +3437,17 @@ async function triggerModalAiExplanation(no) {
 
 function closeWordDetailModal() {
   document.getElementById("word-detail-modal")?.classList.add("hidden");
+  if (flashcardSession.active && flashcardSession.paused) {
+    const pauseOverlay = document.getElementById("fc-pause-overlay");
+    const isOverlayHidden = !pauseOverlay || getComputedStyle(pauseOverlay).display === "none";
+    if (isOverlayHidden) {
+      flashcardSession.paused = false;
+      if (!flashcardSession.isFlipped) {
+        flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
+        startFlashcardTimer();
+      }
+    }
+  }
 }
 
 function toggleBookmarkInModal(no) {
@@ -3668,6 +3711,7 @@ async function logoutFirebase() {
   appState.coveredLapMap = {};
   appState.flashWeakMap = {};
   appState.flashCoveredMap = {};
+  appState.flashCoveredLapMap = {};
   updateAuthHeaderUI();
   showStartScreen();
   closeAuthModal();
@@ -3696,6 +3740,7 @@ async function pullFromFirestore() {
     appState.coveredLapMap = {};
     appState.flashWeakMap = {};
     appState.flashCoveredMap = {};
+    appState.flashCoveredLapMap = {};
   }
   appState.ownerUid = currentUser.uid;
   try {
@@ -3758,12 +3803,34 @@ async function pullFromFirestore() {
         }
       }
     }
+    if (d.coveredMap && typeof d.coveredMap === "object") {
+      if (!appState.coveredMap) appState.coveredMap = {};
+      for (const [rangeKey, arr] of Object.entries(d.coveredMap)) {
+        if (!Array.isArray(arr)) continue;
+        const existing = appState.coveredMap[rangeKey] || [];
+        appState.coveredMap[rangeKey] = Array.from(new Set([...existing, ...arr]));
+      }
+    }
+    if (d.coveredLapMap && typeof d.coveredLapMap === "object") {
+      if (!appState.coveredLapMap) appState.coveredLapMap = {};
+      for (const [rangeKey, lap] of Object.entries(d.coveredLapMap)) {
+        if (typeof lap !== "number") continue;
+        appState.coveredLapMap[rangeKey] = Math.max(appState.coveredLapMap[rangeKey] || 1, lap);
+      }
+    }
     if (d.flashCoveredMap && typeof d.flashCoveredMap === "object") {
       if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
       for (const [rangeKey, arr] of Object.entries(d.flashCoveredMap)) {
         if (!Array.isArray(arr)) continue;
         const existing = appState.flashCoveredMap[rangeKey] || [];
         appState.flashCoveredMap[rangeKey] = Array.from(new Set([...existing, ...arr]));
+      }
+    }
+    if (d.flashCoveredLapMap && typeof d.flashCoveredLapMap === "object") {
+      if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
+      for (const [rangeKey, lap] of Object.entries(d.flashCoveredLapMap)) {
+        if (typeof lap !== "number") continue;
+        appState.flashCoveredLapMap[rangeKey] = Math.max(appState.flashCoveredLapMap[rangeKey] || 1, lap);
       }
     }
     appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, computeTotalAnswersFromStats(appState.wordStats));
@@ -3821,12 +3888,23 @@ async function syncToFirestore() {
           coveredLapMap: appState.coveredLapMap || {},
           flashWeakMap: appState.flashWeakMap || {},
           flashCoveredMap: appState.flashCoveredMap || {},
+          flashCoveredLapMap: appState.flashCoveredLapMap || {},
           hideLastLoginUntil: appState.hideLastLoginUntil || 0,
         },
         { merge: true },
       ),
     db.collection("leaderboard").doc(currentUser.uid).set(publicRankingData, { merge: true }),
   ]);
+
+  await db
+    .collection("users")
+    .doc(currentUser.uid)
+    .update({
+      flashWeakMap: appState.flashWeakMap || {},
+      flashCoveredMap: appState.flashCoveredMap || {},
+      flashCoveredLapMap: appState.flashCoveredLapMap || {},
+    })
+    .catch(() => {});
 }
 
 function formatLastLogin(lastLoginAt, updatedAt) {
@@ -4048,7 +4126,15 @@ function renderCurrentFlashcard() {
   flashcardSession.paused = false;
 
   const progressEl = document.getElementById("fc-progress-text");
-  if (progressEl) progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length}`;
+  if (progressEl) {
+    if (flashcardSession.order === "cover_all") {
+      const rangeKey = `${flashcardSession.rangeStart}-${flashcardSession.rangeEnd}`;
+      const lap = (appState.flashCoveredLapMap && appState.flashCoveredLapMap[rangeKey]) || 1;
+      progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length} (${lap}周目)`;
+    } else {
+      progressEl.textContent = `${flashcardSession.currentIndex + 1} / ${flashcardSession.questions.length}`;
+    }
+  }
 
   const noEl = document.getElementById("fc-word-no");
   if (noEl) noEl.textContent = `No. ${q.no}`;
@@ -4177,6 +4263,8 @@ function playFlashcardSpeech() {
 function openFlashcardAiExplanation() {
   const q = flashcardSession.questions[flashcardSession.currentIndex];
   if (!q) return;
+  flashcardSession.paused = true;
+  clearFlashcardTimer();
   if (typeof openWordDetailModal === "function") {
     openWordDetailModal(q.no);
   }
@@ -4217,6 +4305,10 @@ function answerFlashcard(isCorrect) {
       appState.flashCoveredMap[rangeKey].push(q.no);
     }
   }
+
+  recordDailyProgress();
+  appState.weeklyLearnedCount = (appState.weeklyLearnedCount || 0) + 1;
+  appState.totalLearnedCount = (appState.totalLearnedCount || 0) + 1;
 
   saveState(true);
 
@@ -4275,9 +4367,9 @@ function finishFlashcardSession() {
   const startInput = document.getElementById("result-fc-range-start");
   const endInput = document.getElementById("result-fc-range-end");
   if (startInput) startInput.value = flashcardSession.rangeStart || quizConfig.rangeStart || 1;
-  if (endInput) endInput.value = flashcardSession.rangeEnd || quizConfig.rangeEnd || 1900;
+  if (endInput) endInput.value = flashcardSession.rangeEnd || quizConfig.rangeEnd || 1500;
 
-  const currentOrder = flashcardSession.order === "cover_all" ? "cover_all" : "random";
+  const currentOrder = flashcardSession.order === "weak_pool" ? "weak_pool" : flashcardSession.order === "cover_all" ? "cover_all" : "random";
   setResultFlashcardOrder(currentOrder);
 }
 
@@ -4285,13 +4377,22 @@ function setResultFlashcardOrder(order) {
   window.resultFcOrder = order;
   const randomBtn = document.getElementById("result-fc-order-random");
   const coverBtn = document.getElementById("result-fc-order-cover");
+  const weakBtn = document.getElementById("result-fc-order-weak");
+  const inactiveCls = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
+  const activeCls = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
   if (randomBtn && coverBtn) {
     if (order === "cover_all") {
-      randomBtn.className = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
-      coverBtn.className = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
+      randomBtn.className = inactiveCls;
+      coverBtn.className = activeCls;
+      if (weakBtn) weakBtn.className = inactiveCls;
+    } else if (order === "weak_pool") {
+      randomBtn.className = inactiveCls;
+      coverBtn.className = inactiveCls;
+      if (weakBtn) weakBtn.className = activeCls;
     } else {
-      randomBtn.className = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
-      coverBtn.className = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
+      randomBtn.className = activeCls;
+      coverBtn.className = inactiveCls;
+      if (weakBtn) weakBtn.className = inactiveCls;
     }
   }
 }
@@ -4311,7 +4412,7 @@ function startFlashcardSessionReview() {
     timerStartTimestamp: 0,
     order: "session_review",
     rangeStart: flashcardSession.rangeStart || 1,
-    rangeEnd: flashcardSession.rangeEnd || 1900,
+    rangeEnd: flashcardSession.rangeEnd || 1500,
     count: questions.length,
     mistakes: [],
     correctCount: 0,
@@ -4331,8 +4432,11 @@ function handleResultReviewClick() {
 
 function handleResultRetryClick() {
   if (window.resultScreenMode === "flashcard") {
-    const startVal = parseInt(document.getElementById("result-fc-range-start")?.value, 10) || 1;
-    const endVal = parseInt(document.getElementById("result-fc-range-end")?.value, 10) || 1900;
+    const { start: startVal, end: endVal } = getNormalizedRange("result-fc-range-start", "result-fc-range-end");
+    const resStartEl = document.getElementById("result-fc-range-start");
+    const resEndEl = document.getElementById("result-fc-range-end");
+    if (resStartEl) resStartEl.value = startVal;
+    if (resEndEl) resEndEl.value = endVal;
     const rsEl = document.getElementById("range-start");
     const reEl = document.getElementById("range-end");
     if (rsEl) rsEl.value = startVal;
@@ -4359,6 +4463,9 @@ function handleResultConfigClick() {
 document.addEventListener("keydown", (e) => {
   const fcScreen = document.getElementById("flashcard-screen");
   if (!fcScreen || fcScreen.classList.contains("hidden") || !flashcardSession.active) return;
+  if (flashcardSession.paused) return;
+  const detailModal = document.getElementById("word-detail-modal");
+  if (detailModal && !detailModal.classList.contains("hidden")) return;
 
   if (e.code === "Space") {
     e.preventDefault();
