@@ -647,6 +647,7 @@ let appState = {
   flashWeakMap: {},
   flashCoveredMap: {},
   flashCoveredLapMap: {},
+  savedQuizConfig: { rangeStart: 1, rangeEnd: 1500, order: "random", count: 10 },
 };
 
 let quizConfig = {
@@ -712,6 +713,19 @@ document.addEventListener("DOMContentLoaded", () => {
   applyKanaToggleUI();
   applyDeviceViewUI();
   renderDifficultyButtons();
+  if (appState.savedQuizConfig) {
+    const cfg = appState.savedQuizConfig;
+    if (typeof cfg.rangeStart === "number") quizConfig.rangeStart = cfg.rangeStart;
+    if (typeof cfg.rangeEnd === "number") quizConfig.rangeEnd = cfg.rangeEnd;
+    if (cfg.order) quizConfig.order = cfg.order;
+    if (typeof cfg.count === "number") quizConfig.count = cfg.count;
+    const rsEl = document.getElementById("range-start");
+    const reEl = document.getElementById("range-end");
+    if (rsEl) rsEl.value = quizConfig.rangeStart;
+    if (reEl) reEl.value = quizConfig.rangeEnd;
+    setAllQuestionCountDisplays(quizConfig.count);
+    selectQuizOrder(quizConfig.order);
+  }
   updateDashboardUI();
   updateOrderUI();
   updateReviewTargetPreview();
@@ -772,6 +786,13 @@ function loadState() {
       if (!appState.flashWeakMap) appState.flashWeakMap = {};
       if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
       if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
+      appState.savedQuizConfig = {
+        rangeStart: 1,
+        rangeEnd: 1500,
+        order: "random",
+        count: 10,
+        ...(appState.savedQuizConfig || {}),
+      };
       if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7];
       const statsSum = computeTotalAnswersFromStats(appState.wordStats);
       appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, statsSum);
@@ -1740,6 +1761,11 @@ function setQuizDirection(dir) {
 
 function selectQuizOrder(order) {
   quizConfig.order = order;
+  appState.savedQuizConfig = {
+    ...(appState.savedQuizConfig || {}),
+    order,
+  };
+  saveState(false);
   const isFc = isFlashcardPending || quizConfig.mode === "flashcard";
   const descs = {
     random: "毎回範囲内からランダムに抽出します",
@@ -1765,7 +1791,10 @@ function updateOrderUI() {
   if (!badge) return;
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const rangeKey = `${start}-${end}`;
-  const rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
+  let rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
+  if (quizConfig.mode !== "flashcard" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+    rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
+  }
 
   if (quizConfig.order === "cover_all") {
     const coveredMap = quizConfig.mode === "flashcard" ? appState.flashCoveredMap || {} : appState.coveredMap || {};
@@ -1814,7 +1843,10 @@ function resetCurrentRangeCoverage() {
 
 function checkAndPromptCoverageComplete(modeType, start, end) {
   const rangeKey = `${start}-${end}`;
-  const rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
+  let rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
+  if (modeType === "quiz" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+    rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
+  }
   if (rangeWords.length === 0) return;
 
   let coveredMap, lapMap;
@@ -1901,12 +1933,23 @@ function onRangeInputChange() {
   const { start, end } = getNormalizedRange("range-start", "range-end");
   quizConfig.rangeStart = start;
   quizConfig.rangeEnd = end;
+  appState.savedQuizConfig = {
+    ...(appState.savedQuizConfig || {}),
+    rangeStart: start,
+    rangeEnd: end,
+  };
+  saveState(false);
   updateOrderUI();
 }
 
 function setAllQuestionCountDisplays(n) {
   const safeN = Math.max(1, Math.min(1500, parseInt(n, 10) || 10));
   quizConfig.count = safeN;
+  appState.savedQuizConfig = {
+    ...(appState.savedQuizConfig || {}),
+    count: safeN,
+  };
+  saveState(false);
   const input = document.getElementById("question-count-input");
   if (input) input.value = safeN;
   const slider = document.getElementById("question-count-slider");
@@ -2296,7 +2339,10 @@ function updateLiveCoverageBadge(modeType) {
     return;
   }
 
-  const rangeWords = getAllWords().filter((w) => Number(w.no) >= start && Number(w.no) <= end);
+  let rangeWords = getAllWords().filter((w) => Number(w.no) >= start && Number(w.no) <= end);
+  if (modeType === "quiz" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+    rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
+  }
   const total = rangeWords.length;
   if (total === 0) {
     badge.classList.add("hidden");
@@ -4005,6 +4051,8 @@ async function syncToFirestore() {
     .collection("users")
     .doc(currentUser.uid)
     .update({
+      coveredMap: appState.coveredMap || {},
+      coveredLapMap: appState.coveredLapMap || {},
       flashWeakMap: appState.flashWeakMap || {},
       flashCoveredMap: appState.flashCoveredMap || {},
       flashCoveredLapMap: appState.flashCoveredLapMap || {},
@@ -4403,7 +4451,7 @@ function answerFlashcard(isCorrect) {
     }
   }
 
-  if (isCorrect && flashcardSession.order !== "weak_pool" && flashcardSession.order !== "session_review") {
+  if (isCorrect && flashcardSession.order === "cover_all") {
     if (!appState.flashCoveredMap) appState.flashCoveredMap = {};
     const rangeKey = `${flashcardSession.rangeStart}-${flashcardSession.rangeEnd}`;
     if (!appState.flashCoveredMap[rangeKey]) appState.flashCoveredMap[rangeKey] = [];
@@ -4559,8 +4607,24 @@ function handleResultRetryClick() {
     if (window.resultFcOrder) {
       quizConfig.order = window.resultFcOrder;
     }
+    appState.savedQuizConfig = {
+      ...(appState.savedQuizConfig || {}),
+      rangeStart: quizConfig.rangeStart,
+      rangeEnd: quizConfig.rangeEnd,
+      order: quizConfig.order,
+      count: quizConfig.count,
+    };
+    saveState(false);
     startFlashcardSession();
   } else {
+    appState.savedQuizConfig = {
+      ...(appState.savedQuizConfig || {}),
+      rangeStart: quizConfig.rangeStart,
+      rangeEnd: quizConfig.rangeEnd,
+      order: quizConfig.order,
+      count: quizConfig.count,
+    };
+    saveState(false);
     startQuiz("normal");
   }
 }
