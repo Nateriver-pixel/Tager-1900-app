@@ -761,7 +761,9 @@ function loadState() {
       appState = { ...appState, ...parsed };
       if (!appState.wordStats) appState.wordStats = {};
       for (const st of Object.values(appState.wordStats)) {
-        if (st && (st.correct || 0) === 0 && st.mastered === true) {
+        if (!st) continue;
+        // 連続2回以上正解（streak >= 2）していない単語は習得済みとみなさない
+        if ((st.streak || 0) < 2) {
           st.mastered = false;
         }
       }
@@ -1178,7 +1180,7 @@ function renderAnalyticsGraph() {
           <span class="text-indigo-400 font-black">${labelRight}</span>
         </div>
         <div class="w-full bg-[#10131e] rounded-full h-1.5 overflow-hidden">
-          <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full" style="width: ${pct}%"></div>
+          <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-300" style="width: ${pct}%; min-width: ${pct > 0 ? "4px" : "0px"};"></div>
         </div>
       </div>
     `;
@@ -3882,7 +3884,7 @@ async function pullFromFirestore() {
         lSt.correct = Math.max(lSt.correct || 0, rSt.correct || 0);
         lSt.wrong = Math.max(lSt.wrong || 0, rSt.wrong || 0);
         lSt.streak = Math.max(lSt.streak || 0, rSt.streak || 0);
-        lSt.mastered = Boolean(lSt.mastered || rSt.mastered);
+        lSt.mastered = (lSt.streak || 0) >= 2;
         lSt.bookmarked = Boolean(lSt.bookmarked || rSt.bookmarked);
         lSt.lastMistakeAt = Math.max(lSt.lastMistakeAt || 0, rSt.lastMistakeAt || 0);
         lSt.nextReviewAt = Math.max(lSt.nextReviewAt || 0, rSt.nextReviewAt || 0);
