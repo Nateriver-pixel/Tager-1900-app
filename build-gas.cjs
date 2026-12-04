@@ -18,5 +18,6 @@ fs.writeFileSync("gas/index.html", html, "utf8");
 console.log("✅ 1. GAS用の統合HTMLを安全に生成しました！");
 
 console.log("🚀 2. GASへ送信＆公開URL（/exec）を更新中...");
-execSync(`clasp push && clasp deploy -i ${DEPLOYMENT_ID} -d "auto"`, { cwd: "gas", stdio: "inherit" });
+// 変更後（clasp push に -f を追加）
+execSync(`clasp push -f && clasp deploy -i ${DEPLOYMENT_ID} -d "auto"`, { cwd: "gas", stdio: "inherit" });
 console.log("🎉 3. 公開URLの最新化まで完了しました！");

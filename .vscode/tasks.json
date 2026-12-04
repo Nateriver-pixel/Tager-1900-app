@@ -4,7 +4,7 @@
     {
       "label": "🚀 Deploy",
       "type": "shell",
-      "command": "if ((Read-Host '本番デプロイしますか？ (y/n)') -eq 'y') { npm run deploy } else { Write-Host 'キャンセルしました' }",
+      "command": "npm run deploy",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
