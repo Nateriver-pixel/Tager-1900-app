@@ -1,1 +1,7 @@
 gas/.clasp.json
+words-compact.js
+patch.mjs
+expand-words.mjs
+check-words.mjs
+format-words.mjs
+apply-patch.mjs
