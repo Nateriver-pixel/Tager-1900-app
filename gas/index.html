@@ -919,7 +919,7 @@ select {
             </div>
           </div>
 
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+          <div id="fc-timer-setting-container" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
             <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-stopwatch"></i> フラッシュカード 自動遷移タイマー </span>
             <select
               id="fc-timer-select"
@@ -17220,6 +17220,7 @@ function openConfigScreen(isFc = false) {
   if (fcTimerSel) {
     fcTimerSel.value = localStorage.getItem("fc_timer_duration_sec") || "3";
   }
+  updateFcTimerVisibility();
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -17618,6 +17619,7 @@ function selectQuizMode(mode) {
   renderDifficultyButtons();
   selectQuizOrder(quizConfig.order || "random");
   updateOrderUI();
+  updateFcTimerVisibility();
 }
 
 function selectPosFilter(pos) {
@@ -19991,9 +19993,20 @@ function getFcTimerDurationMs() {
   return sec === 0 ? 0 : sec * 1000;
 }
 
-function onFcTimerSelectChange(val) {
-  localStorage.setItem("fc_timer_duration_sec", val);
+function updateFcTimerVisibility() {
+  const container = document.getElementById("fc-timer-setting-container");
+  if (container) {
+    if (quizConfig.mode === "flashcard") {
+      container.classList.remove("hidden");
+    } else {
+      container.classList.add("hidden");
+    }
+  }
 }
+
+window.onFcTimerSelectChange = function(val) {
+  localStorage.setItem("fc_timer_duration_sec", val);
+};
 
 function renderCurrentFlashcard() {
   clearFlashcardTimer();

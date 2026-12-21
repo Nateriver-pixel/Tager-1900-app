@@ -1511,6 +1511,7 @@ function openConfigScreen(isFc = false) {
   if (fcTimerSel) {
     fcTimerSel.value = localStorage.getItem("fc_timer_duration_sec") || "3";
   }
+  updateFcTimerVisibility();
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -1909,6 +1910,7 @@ function selectQuizMode(mode) {
   renderDifficultyButtons();
   selectQuizOrder(quizConfig.order || "random");
   updateOrderUI();
+  updateFcTimerVisibility();
 }
 
 function selectPosFilter(pos) {
@@ -4282,9 +4284,20 @@ function getFcTimerDurationMs() {
   return sec === 0 ? 0 : sec * 1000;
 }
 
-function onFcTimerSelectChange(val) {
-  localStorage.setItem("fc_timer_duration_sec", val);
+function updateFcTimerVisibility() {
+  const container = document.getElementById("fc-timer-setting-container");
+  if (container) {
+    if (quizConfig.mode === "flashcard") {
+      container.classList.remove("hidden");
+    } else {
+      container.classList.add("hidden");
+    }
+  }
 }
+
+window.onFcTimerSelectChange = function(val) {
+  localStorage.setItem("fc_timer_duration_sec", val);
+};
 
 function renderCurrentFlashcard() {
   clearFlashcardTimer();
