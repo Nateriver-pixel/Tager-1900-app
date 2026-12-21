@@ -627,6 +627,21 @@
             </div>
           </div>
 
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-stopwatch"></i> フラッシュカード 自動遷移タイマー </span>
+            <select
+              id="fc-timer-select"
+              onchange="onFcTimerSelectChange(this.value)"
+              class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-xs outline-none"
+            >
+              <option value="0">制限なし</option>
+              <option value="3">3秒 (初期値)</option>
+              <option value="5">5秒</option>
+              <option value="10">10秒</option>
+              <option value="20">20秒</option>
+            </select>
+          </div>
+
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
             <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-list-ol"></i> 出題範囲 (1〜1500) </span>
             <div class="flex items-center gap-2">
@@ -1176,6 +1191,10 @@
           </div>
 
           <!-- タイマープログレスバー -->
+          <div class="flex items-center justify-between text-[11px] font-black text-slate-400 px-0.5">
+            <span>自動タイマー</span>
+            <span id="fc-timer-badge" class="text-indigo-400">3秒</span>
+          </div>
           <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
             <div id="fc-timer-bar" class="h-full bg-indigo-500 transition-all duration-75" style="width: 100%"></div>
           </div>

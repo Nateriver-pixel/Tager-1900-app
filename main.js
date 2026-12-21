@@ -1507,6 +1507,10 @@ function openConfigScreen(isFc = false) {
   } else if (isFc) {
     quizConfig.mode = "flashcard";
   }
+  const fcTimerSel = document.getElementById("fc-timer-select");
+  if (fcTimerSel) {
+    fcTimerSel.value = localStorage.getItem("fc_timer_duration_sec") || "3";
+  }
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -4267,6 +4271,21 @@ async function loadLeaderboard() {
     listEl.innerHTML = `<p class="text-xs text-rose-400 text-center py-6">ランキング取得失敗<br><span class="text-[10px] opacity-80">${e.code || e.message}</span></p>`;
   }
 }
+function getFcTimerDurationSec() {
+  const val = parseInt(localStorage.getItem("fc_timer_duration_sec"), 10);
+  if (isNaN(val)) return 3;
+  return val;
+}
+
+function getFcTimerDurationMs() {
+  const sec = getFcTimerDurationSec();
+  return sec === 0 ? 0 : sec * 1000;
+}
+
+function onFcTimerSelectChange(val) {
+  localStorage.setItem("fc_timer_duration_sec", val);
+}
+
 function renderCurrentFlashcard() {
   clearFlashcardTimer();
   const q = flashcardSession.questions[flashcardSession.currentIndex];
@@ -4277,7 +4296,7 @@ function renderCurrentFlashcard() {
   }
 
   flashcardSession.isFlipped = false;
-  flashcardSession.remainingMs = 3000;
+  flashcardSession.remainingMs = getFcTimerDurationMs();
   flashcardSession.paused = false;
 
   const progressEl = document.getElementById("fc-progress-text");
@@ -4328,10 +4347,20 @@ function renderCurrentFlashcard() {
 
 function startFlashcardTimer() {
   clearFlashcardTimer();
-  flashcardSession.timerStartTimestamp = Date.now();
-  const totalMs = flashcardSession.remainingMs;
-
+  const durationSec = getFcTimerDurationSec();
+  const badgeEl = document.getElementById("fc-timer-badge");
   const timerBar = document.getElementById("fc-timer-bar");
+
+  if (durationSec === 0) {
+    if (badgeEl) badgeEl.textContent = "∞";
+    if (timerBar) timerBar.style.width = "100%";
+    return;
+  }
+
+  if (badgeEl) badgeEl.textContent = `${durationSec}秒`;
+  flashcardSession.timerStartTimestamp = Date.now();
+  const totalMs = flashcardSession.remainingMs || (durationSec * 1000);
+
   if (timerBar) timerBar.style.width = "100%";
 
   flashcardSession.timerInterval = setInterval(() => {
@@ -4341,7 +4370,7 @@ function startFlashcardTimer() {
     const currentRemaining = Math.max(0, totalMs - elapsed);
     flashcardSession.remainingMs = currentRemaining;
 
-    const pct = (currentRemaining / 3000) * 100;
+    const pct = totalMs > 0 ? (currentRemaining / totalMs) * 100 : 100;
     if (timerBar) timerBar.style.width = `${pct}%`;
 
     if (currentRemaining <= 0) {
@@ -4378,8 +4407,12 @@ function toggleFlashcardPause() {
     flashcardSession.paused = false;
     if (overlay) overlay.style.display = "none";
     if (!flashcardSession.isFlipped) {
-      flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
-      startFlashcardTimer();
+      const durationSec = getFcTimerDurationSec();
+      if (durationSec > 0) {
+        const totalMs = durationSec * 1000;
+        flashcardSession.timerStartTimestamp = Date.now() - (totalMs - flashcardSession.remainingMs);
+        startFlashcardTimer();
+      }
     }
   }
 }

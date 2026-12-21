@@ -919,6 +919,21 @@ select {
             </div>
           </div>
 
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-stopwatch"></i> フラッシュカード 自動遷移タイマー </span>
+            <select
+              id="fc-timer-select"
+              onchange="onFcTimerSelectChange(this.value)"
+              class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-xs outline-none"
+            >
+              <option value="0">制限なし</option>
+              <option value="3">3秒 (初期値)</option>
+              <option value="5">5秒</option>
+              <option value="10">10秒</option>
+              <option value="20">20秒</option>
+            </select>
+          </div>
+
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
             <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-list-ol"></i> 出題範囲 (1〜1500) </span>
             <div class="flex items-center gap-2">
@@ -1468,6 +1483,10 @@ select {
           </div>
 
           <!-- タイマープログレスバー -->
+          <div class="flex items-center justify-between text-[11px] font-black text-slate-400 px-0.5">
+            <span>自動タイマー</span>
+            <span id="fc-timer-badge" class="text-indigo-400">3秒</span>
+          </div>
           <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
             <div id="fc-timer-bar" class="h-full bg-indigo-500 transition-all duration-75" style="width: 100%"></div>
           </div>
@@ -17197,6 +17216,10 @@ function openConfigScreen(isFc = false) {
   } else if (isFc) {
     quizConfig.mode = "flashcard";
   }
+  const fcTimerSel = document.getElementById("fc-timer-select");
+  if (fcTimerSel) {
+    fcTimerSel.value = localStorage.getItem("fc_timer_duration_sec") || "3";
+  }
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -19957,6 +19980,21 @@ async function loadLeaderboard() {
     listEl.innerHTML = `<p class="text-xs text-rose-400 text-center py-6">ランキング取得失敗<br><span class="text-[10px] opacity-80">${e.code || e.message}</span></p>`;
   }
 }
+function getFcTimerDurationSec() {
+  const val = parseInt(localStorage.getItem("fc_timer_duration_sec"), 10);
+  if (isNaN(val)) return 3;
+  return val;
+}
+
+function getFcTimerDurationMs() {
+  const sec = getFcTimerDurationSec();
+  return sec === 0 ? 0 : sec * 1000;
+}
+
+function onFcTimerSelectChange(val) {
+  localStorage.setItem("fc_timer_duration_sec", val);
+}
+
 function renderCurrentFlashcard() {
   clearFlashcardTimer();
   const q = flashcardSession.questions[flashcardSession.currentIndex];
@@ -19967,7 +20005,7 @@ function renderCurrentFlashcard() {
   }
 
   flashcardSession.isFlipped = false;
-  flashcardSession.remainingMs = 3000;
+  flashcardSession.remainingMs = getFcTimerDurationMs();
   flashcardSession.paused = false;
 
   const progressEl = document.getElementById("fc-progress-text");
@@ -20018,10 +20056,20 @@ function renderCurrentFlashcard() {
 
 function startFlashcardTimer() {
   clearFlashcardTimer();
-  flashcardSession.timerStartTimestamp = Date.now();
-  const totalMs = flashcardSession.remainingMs;
-
+  const durationSec = getFcTimerDurationSec();
+  const badgeEl = document.getElementById("fc-timer-badge");
   const timerBar = document.getElementById("fc-timer-bar");
+
+  if (durationSec === 0) {
+    if (badgeEl) badgeEl.textContent = "∞";
+    if (timerBar) timerBar.style.width = "100%";
+    return;
+  }
+
+  if (badgeEl) badgeEl.textContent = `${durationSec}秒`;
+  flashcardSession.timerStartTimestamp = Date.now();
+  const totalMs = flashcardSession.remainingMs || (durationSec * 1000);
+
   if (timerBar) timerBar.style.width = "100%";
 
   flashcardSession.timerInterval = setInterval(() => {
@@ -20031,7 +20079,7 @@ function startFlashcardTimer() {
     const currentRemaining = Math.max(0, totalMs - elapsed);
     flashcardSession.remainingMs = currentRemaining;
 
-    const pct = (currentRemaining / 3000) * 100;
+    const pct = totalMs > 0 ? (currentRemaining / totalMs) * 100 : 100;
     if (timerBar) timerBar.style.width = `${pct}%`;
 
     if (currentRemaining <= 0) {
@@ -20068,8 +20116,12 @@ function toggleFlashcardPause() {
     flashcardSession.paused = false;
     if (overlay) overlay.style.display = "none";
     if (!flashcardSession.isFlipped) {
-      flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
-      startFlashcardTimer();
+      const durationSec = getFcTimerDurationSec();
+      if (durationSec > 0) {
+        const totalMs = durationSec * 1000;
+        flashcardSession.timerStartTimestamp = Date.now() - (totalMs - flashcardSession.remainingMs);
+        startFlashcardTimer();
+      }
     }
   }
 }
