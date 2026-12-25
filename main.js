@@ -586,7 +586,7 @@ const RANK_TIERS = [
     stepLabel: "24,000pt刻み",
     rangeText: "100,000 〜 219,999 pt",
     pillCls: "bg-purple-950/90 border border-purple-500/50 text-purple-300",
-    desc: "難関大合格水準の関門。No.1〜1500の全範囲をノーミス・3秒以内で叩き出す最終調整エリア。",
+    desc: "難関大合格水準の関門。No.1〜1900の全範囲をノーミス・3秒以内で叩き出す最終調整エリア。",
   },
   {
     id: "legend",
@@ -647,7 +647,8 @@ let appState = {
   flashWeakMap: {},
   flashCoveredMap: {},
   flashCoveredLapMap: {},
-  savedQuizConfig: { rangeStart: 1, rangeEnd: 1500, order: "random", count: 10 },
+  savedQuizConfig: { rangeStart: 1, rangeEnd: getMaxWordNo(), order: "random", count: 10 },
+  migratedTo1900: false,
 };
 
 let quizConfig = {
@@ -656,7 +657,7 @@ let quizConfig = {
   mode: "choice",
   posFilter: "all",
   rangeStart: 1,
-  rangeEnd: 1500,
+  rangeEnd: getMaxWordNo(),
   count: 10,
   difficulty: "basic",
 };
@@ -666,7 +667,7 @@ let reviewConfig = {
   order: "priority",
   mode: "choice",
   rangeStart: 1,
-  rangeEnd: 1500,
+  rangeEnd: getMaxWordNo(),
   count: 20,
   difficulty: "basic",
 };
@@ -707,6 +708,7 @@ let sharedAudioCtx = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   loadState();
+  syncMaxWordNoToUI();
   checkPeriodicResets();
   applyTheme();
   applySoundUI();
@@ -743,6 +745,50 @@ function getAllWords() {
   return [];
 }
 
+// 全単語データから最大の単語番号を動的に取得（未ロード時は1900をフォールバック）
+function getMaxWordNo() {
+  const all = getAllWords();
+  let maxNo = 0;
+  for (const w of all) {
+    const n = Number(w && w.no);
+    if (Number.isFinite(n) && n > maxNo) maxNo = n;
+  }
+  return maxNo > 0 ? maxNo : 1900;
+}
+
+// 画面上の各範囲入力・出題数入力のmax属性や表示ラベルを最大単語番号と同期する
+function syncMaxWordNoToUI() {
+  const maxNo = getMaxWordNo();
+  const maxStr = String(maxNo);
+  const inputIds = [
+    "home-ai-range-start",
+    "home-ai-range-end",
+    "home-ai-range-count",
+    "range-start",
+    "range-end",
+    "question-count-input",
+    "review-range-start",
+    "review-range-end",
+    "review-count-input",
+    "result-fc-range-start",
+    "result-fc-range-end",
+  ];
+  for (const id of inputIds) {
+    const el = document.getElementById(id);
+    if (el) el.max = maxStr;
+  }
+  const homeAiRangeLabel = document.getElementById("home-ai-range-max-label");
+  if (homeAiRangeLabel) homeAiRangeLabel.textContent = `1 〜 ${maxNo}`;
+  const homeAiCountLabel = document.getElementById("home-ai-count-max-label");
+  if (homeAiCountLabel) homeAiCountLabel.textContent = `抽出単語数 (1〜${maxNo}語)`;
+  const quizRangeLabel = document.getElementById("quiz-range-max-label");
+  if (quizRangeLabel) quizRangeLabel.textContent = `出題範囲 (1〜${maxNo})`;
+  const saRangeDesc = document.getElementById("sa-range-desc");
+  if (saRangeDesc) saRangeDesc.textContent = `No.1〜${maxNo}全範囲・60秒制限・4択・天賦(2.4倍)固定`;
+  const refCountLabel = document.getElementById("ref-count-label");
+  if (refCountLabel) refCountLabel.textContent = `${getAllWords().length || maxNo}語`;
+}
+
 function getWordStat(no) {
   if (!appState.wordStats[no]) {
     appState.wordStats[no] = {
@@ -767,20 +813,31 @@ function computeTotalAnswersFromStats(wordStatsObj) {
   return sum;
 }
 
+// 単語統計データの整合性を正規化（数値化・非負化・連続2回正解での習得判定統一）
+function normalizeWordStats(wordStatsObj) {
+  if (!wordStatsObj || typeof wordStatsObj !== "object") return {};
+  for (const st of Object.values(wordStatsObj)) {
+    if (!st || typeof st !== "object") continue;
+    st.correct = Math.max(0, Math.floor(Number(st.correct) || 0));
+    st.wrong = Math.max(0, Math.floor(Number(st.wrong) || 0));
+    st.streak = Math.max(0, Math.floor(Number(st.streak) || 0));
+    // 連続2回以上正解（streak >= 2）していない単語は習得済みとみなさない
+    if (st.streak < 2) {
+      st.mastered = false;
+    } else {
+      st.mastered = Boolean(st.mastered);
+    }
+  }
+  return wordStatsObj;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       appState = { ...appState, ...parsed };
-      if (!appState.wordStats) appState.wordStats = {};
-      for (const st of Object.values(appState.wordStats)) {
-        if (!st) continue;
-        // 連続2回以上正解（streak >= 2）していない単語は習得済みとみなさない
-        if ((st.streak || 0) < 2) {
-          st.mastered = false;
-        }
-      }
+      appState.wordStats = normalizeWordStats(appState.wordStats);
       if (!appState.coveredMap) appState.coveredMap = {};
       if (!appState.coveredLapMap) appState.coveredLapMap = {};
       if (!appState.flashWeakMap) appState.flashWeakMap = {};
@@ -788,14 +845,27 @@ function loadState() {
       if (!appState.flashCoveredLapMap) appState.flashCoveredLapMap = {};
       appState.savedQuizConfig = {
         rangeStart: 1,
-        rangeEnd: 1500,
+        rangeEnd: getMaxWordNo(),
         order: "random",
         count: 10,
         ...(appState.savedQuizConfig || {}),
       };
+      // 既存ユーザー向け初回移行: 旧上限1500のまま保存されている場合のみ新上限へ自動引き上げ
+      if (!appState.migratedTo1900) {
+        if (appState.savedQuizConfig.rangeEnd === 1500) {
+          appState.savedQuizConfig.rangeEnd = getMaxWordNo();
+        }
+        appState.migratedTo1900 = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch {}
+      }
       if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7];
       const statsSum = computeTotalAnswersFromStats(appState.wordStats);
       appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, statsSum);
+    } else {
+      // 新規ユーザーは最初から移行済み扱いとし、後から手動で1500に設定しても上書きしない
+      appState.migratedTo1900 = true;
     }
   } catch (e) {
     console.warn("読み込みエラー:", e);
@@ -1009,7 +1079,7 @@ function getBookmarkedWords() {
   return getAllWords().filter((w) => appState.wordStats[w.no]?.bookmarked);
 }
 
-function getFilteredReviewWords(filterType, rangeStart = 1, rangeEnd = 1500) {
+function getFilteredReviewWords(filterType, rangeStart = 1, rangeEnd = getMaxWordNo()) {
   const all = getAllWords().filter((w) => w.no >= rangeStart && w.no <= rangeEnd);
   const now = Date.now();
   return all.filter((w) => {
@@ -1061,6 +1131,11 @@ function updateDashboardUI() {
     scoreEl.innerHTML = `${appState.totalScore.toLocaleString()} <span class="text-xs font-extrabold text-indigo-500 dark:text-indigo-400">pt</span>`;
   }
 
+  const headerScoreEl = document.getElementById("rank-header-score-display");
+  if (headerScoreEl) {
+    headerScoreEl.innerHTML = `${appState.totalScore.toLocaleString()} <span class="text-[10px] font-extrabold text-indigo-500 dark:text-indigo-400">pt</span>`;
+  }
+
   const seasonEl = document.getElementById("season-days-left");
   if (seasonEl) seasonEl.textContent = `シーズン残り: ${daysLeft}日 (12/1起点)`;
 
@@ -1099,7 +1174,7 @@ function updateDashboardUI() {
 
   const srsDue = getSrsDueWords().length;
   const bmCount = getBookmarkedWords().length;
-  const weakCount = getFilteredReviewWords("all_weak", 1, 1500).length;
+  const weakCount = getFilteredReviewWords("all_weak", 1, getMaxWordNo()).length;
 
   const srsBadge = document.getElementById("srs-due-badge");
   if (srsBadge) srsBadge.textContent = `${srsDue}語 期限`;
@@ -1124,6 +1199,13 @@ function updateDashboardUI() {
   setStatsDisplayMode(appState.statsDisplayMode || "mastery", false);
 }
 
+function toggleRankCardAccordion() {
+  const body = document.getElementById("rank-card-body");
+  const icon = document.getElementById("rank-card-chevron");
+  if (body) body.classList.toggle("hidden");
+  if (icon) icon.classList.toggle("rotate-180");
+}
+
 function toggleWeeklyDetail() {
   const box = document.getElementById("weekly-detail-box");
   const icon = document.getElementById("weekly-chevron");
@@ -1139,13 +1221,14 @@ function toggleAnalyticsAccordion() {
 }
 
 function setStatsDisplayMode(mode, shouldSave = true) {
-  appState.statsDisplayMode = mode;
+  const normalizedMode = mode === "accuracy" ? "accuracy" : "mastery";
+  appState.statsDisplayMode = normalizedMode;
   if (shouldSave) saveState(false);
 
   const tabM = document.getElementById("stats-tab-mastery");
   const tabA = document.getElementById("stats-tab-accuracy");
   if (tabM && tabA) {
-    if (mode === "mastery") {
+    if (normalizedMode === "mastery") {
       tabM.className = "px-2.5 py-1 rounded-md bg-indigo-600 text-white cursor-pointer";
       tabA.className = "px-2.5 py-1 rounded-md text-slate-400 cursor-pointer";
     } else {
@@ -1160,38 +1243,61 @@ function renderAnalyticsGraph() {
   const container = document.getElementById("stats-graph-container");
   if (!container) return;
   const all = getAllWords();
-  const maxNo = all.length > 0 ? Math.max(1500, all[all.length - 1].no) : 1500;
+  if (all.length === 0) {
+    container.innerHTML = `<div class="py-4 text-center text-[11px] font-bold text-slate-400">単語データが見つかりません</div>`;
+    return;
+  }
+
+  // 全単語から最大の単語番号を安全に算出（1501〜1900語追加時も自動追従）
+  let maxNo = 0;
+  for (const w of all) {
+    const n = Number(w && w.no);
+    if (Number.isFinite(n) && n > maxNo) maxNo = n;
+  }
+  if (maxNo <= 0) {
+    container.innerHTML = `<div class="py-4 text-center text-[11px] font-bold text-slate-400">集計対象の単語がありません</div>`;
+    return;
+  }
+
   const blocks = Math.ceil(maxNo / 100);
+  const wordStatsMap = appState.wordStats || {};
+  const mode = appState.statsDisplayMode === "accuracy" ? "accuracy" : "mastery";
   let html = "";
 
   for (let b = 0; b < blocks; b++) {
     const start = b * 100 + 1;
     const end = Math.min(maxNo, (b + 1) * 100);
-    const blockWords = all.filter((w) => w.no >= start && w.no <= end);
-    const denom = blockWords.length || 100;
+    const blockWords = all.filter((w) => {
+      const n = Number(w && w.no);
+      return Number.isFinite(n) && n >= start && n <= end;
+    });
+    const denom = blockWords.length;
     let pct = 0;
     let labelRight = "";
 
-    if (appState.statsDisplayMode === "mastery") {
+    if (mode === "mastery") {
       let masteredCount = 0;
       for (const w of blockWords) {
-        const st = appState.wordStats[w.no];
-        if (st && st.mastered) masteredCount++;
+        const st = wordStatsMap[w.no] ?? wordStatsMap[String(w.no)];
+        const streak = Math.max(0, Math.floor(Number(st?.streak) || 0));
+        if (st && Boolean(st.mastered) && streak >= 2) masteredCount++;
       }
-      pct = Math.round((masteredCount / denom) * 100);
-      labelRight = `${masteredCount}/${denom}語 (${pct}%)`;
+      pct = denom > 0 ? Math.min(100, Math.max(0, Math.round((masteredCount / denom) * 100))) : 0;
+      labelRight = denom > 0 ? `${masteredCount}/${denom}語 (${pct}%)` : "対象なし";
     } else {
       let tc = 0;
       let ta = 0;
       for (const w of blockWords) {
-        const st = appState.wordStats[w.no];
+        const st = wordStatsMap[w.no] ?? wordStatsMap[String(w.no)];
         if (st) {
-          tc += st.correct || 0;
-          ta += (st.correct || 0) + (st.wrong || 0);
+          const c = Math.max(0, Math.floor(Number(st.correct) || 0));
+          const wr = Math.max(0, Math.floor(Number(st.wrong) || 0));
+          tc += c;
+          ta += c + wr;
         }
       }
-      pct = ta > 0 ? Math.round((tc / ta) * 100) : 0;
-      labelRight = ta > 0 ? `${pct}% (${tc}/${ta})` : "未挑戦";
+      pct = ta > 0 ? Math.min(100, Math.max(0, Math.round((tc / ta) * 100))) : 0;
+      labelRight = denom === 0 ? "対象なし" : ta > 0 ? `${pct}% (${tc}/${ta})` : "未挑戦";
     }
 
     html += `
@@ -1200,7 +1306,7 @@ function renderAnalyticsGraph() {
           <span>No.${start}〜${end}</span>
           <span class="text-indigo-400 font-black">${labelRight}</span>
         </div>
-        <div class="w-full bg-[#10131e] rounded-full h-1.5 overflow-hidden">
+        <div class="w-full bg-slate-200 dark:bg-[#10131e] rounded-full h-1.5 overflow-hidden">
           <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-300" style="width: ${pct}%; min-width: ${pct > 0 ? "4px" : "0px"};"></div>
         </div>
       </div>
@@ -1262,7 +1368,7 @@ function switchWeakModalTab(tab = "quiz") {
   if (!listEl) return;
 
   if (tab === "quiz") {
-    const weakWords = getFilteredReviewWords("all_weak", 1, 1500);
+    const weakWords = getFilteredReviewWords("all_weak", 1, getMaxWordNo());
     if (weakWords.length === 0) {
       listEl.innerHTML = `<div class="py-8 text-center text-xs font-bold text-slate-400">現在4択・スペルの苦手単語はありません</div>`;
       if (startBtn) startBtn.classList.add("hidden");
@@ -1379,7 +1485,7 @@ function startFlashWeakReview() {
     timerStartTimestamp: 0,
     order: "weak_pool",
     rangeStart: 1,
-    rangeEnd: 1500,
+    rangeEnd: getMaxWordNo(),
     count: weakWords.length,
     mistakes: [],
     correctCount: 0,
@@ -1398,13 +1504,10 @@ function closeWeakWordsModal() {
 
 function resetWeakWordsOnly() {
   if (!confirm("弱点リストのミス記録だけをリセットしますか？")) return;
-  for (const st of Object.values(appState.wordStats)) {
+  for (const st of Object.values(appState.wordStats || {})) {
+    if (!st) continue;
     st.wrong = 0;
-    if ((st.correct || 0) === 0) {
-      st.mastered = false;
-    } else if ((st.streak || 0) >= 2 || (st.correct || 0) > 0) {
-      st.mastered = true;
-    }
+    st.mastered = Math.max(0, Math.floor(Number(st.streak) || 0)) >= 2;
   }
   saveState(true);
   updateDashboardUI();
@@ -1675,11 +1778,11 @@ function applyDeviceViewUI() {
 
   if (mainEl) {
     if (isWide) {
-      mainEl.classList.remove("max-w-md");
+      mainEl.classList.remove("max-w-md", "mobile-view-active");
       mainEl.classList.add("max-w-4xl");
     } else {
       mainEl.classList.remove("max-w-4xl");
-      mainEl.classList.add("max-w-md");
+      mainEl.classList.add("max-w-md", "mobile-view-active");
     }
   }
 
@@ -1929,10 +2032,11 @@ function selectPosFilter(pos) {
 }
 
 function getNormalizedRange(startId, endId) {
+  const maxNo = getMaxWordNo();
   let start = parseInt(document.getElementById(startId)?.value, 10) || 1;
-  let end = parseInt(document.getElementById(endId)?.value, 10) || 1500;
-  start = Math.max(1, Math.min(1500, start));
-  end = Math.max(1, Math.min(1500, end));
+  let end = parseInt(document.getElementById(endId)?.value, 10) || maxNo;
+  start = Math.max(1, Math.min(maxNo, start));
+  end = Math.max(1, Math.min(maxNo, end));
   if (start > end) [start, end] = [end, start];
   return { start, end };
 }
@@ -1951,7 +2055,7 @@ function onRangeInputChange() {
 }
 
 function setAllQuestionCountDisplays(n) {
-  const safeN = Math.max(1, Math.min(1500, parseInt(n, 10) || 10));
+  const safeN = Math.max(1, Math.min(getMaxWordNo(), parseInt(n, 10) || 10));
   quizConfig.count = safeN;
   appState.savedQuizConfig = {
     ...(appState.savedQuizConfig || {}),
@@ -2055,7 +2159,7 @@ function updateReviewTargetPreview() {
 }
 
 function syncReviewCount(val) {
-  reviewConfig.count = Math.max(1, Math.min(1500, parseInt(val, 10) || 20));
+  reviewConfig.count = Math.max(1, Math.min(getMaxWordNo(), parseInt(val, 10) || 20));
 }
 
 function setReviewQuickCount(val) {
@@ -2231,7 +2335,7 @@ function startBookmarkQuiz() {
 }
 
 function startQuickWeakReview() {
-  const weak = getFilteredReviewWords("all_weak", 1, 1500);
+  const weak = getFilteredReviewWords("all_weak", 1, getMaxWordNo());
   if (weak.length === 0) {
     alert("現在、弱点候補の単語はありません！");
     return;
@@ -2525,17 +2629,17 @@ function renderChoiceOptions(word, isAnswered) {
   container.innerHTML = word._cachedChoices
     .map((choice) => {
       let cardCls = "bg-slate-50 dark:bg-[#181d2c] hover:bg-indigo-50 dark:hover:bg-[#1f263b] active:scale-[0.98] border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100";
-      let iconHtml = `<span class="w-4 h-4 rounded-full border-2 border-slate-400 dark:border-slate-600 shrink-0"></span>`;
+      let iconHtml = `<span class="option-radio-dot w-4 h-4 rounded-full border-2 border-slate-400 dark:border-slate-600 shrink-0"></span>`;
 
       if (isAnswered) {
         if (choice === correctValue) {
           const popAnim = shouldAnimate ? "animate-correct-pop ring-2 ring-emerald-300" : "ring-1 ring-emerald-400/60";
           cardCls = `bg-gradient-to-r from-emerald-600 to-teal-500 border-emerald-400 text-white ${popAnim}`;
-          iconHtml = `<span class="w-5 h-5 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0 text-[11px] font-black"><i class="fa-solid fa-check"></i></span>`;
+          iconHtml = `<span class="option-result-icon w-5 h-5 rounded-full bg-white text-emerald-600 flex items-center justify-center shrink-0 text-[11px] font-black"><i class="fa-solid fa-check"></i></span>`;
         } else if (prevRecord && choice === prevRecord.userAnswer) {
           const shakeAnim = shouldAnimate ? "animate-wrong-shake" : "";
           cardCls = `bg-rose-600 border-rose-400 text-white ${shakeAnim}`;
-          iconHtml = `<span class="w-5 h-5 rounded-full bg-white text-rose-600 flex items-center justify-center shrink-0 text-[11px] font-black"><i class="fa-solid fa-xmark"></i></span>`;
+          iconHtml = `<span class="option-result-icon w-5 h-5 rounded-full bg-white text-rose-600 flex items-center justify-center shrink-0 text-[11px] font-black"><i class="fa-solid fa-xmark"></i></span>`;
         } else {
           cardCls = "bg-slate-100 dark:bg-[#141824] border-slate-200 dark:border-slate-800/60 text-slate-400 opacity-45";
         }
@@ -3177,9 +3281,10 @@ async function submitHomeAiPassageGeneration() {
   const endInput = document.getElementById("home-ai-range-end");
   const countInput = document.getElementById("home-ai-range-count");
 
-  let startNo = Math.max(1, Math.min(1500, parseInt(startInput?.value, 10) || 1));
-  let endNo = Math.max(1, Math.min(1500, parseInt(endInput?.value, 10) || 200));
-  let sampleCount = Math.max(1, Math.min(1500, parseInt(countInput?.value, 10) || 10));
+  const maxNo = getMaxWordNo();
+  let startNo = Math.max(1, Math.min(maxNo, parseInt(startInput?.value, 10) || 1));
+  let endNo = Math.max(1, Math.min(maxNo, parseInt(endInput?.value, 10) || 200));
+  let sampleCount = Math.max(1, Math.min(maxNo, parseInt(countInput?.value, 10) || 10));
 
   if (startNo > endNo) {
     const temp = startNo;
@@ -3211,7 +3316,7 @@ function openAiPassageModal(source = "session") {
   if (source === "session" && session.sessionMistakes.length > 0) {
     targets = session.sessionMistakes.slice(0, 5);
   } else {
-    const weak = getFilteredReviewWords("all_weak", 1, 1500);
+    const weak = getFilteredReviewWords("all_weak", 1, getMaxWordNo());
     if (weak.length === 0) {
       isRandomFallback = true;
     }
@@ -3395,6 +3500,7 @@ function importBackupJson(event) {
       const imported = JSON.parse(e.target.result);
       if (imported && typeof imported === "object") {
         appState = { ...appState, ...imported };
+        appState.wordStats = normalizeWordStats(appState.wordStats);
         saveState(true);
         updateDashboardUI();
         alert("バックアップデータを復元しました！");
@@ -4295,7 +4401,7 @@ function updateFcTimerVisibility() {
   }
 }
 
-window.onFcTimerSelectChange = function(val) {
+window.onFcTimerSelectChange = function (val) {
   localStorage.setItem("fc_timer_duration_sec", val);
 };
 
@@ -4372,7 +4478,7 @@ function startFlashcardTimer() {
 
   if (badgeEl) badgeEl.textContent = `${durationSec}秒`;
   flashcardSession.timerStartTimestamp = Date.now();
-  const totalMs = flashcardSession.remainingMs || (durationSec * 1000);
+  const totalMs = flashcardSession.remainingMs || durationSec * 1000;
 
   if (timerBar) timerBar.style.width = "100%";
 
@@ -4570,7 +4676,7 @@ function finishFlashcardSession() {
   const startInput = document.getElementById("result-fc-range-start");
   const endInput = document.getElementById("result-fc-range-end");
   if (startInput) startInput.value = flashcardSession.rangeStart || quizConfig.rangeStart || 1;
-  if (endInput) endInput.value = flashcardSession.rangeEnd || quizConfig.rangeEnd || 1500;
+  if (endInput) endInput.value = flashcardSession.rangeEnd || quizConfig.rangeEnd || getMaxWordNo();
 
   const currentOrder = flashcardSession.order === "weak_pool" ? "weak_pool" : flashcardSession.order === "cover_all" ? "cover_all" : "random";
   setResultFlashcardOrder(currentOrder);
@@ -4621,7 +4727,7 @@ function startFlashcardSessionReview() {
     timerStartTimestamp: 0,
     order: "session_review",
     rangeStart: flashcardSession.rangeStart || 1,
-    rangeEnd: flashcardSession.rangeEnd || 1500,
+    rangeEnd: flashcardSession.rangeEnd || getMaxWordNo(),
     count: questions.length,
     mistakes: [],
     correctCount: 0,
