@@ -163,10 +163,13 @@ function startFlashcardSession() {
 
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const allWords = getAllWords();
-  const basePool = allWords.filter((w) => {
+  let basePool = allWords.filter((w) => {
     const no = Number(w.no);
     return !isNaN(no) && no >= start && no <= end;
   });
+  if (quizConfig.posFilter && quizConfig.posFilter !== "all") {
+    basePool = basePool.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
+  }
 
   if (basePool.length === 0) {
     alert("条件に一致する単語がありません！");
@@ -1625,11 +1628,12 @@ function openConfigScreen(isFc = false) {
   updateOrderUI();
   renderDifficultyButtons();
 
-  // フラッシュカード経由の場合は出題範囲・出題数・出題順序以外をロック（自動音声は操作可能）
+  // フラッシュカード経由の場合は出題方向・出題スタイルをロック（自動音声・品詞絞り込みは操作可能）
+  // 難易度セクションはフラッシュカード時に非表示へ切替
   const configScreen = document.getElementById("config-screen");
   if (configScreen) {
     const isFcMode = isFlashcardPending || quizConfig.mode === "flashcard";
-    const lockBlocks = configScreen.querySelectorAll("div:has(> #direction-select-home), div:has(> .grid-cols-3 > #mode-btn-choice), #config-pos-block, div:has(#home-diff-container)");
+    const lockBlocks = configScreen.querySelectorAll("div:has(> #direction-select-home), div:has(> .grid-cols-3 > #mode-btn-choice)");
     lockBlocks.forEach((block) => {
       const inputs = block.querySelectorAll("input, select, button");
       if (isFcMode) {
@@ -1644,6 +1648,10 @@ function openConfigScreen(isFc = false) {
         });
       }
     });
+    const diffBlock = configScreen.querySelector("div:has(#home-diff-container)");
+    if (diffBlock) {
+      diffBlock.classList.toggle("hidden", isFcMode);
+    }
   }
   selectQuizOrder(quizConfig.order || "random");
 }
@@ -1821,20 +1829,21 @@ function renderDifficultyButtons() {
     const el = document.getElementById(id);
     if (!el) return;
     const isFcMode = context === "normal" && (isFlashcardPending || quizConfig.mode === "flashcard");
+    if (context === "normal") {
+      const diffBlock = document.querySelector("#config-screen div:has(#home-diff-container)");
+      if (diffBlock) {
+        diffBlock.classList.toggle("hidden", isFcMode);
+      }
+    }
     const selectedDiff = context === "review" ? reviewConfig.difficulty : quizConfig.difficulty;
     const activeCls = context === "review" ? "bg-rose-600 text-white" : "bg-indigo-600 text-white";
 
     el.innerHTML = Object.values(DIFFICULTIES)
       .map((d) => {
-        const isSel = !isFcMode && d.id === selectedDiff;
-        const cls = isFcMode
-          ? "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 opacity-50 pointer-events-none"
-          : isSel
-            ? activeCls
-            : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
-        const disabledAttr = isFcMode ? "disabled" : "";
+        const isSel = d.id === selectedDiff;
+        const cls = isSel ? activeCls : "bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300";
         return `
-          <button type="button" ${disabledAttr} onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
+          <button type="button" onclick="selectDifficulty('${d.id}', '${context}')" class="rounded-xl py-2 px-1 text-center transition cursor-pointer ${cls}">
             <div class="font-black text-xs leading-tight">${d.label}</div>
             <div class="text-[9px] opacity-85 font-bold mt-0.5">${d.time}秒</div>
           </button>
@@ -1844,7 +1853,7 @@ function renderDifficultyButtons() {
 
     const descEl = document.getElementById(context === "review" ? "review-diff-desc" : "home-diff-desc");
     if (descEl && DIFFICULTIES[selectedDiff]) {
-      descEl.textContent = isFcMode ? "フラッシュカードモード（制限時間3.0秒固定）" : DIFFICULTIES[selectedDiff].desc;
+      descEl.textContent = DIFFICULTIES[selectedDiff].desc;
     }
   });
 }
@@ -1900,7 +1909,7 @@ function updateOrderUI() {
   const { start, end } = getNormalizedRange("range-start", "range-end");
   const rangeKey = `${start}-${end}`;
   let rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
-  if (quizConfig.mode !== "flashcard" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+  if (quizConfig.posFilter && quizConfig.posFilter !== "all") {
     rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
   }
 
@@ -1952,7 +1961,7 @@ function resetCurrentRangeCoverage() {
 function checkAndPromptCoverageComplete(modeType, start, end) {
   const rangeKey = `${start}-${end}`;
   let rangeWords = getAllWords().filter((w) => w.no >= start && w.no <= end);
-  if (modeType === "quiz" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+  if ((modeType === "quiz" || modeType === "flashcard") && quizConfig.posFilter && quizConfig.posFilter !== "all") {
     rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
   }
   if (rangeWords.length === 0) return;
@@ -2029,6 +2038,7 @@ function selectPosFilter(pos) {
         ? "py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-black cursor-pointer"
         : "py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-pointer";
   });
+  updateOrderUI();
 }
 
 function getNormalizedRange(startId, endId) {
@@ -2452,7 +2462,7 @@ function updateLiveCoverageBadge(modeType) {
   }
 
   let rangeWords = getAllWords().filter((w) => Number(w.no) >= start && Number(w.no) <= end);
-  if (modeType === "quiz" && quizConfig.posFilter && quizConfig.posFilter !== "all") {
+  if ((modeType === "quiz" || modeType === "flashcard") && quizConfig.posFilter && quizConfig.posFilter !== "all") {
     rangeWords = rangeWords.filter((w) => (w.pos || "").includes(quizConfig.posFilter));
   }
   const total = rangeWords.length;
