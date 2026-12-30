@@ -3929,30 +3929,51 @@ function playTone(isSuccess, isGodSpeed = false) {
     };
 
     if (isSuccess) {
-      const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51, 1396.91, 1567.98, 1760.0, 1975.53, 2093.0];
+      // C5〜C6 の Cメジャーペンタトニック（6音で上限固定）
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
       const stepIdx = Math.min(scale.length - 1, Math.max(0, session.combo - 1));
       const baseFreq = scale[stepIdx];
       const milestones = [3, 6, 11, 16, 21, 26, 31, 41, 50];
       const isMilestone = milestones.includes(session.combo) || (session.combo > 50 && session.combo % 10 === 0);
 
       if (isMilestone) {
-        triggerNote(523.25, 0.0, 0.22, "triangle", 0.14);
-        triggerNote(659.25, 0.045, 0.22, "triangle", 0.14);
-        triggerNote(783.99, 0.09, 0.24, "triangle", 0.15);
-        triggerNote(1046.5, 0.135, 0.36, "sine", 0.17);
-        triggerNote(1318.51, 0.135, 0.36, "triangle", 0.1);
+        // 現在音域に応じてスケール準拠の上昇アルペジオを鳴らす（各音 gain 0.07〜0.10）
+        const chord = baseFreq >= 1046.5
+          ? [1046.5, 1318.51, 1567.98, 2093.0]
+          : [523.25, 659.25, 783.99, 1046.5];
+        triggerNote(chord[0], 0.0, 0.18, "sine", 0.09);
+        triggerNote(chord[1], 0.04, 0.18, "sine", 0.085);
+        triggerNote(chord[2], 0.08, 0.2, "triangle", 0.075);
+        triggerNote(chord[3], 0.12, 0.3, "sine", 0.1);
+      } else if (session.combo >= 20) {
+        // 20コンボ以上：C6上限の3音＋オクターブ下の厚み
+        triggerNote(523.25, 0.0, 0.2, "triangle", 0.06);
+        triggerNote(1046.5, 0.0, 0.18, "sine", 0.085);
+        triggerNote(1318.51, 0.035, 0.2, "sine", 0.075);
+        triggerNote(1567.98, 0.07, 0.24, "triangle", 0.06);
+      } else if (session.combo >= 10) {
+        // 10〜19コンボ：C6上限の3音アルペジオ
+        triggerNote(1046.5, 0.0, 0.16, "sine", 0.095);
+        triggerNote(1318.51, 0.035, 0.18, "sine", 0.08);
+        triggerNote(1567.98, 0.07, 0.22, "triangle", 0.065);
+      } else if (session.combo >= 6) {
+        // 6〜9コンボ：C6上限の完全五度2音
+        triggerNote(1046.5, 0.0, 0.15, "sine", 0.11);
+        triggerNote(1567.98, 0.04, 0.2, "triangle", 0.07);
       } else {
-        triggerNote(baseFreq, 0.0, 0.16, "triangle", 0.14);
-        triggerNote(baseFreq * 1.25, 0.045, 0.22, "sine", 0.13);
+        // 1〜5コンボ：ペンタトニック準拠の2音構成
+        triggerNote(baseFreq, 0.0, 0.15, "sine", 0.13);
+        triggerNote(scale[Math.min(scale.length - 1, stepIdx + 2)], 0.045, 0.18, "triangle", 0.07);
       }
 
       if (isGodSpeed) {
-        triggerNote(2093.0, 0.05, 0.28, "sine", 0.08);
+        // 神速時はオクターブ上（上限C7）を軽く添える
+        triggerNote(Math.min(2093.0, baseFreq * 2), 0.05, 0.22, "sine", 0.045);
       }
     } else {
-      triggerNote(210, 0.0, 0.16, "sawtooth", 0.09);
-      triggerNote(148, 0.09, 0.26, "sawtooth", 0.1);
-      triggerNote(110, 0.09, 0.26, "triangle", 0.12);
+      // 不正解時：落ち着いた低い2音（sawtooth廃止）
+      triggerNote(196.0, 0.0, 0.14, "triangle", 0.09);
+      triggerNote(146.83, 0.09, 0.22, "sine", 0.1);
     }
   } catch {}
 }
