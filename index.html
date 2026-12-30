@@ -865,7 +865,7 @@
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1">
               <label class="text-[10px] font-black text-slate-400">解答スタイル</label>
-              <div class="grid grid-cols-2 gap-1">
+              <div class="grid grid-cols-3 gap-1">
                 <button type="button" id="rev-mode-btn-choice" onclick="selectReviewQuizMode('choice')" class="py-1.5 rounded-lg bg-rose-600 text-white font-black text-[11px] cursor-pointer">
                   4択
                 </button>
@@ -876,6 +876,14 @@
                   class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
                 >
                   打ち込み
+                </button>
+                <button
+                  type="button"
+                  id="rev-mode-btn-flashcard"
+                  onclick="selectReviewQuizMode('flashcard')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+                >
+                  フラッシュ
                 </button>
               </div>
             </div>
@@ -923,10 +931,13 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <div id="review-diff-block" class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1.5">
             <label class="text-[10px] font-black text-slate-400">難易度</label>
             <div id="review-diff-container" class="grid grid-cols-5 gap-1"></div>
             <p id="review-diff-desc" class="text-[10px] font-bold text-slate-400">制限時間10秒・ポイント1.0倍（標準出題）</p>
+          </div>
+          <div id="review-fc-note-block" class="hidden p-3 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 text-[11px] font-bold text-indigo-300 leading-relaxed">
+            <i class="fa-solid fa-clone mr-1"></i>フラッシュモード：英単語 → 日本語 固定／自動遷移タイマー無制限（ポイント加算対象外・0pt）
           </div>
 
           <button
@@ -1029,7 +1040,6 @@
                 <div id="timer-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-400 to-indigo-300 transition-all duration-75" style="width: 100%"></div>
                 <div id="timer-marker-5s" class="absolute top-0 bottom-0 w-0.5 bg-amber-400 z-20" style="left: 50%"></div>
                 <div id="timer-marker-3s" class="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-20" style="left: 70%"></div>
-                <div id="timer-marker-2s" class="hidden"></div>
               </div>
 
               <!-- 単語カード -->

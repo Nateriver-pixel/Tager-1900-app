@@ -65,14 +65,7 @@ function renderRangeAiPassageResult() {
   const displayEn = rangeAiPassageState.showSlashed ? data.slashed || data.english : data.english || "";
   const safeSpeechText = (data.english || "").replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
-  let highlightedEn = displayEn;
-  rangeAiPassageState.words.forEach((w) => {
-    const root = (w.word || "").slice(0, Math.max(4, w.word.length - 1));
-    if (root) {
-      const regex = new RegExp(`\\b(${root}[a-zA-Z]*)\\b`, "gi");
-      highlightedEn = highlightedEn.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
-    }
-  });
+  const highlightedEn = highlightTargetWords(displayEn, rangeAiPassageState.words);
 
   const collocationsHtml =
     Array.isArray(data.collocations) && data.collocations.length > 0
@@ -221,6 +214,8 @@ function startFlashcardSession() {
     count: questions.length,
     mistakes: [],
     correctCount: 0,
+    source: "normal",
+    unlimitedTimer: false,
   };
 
   hideAllScreens();
@@ -742,9 +737,6 @@ function getAllWords() {
   if (typeof wordsDataSet !== "undefined" && Array.isArray(wordsDataSet)) {
     return wordsDataSet;
   }
-  if (typeof words !== "undefined" && Array.isArray(words)) {
-    return words;
-  }
   return [];
 }
 
@@ -792,6 +784,41 @@ function syncMaxWordNoToUI() {
   if (refCountLabel) refCountLabel.textContent = `${getAllWords().length || maxNo}語`;
 }
 
+/**
+ * HTML特殊文字をエスケープする（XSS対策）
+ */
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * プレーンテキスト内のターゲット単語をHTMLタグ破壊なしで1回だけ <mark> ハイライトする
+ */
+function highlightTargetWords(text, words) {
+  const safeText = escapeHtml(text || "");
+  if (!safeText || !Array.isArray(words) || words.length === 0) return safeText;
+
+  const roots = Array.from(
+    new Set(
+      words
+        .map((w) => (w && w.word ? String(w.word).trim() : ""))
+        .filter(Boolean)
+        .map((w) => w.slice(0, Math.max(4, w.length - 1)))
+        .filter(Boolean)
+        .map((r) => r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    ),
+  ).sort((a, b) => b.length - a.length);
+
+  if (roots.length === 0) return safeText;
+  const regex = new RegExp(`\\b((?:${roots.join("|")})[a-zA-Z]*)\\b`, "gi");
+  return safeText.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
+}
+
 function getWordStat(no) {
   if (!appState.wordStats[no]) {
     appState.wordStats[no] = {
@@ -802,9 +829,27 @@ function getWordStat(no) {
       lastMistakeAt: 0,
       nextReviewAt: 0,
       bookmarked: false,
+      updatedAt: 0,
     };
   }
   return appState.wordStats[no];
+}
+
+// 読み取り専用（appState.wordStats に空オブジェクトを作成しない）
+const EMPTY_WORD_STAT = Object.freeze({
+  correct: 0,
+  wrong: 0,
+  streak: 0,
+  mastered: false,
+  lastMistakeAt: 0,
+  nextReviewAt: 0,
+  bookmarked: false,
+  updatedAt: 0,
+});
+
+function peekWordStat(no) {
+  const st = appState.wordStats && appState.wordStats[no];
+  return st ? st : EMPTY_WORD_STAT;
 }
 
 function computeTotalAnswersFromStats(wordStatsObj) {
@@ -824,6 +869,7 @@ function normalizeWordStats(wordStatsObj) {
     st.correct = Math.max(0, Math.floor(Number(st.correct) || 0));
     st.wrong = Math.max(0, Math.floor(Number(st.wrong) || 0));
     st.streak = Math.max(0, Math.floor(Number(st.streak) || 0));
+    st.updatedAt = Math.max(0, Number(st.updatedAt) || 0);
     // 連続2回以上正解（streak >= 2）していない単語は習得済みとみなさない
     if (st.streak < 2) {
       st.mastered = false;
@@ -863,7 +909,7 @@ function loadState() {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         } catch {}
       }
-      if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7];
+      if (!Array.isArray(appState.srsIntervals)) appState.srsIntervals = [1, 3, 7, 14, 30];
       const statsSum = computeTotalAnswersFromStats(appState.wordStats);
       appState.totalLearnedCount = Math.max(appState.totalLearnedCount || 0, statsSum);
     } else {
@@ -1290,17 +1336,19 @@ function renderAnalyticsGraph() {
     } else {
       let tc = 0;
       let ta = 0;
+      let attemptedWords = 0;
       for (const w of blockWords) {
         const st = wordStatsMap[w.no] ?? wordStatsMap[String(w.no)];
         if (st) {
           const c = Math.max(0, Math.floor(Number(st.correct) || 0));
           const wr = Math.max(0, Math.floor(Number(st.wrong) || 0));
+          if (c + wr > 0) attemptedWords++;
           tc += c;
           ta += c + wr;
         }
       }
       pct = ta > 0 ? Math.min(100, Math.max(0, Math.round((tc / ta) * 100))) : 0;
-      labelRight = denom === 0 ? "対象なし" : ta > 0 ? `${pct}% (${tc}/${ta})` : "未挑戦";
+      labelRight = denom === 0 ? "対象なし" : ta > 0 ? `${pct}% (${tc}/${ta}) ・ 挑戦済 ${attemptedWords}/${denom}語` : "未挑戦";
     }
 
     html += `
@@ -1324,6 +1372,7 @@ function resetTodaySrsReview() {
   dueWords.forEach((w) => {
     if (appState.wordStats[w.no]) {
       appState.wordStats[w.no].nextReviewAt = 0;
+      appState.wordStats[w.no].updatedAt = Date.now();
     }
   });
   // 1. メモリ上の復習データは上でループ初期化済み。
@@ -1378,7 +1427,7 @@ function switchWeakModalTab(tab = "quiz") {
     } else {
       listEl.innerHTML = weakWords
         .map((w) => {
-          const st = getWordStat(w.no);
+          const st = peekWordStat(w.no);
           const wrongCount = st.wrong || 0;
           return `
             <div class="p-2.5 rounded-xl bg-[#181d2c] border border-slate-800 flex items-center justify-between gap-2">
@@ -1505,19 +1554,10 @@ function closeWeakWordsModal() {
   if (modal) modal.classList.add("hidden");
 }
 
-function resetWeakWordsOnly() {
-  if (!confirm("弱点リストのミス記録だけをリセットしますか？")) return;
-  for (const st of Object.values(appState.wordStats || {})) {
-    if (!st) continue;
-    st.wrong = 0;
-    st.mastered = Math.max(0, Math.floor(Number(st.streak) || 0)) >= 2;
-  }
-  saveState(true);
-  updateDashboardUI();
-}
-
 async function resetStatsData() {
   if (!confirm("すべての単語習得履歴・SRS予定・網羅進捗をリセットしますか？")) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = null;
   appState.wordStats = {};
   appState.coveredMap = {};
   appState.coveredLapMap = {};
@@ -1664,6 +1704,7 @@ function openReviewConfigScreen() {
   hideAllScreens();
   applyDeviceViewUI();
   document.getElementById("review-config-screen")?.classList.remove("hidden");
+  selectReviewQuizMode(reviewConfig.mode || "choice");
   updateReviewTargetPreview();
 }
 
@@ -2001,9 +2042,6 @@ function openFlashcardConfigFromHome() {
 
 function selectQuizMode(mode) {
   quizConfig.mode = mode;
-  if (mode !== "flashcard") {
-    quizConfig.difficulty = "basic";
-  }
   if (mode === "typing" && quizConfig.direction !== "ja_en") {
     quizConfig.direction = "ja_en";
     ["direction-select-home", "review-direction-select", "direction-select-result"].forEach((id) => {
@@ -2142,14 +2180,34 @@ function selectReviewOrder(order) {
 
 function selectReviewQuizMode(mode) {
   reviewConfig.mode = mode;
+  const revDirSel = document.getElementById("review-direction-select");
+  const diffBlock = document.getElementById("review-diff-block");
+  const fcNoteBlock = document.getElementById("review-fc-note-block");
+
   if (mode === "typing" && quizConfig.direction !== "ja_en") {
     quizConfig.direction = "ja_en";
     ["direction-select-home", "review-direction-select", "direction-select-result"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.value = "ja_en";
     });
+  } else if (mode === "flashcard") {
+    if (revDirSel) {
+      revDirSel.value = "en_ja";
+      revDirSel.disabled = true;
+      revDirSel.classList.add("opacity-50", "cursor-not-allowed");
+    }
   }
-  ["choice", "typing"].forEach((m) => {
+
+  if (mode !== "flashcard" && revDirSel) {
+    revDirSel.disabled = false;
+    revDirSel.classList.remove("opacity-50", "cursor-not-allowed");
+    revDirSel.value = quizConfig.direction || "en_ja";
+  }
+
+  if (diffBlock) diffBlock.classList.toggle("hidden", mode === "flashcard");
+  if (fcNoteBlock) fcNoteBlock.classList.toggle("hidden", mode !== "flashcard");
+
+  ["choice", "typing", "flashcard"].forEach((m) => {
     const btn = document.getElementById(`rev-mode-btn-${m}`);
     if (!btn) return;
     btn.className =
@@ -2374,14 +2432,44 @@ function startCustomReviewQuiz() {
   }
 
   if (reviewConfig.filter === "recent_miss") {
-    targets.sort((a, b) => (getWordStat(b.no).lastMistakeAt || 0) - (getWordStat(a.no).lastMistakeAt || 0));
+    targets.sort((a, b) => (peekWordStat(b.no).lastMistakeAt || 0) - (peekWordStat(a.no).lastMistakeAt || 0));
   } else if (reviewConfig.order === "priority") {
-    targets.sort((a, b) => (getWordStat(b.no).wrong || 0) - (getWordStat(a.no).wrong || 0));
+    targets.sort((a, b) => (peekWordStat(b.no).wrong || 0) - (peekWordStat(a.no).wrong || 0));
   } else {
     targets = shuffleArray(targets);
   }
 
   const questions = targets.slice(0, Math.min(count, targets.length));
+
+  if (reviewConfig.mode === "flashcard") {
+    clearFlashcardTimer();
+    flashcardSession = {
+      active: true,
+      questions: [...questions],
+      currentIndex: 0,
+      isFlipped: false,
+      paused: false,
+      remainingMs: 0,
+      timerInterval: null,
+      timerStartTimestamp: 0,
+      order: reviewConfig.order,
+      rangeStart: start,
+      rangeEnd: end,
+      count: questions.length,
+      mistakes: [],
+      correctCount: 0,
+      source: "custom_review",
+      unlimitedTimer: true,
+    };
+    const modeBadge = document.getElementById("fc-mode-badge");
+    if (modeBadge) modeBadge.textContent = "苦手特訓フラッシュ";
+    hideAllScreens();
+    hideAllOverlays();
+    document.getElementById("flashcard-screen")?.classList.remove("hidden");
+    renderCurrentFlashcard();
+    return;
+  }
+
   const activeDir = reviewConfig.mode === "typing" ? "ja_en" : quizConfig.direction;
 
   initQuizSession({
@@ -2758,7 +2846,9 @@ function evaluateAnswer(isCorrect, userAnswer, elapsedSec) {
   }
 
   const word = session.questions[session.currentIndex];
-  const st = getWordStat(word.no);
+  const isScoreAttack = session.type === "score_attack";
+  // スコアアタックはポイントと自己ベストのみ記録し、wordStats（範囲別アナリティクス・苦手・SRS）へは書き込まない
+  const st = isScoreAttack ? null : getWordStat(word.no);
   const isEnToJa = session.activeDirection === "en_ja";
   const correctDisplay = isEnToJa ? word.meaning : word.word;
 
@@ -2788,22 +2878,28 @@ function evaluateAnswer(isCorrect, userAnswer, elapsedSec) {
     appState.totalScore += earnedPt;
     appState.weeklyScore = (appState.weeklyScore || 0) + earnedPt;
 
-    st.correct = (st.correct || 0) + 1;
-    st.streak = (st.streak || 0) + 1;
-    if (st.streak >= 2) st.mastered = true;
+    if (st) {
+      st.correct = (st.correct || 0) + 1;
+      st.streak = (st.streak || 0) + 1;
+      if (st.streak >= 2) st.mastered = true;
 
-    const intervals = appState.srsIntervals || [1, 3, 7];
-    const stepDays = intervals[Math.min(intervals.length - 1, Math.max(0, st.streak - 1))] || 1;
-    st.nextReviewAt = Date.now() + stepDays * DAY_MS;
+      const intervals = appState.srsIntervals || [1, 3, 7, 14, 30];
+      const stepDays = intervals[Math.min(intervals.length - 1, Math.max(0, st.streak - 1))] || 1;
+      st.nextReviewAt = Date.now() + stepDays * DAY_MS;
+      st.updatedAt = Date.now();
+    }
 
     playTone(true, ptDetail?.isGodSpeed);
   } else {
     session.combo = 0;
-    st.wrong = (st.wrong || 0) + 1;
-    st.streak = 0;
-    st.mastered = false;
-    st.lastMistakeAt = Date.now();
-    st.nextReviewAt = Date.now();
+    if (st) {
+      st.wrong = (st.wrong || 0) + 1;
+      st.streak = 0;
+      st.mastered = false;
+      st.lastMistakeAt = Date.now();
+      st.nextReviewAt = Date.now();
+      st.updatedAt = Date.now();
+    }
 
     if (!session.sessionMistakes.some((m) => m.no === word.no)) {
       session.sessionMistakes.push(word);
@@ -3054,7 +3150,7 @@ async function triggerQuizAiExplanation() {
 function updateQuizBookmarkIcon(no) {
   const icon = document.getElementById("quiz-bookmark-icon");
   if (!icon) return;
-  const isBm = !!getWordStat(no).bookmarked;
+  const isBm = !!peekWordStat(no).bookmarked;
   icon.className = isBm ? "fa-solid fa-star text-sm text-amber-400" : "fa-regular fa-star text-sm";
 }
 
@@ -3063,6 +3159,7 @@ function toggleCurrentWordBookmark() {
   if (!word) return;
   const st = getWordStat(word.no);
   st.bookmarked = !st.bookmarked;
+  st.updatedAt = Date.now();
   saveState(true);
   updateQuizBookmarkIcon(word.no);
 }
@@ -3154,16 +3251,23 @@ function closeQuitModal() {
 }
 
 function forceQuit(dest) {
+  const prevType = session.type;
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
   hideAllOverlays();
-  if (dest === "config") openConfigScreen();
-  else showStartScreen();
+  if (dest === "config") {
+    if (prevType === "custom_review") openReviewConfigScreen();
+    else if (prevType === "score_attack" || prevType === "srs_review" || prevType === "bookmark_review") showStartScreen();
+    else openConfigScreen();
+  } else {
+    showStartScreen();
+  }
 }
 
 function finishQuiz() {
   const finishedType = session.type;
+  window.lastQuizType = finishedType;
   session.active = false;
   session.isPaused = false;
   clearAllQuizTimers();
@@ -3233,7 +3337,6 @@ function finishQuiz() {
 // ==========================================
 // ホーム画面AI長文生成アコーディオン＆指定範囲モード制御 (Task 3-A)
 // ==========================================
-let homeAiAccordionOpen = false;
 let homeAiMode = "weak"; // "weak" or "range"
 let homeAiDifficulty = "normal"; // "easy" | "normal" | "hard"
 
@@ -3388,14 +3491,7 @@ async function generateAiPassage(lengthType = "mini") {
       length: lengthType,
     });
 
-    let highlightedEn = data.passageEn || "";
-    aiPassageTargetWords.forEach((w) => {
-      const root = (w.word || "").slice(0, Math.max(4, w.word.length - 1));
-      if (root) {
-        const regex = new RegExp(`\\b(${root}[a-zA-Z]*)\\b`, "gi");
-        highlightedEn = highlightedEn.replace(regex, `<mark class="bg-indigo-500/30 text-indigo-200 px-1 rounded font-black">$1</mark>`);
-      }
-    });
+    const highlightedEn = highlightTargetWords(data.passageEn || "", aiPassageTargetWords);
 
     const safeSpeechText = (data.passageEn || "").replace(/\r?\n/g, " ").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
@@ -3556,7 +3652,7 @@ function saveSrsConfig() {
     return;
   }
   appState.srsIntervals = parsed;
-  saveState(false);
+  saveState(true);
   closeSrsConfigModal();
 }
 
@@ -3641,7 +3737,7 @@ function appendMoreReferenceItems(batchSize = 100) {
 
   const html = nextSlice
     .map((w) => {
-      const st = getWordStat(w.no);
+      const st = peekWordStat(w.no);
       const star = st.bookmarked ? `<i class="fa-solid fa-star text-amber-400 text-[10px]"></i>` : "";
       return `
         <div onclick="openWordDetailModal(${w.no})" class="p-2.5 rounded-xl bg-[#181d2c] hover:bg-[#1f263b] border border-slate-800 flex items-center justify-between gap-2 cursor-pointer">
@@ -3667,7 +3763,7 @@ function appendMoreReferenceItems(batchSize = 100) {
 function openWordDetailModal(no) {
   const word = getAllWords().find((w) => w.no === no);
   if (!word) return;
-  const st = getWordStat(no);
+  const st = peekWordStat(no);
   const content = document.getElementById("word-detail-content");
   if (!content) return;
 
@@ -3718,8 +3814,7 @@ function closeWordDetailModal() {
     if (isOverlayHidden) {
       flashcardSession.paused = false;
       if (!flashcardSession.isFlipped) {
-        flashcardSession.timerStartTimestamp = Date.now() - (3000 - flashcardSession.remainingMs);
-        startFlashcardTimer();
+        startFlashcardTimer(true);
       }
     }
   }
@@ -3728,6 +3823,7 @@ function closeWordDetailModal() {
 function toggleBookmarkInModal(no) {
   const st = getWordStat(no);
   st.bookmarked = !st.bookmarked;
+  st.updatedAt = Date.now();
   saveState(true);
   openWordDetailModal(no);
   renderReferenceList();
@@ -4050,14 +4146,36 @@ async function pullFromFirestore() {
 
     if (d.wordStats) {
       for (const [no, rSt] of Object.entries(d.wordStats)) {
-        const lSt = getWordStat(no);
-        lSt.correct = Math.max(lSt.correct || 0, rSt.correct || 0);
-        lSt.wrong = Math.max(lSt.wrong || 0, rSt.wrong || 0);
-        lSt.streak = Math.max(lSt.streak || 0, rSt.streak || 0);
-        lSt.mastered = (lSt.streak || 0) >= 2;
-        lSt.bookmarked = Boolean(lSt.bookmarked || rSt.bookmarked);
-        lSt.lastMistakeAt = Math.max(lSt.lastMistakeAt || 0, rSt.lastMistakeAt || 0);
-        lSt.nextReviewAt = Math.max(lSt.nextReviewAt || 0, rSt.nextReviewAt || 0);
+        if (!rSt || typeof rSt !== "object") continue;
+        const lExists = Object.prototype.hasOwnProperty.call(appState.wordStats, no) && appState.wordStats[no];
+        const lSt = lExists ? appState.wordStats[no] : null;
+        const lTs = Number(lSt?.updatedAt) || 0;
+        const rTs = Number(rSt.updatedAt) || 0;
+
+        if (!lSt) {
+          const streak = Math.max(0, Math.floor(Number(rSt.streak) || 0));
+          appState.wordStats[no] = {
+            correct: Math.max(0, Math.floor(Number(rSt.correct) || 0)),
+            wrong: Math.max(0, Math.floor(Number(rSt.wrong) || 0)),
+            streak,
+            mastered: streak >= 2 && Boolean(rSt.mastered),
+            bookmarked: Boolean(rSt.bookmarked),
+            lastMistakeAt: Number(rSt.lastMistakeAt) || 0,
+            nextReviewAt: Number(rSt.nextReviewAt) || 0,
+            updatedAt: rTs,
+          };
+        } else if (rTs > lTs) {
+          const streak = Math.max(0, Math.floor(Number(rSt.streak) || 0));
+          lSt.correct = Math.max(0, Math.floor(Number(rSt.correct) || 0));
+          lSt.wrong = Math.max(0, Math.floor(Number(rSt.wrong) || 0));
+          lSt.streak = streak;
+          lSt.mastered = streak >= 2 && Boolean(rSt.mastered);
+          lSt.bookmarked = Boolean(rSt.bookmarked);
+          lSt.lastMistakeAt = Number(rSt.lastMistakeAt) || 0;
+          lSt.nextReviewAt = Number(rSt.nextReviewAt) || 0;
+          lSt.updatedAt = rTs;
+        }
+        // lTs >= rTs の場合はローカルの新しい状態を維持する（旧データ巻き戻り防止）
       }
     }
     if (d.flashWeakMap && typeof d.flashWeakMap === "object") {
@@ -4122,9 +4240,6 @@ async function syncToFirestore() {
   const rank = getRankDetails(appState.totalScore);
   const totalWords = Math.max(appState.totalLearnedCount || 0, computeTotalAnswersFromStats(appState.wordStats));
   appState.totalLearnedCount = totalWords;
-  const isStealthActive = Date.now() < (appState.hideLastLoginUntil || 0);
-  const nextLoginTs = isStealthActive ? appState.lastKnownLoginAt || Date.now() : Date.now();
-  if (!isStealthActive) appState.lastKnownLoginAt = nextLoginTs;
   const publicRankingData = {
     uid: currentUser.uid,
     nickname: nick,
@@ -4136,7 +4251,7 @@ async function syncToFirestore() {
     weeklyLearnedCount: appState.weeklyLearnedCount || 0,
     totalLearnedCount: totalWords,
     saPersonalBest: appState.saPersonalBest || 0,
-    lastLoginAt: nextLoginTs,
+    lastLoginAt: Date.now(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
   };
 
@@ -4164,24 +4279,11 @@ async function syncToFirestore() {
           flashWeakMap: appState.flashWeakMap || {},
           flashCoveredMap: appState.flashCoveredMap || {},
           flashCoveredLapMap: appState.flashCoveredLapMap || {},
-          hideLastLoginUntil: appState.hideLastLoginUntil || 0,
         },
         { merge: true },
       ),
     db.collection("leaderboard").doc(currentUser.uid).set(publicRankingData, { merge: true }),
   ]);
-
-  await db
-    .collection("users")
-    .doc(currentUser.uid)
-    .update({
-      coveredMap: appState.coveredMap || {},
-      coveredLapMap: appState.coveredLapMap || {},
-      flashWeakMap: appState.flashWeakMap || {},
-      flashCoveredMap: appState.flashCoveredMap || {},
-      flashCoveredLapMap: appState.flashCoveredLapMap || {},
-    })
-    .catch(() => {});
 }
 
 function formatLastLogin(lastLoginAt, updatedAt) {
@@ -4348,7 +4450,7 @@ async function loadLeaderboard() {
                 ${rankBadgeHtml}
                 <div class="min-w-0 text-left space-y-1">
                   <div class="flex items-center gap-1.5">
-                    <span class="font-black text-sm text-white truncate">${r.nickname}</span>
+                    <span class="font-black text-sm text-white truncate">${escapeHtml(r.nickname)}</span>
                     ${meTag}
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
@@ -4474,23 +4576,30 @@ function renderCurrentFlashcard() {
   startFlashcardTimer();
 }
 
-function startFlashcardTimer() {
+function startFlashcardTimer(isResume = false) {
   clearFlashcardTimer();
   const durationSec = getFcTimerDurationSec();
   const badgeEl = document.getElementById("fc-timer-badge");
   const timerBar = document.getElementById("fc-timer-bar");
 
-  if (durationSec === 0) {
-    if (badgeEl) badgeEl.textContent = "∞";
+  const modeBadge = document.getElementById("fc-mode-badge");
+  if (modeBadge) {
+    modeBadge.textContent = flashcardSession.source === "custom_review" ? "苦手特訓フラッシュ" : "フラッシュカード";
+  }
+
+  if (flashcardSession.unlimitedTimer || durationSec === 0) {
+    if (badgeEl) badgeEl.textContent = "無制限";
     if (timerBar) timerBar.style.width = "100%";
     return;
   }
 
-  if (badgeEl) badgeEl.textContent = `${durationSec}秒`;
-  flashcardSession.timerStartTimestamp = Date.now();
-  const totalMs = flashcardSession.remainingMs || durationSec * 1000;
+  const totalMs = durationSec * 1000;
+  const remainingMs = isResume ? Math.max(0, Math.min(totalMs, flashcardSession.remainingMs)) : totalMs;
+  flashcardSession.remainingMs = remainingMs;
+  flashcardSession.timerStartTimestamp = Date.now() - (totalMs - remainingMs);
 
-  if (timerBar) timerBar.style.width = "100%";
+  if (badgeEl) badgeEl.textContent = `${durationSec}秒`;
+  if (timerBar) timerBar.style.width = `${totalMs > 0 ? (remainingMs / totalMs) * 100 : 100}%`;
 
   flashcardSession.timerInterval = setInterval(() => {
     if (flashcardSession.paused || flashcardSession.isFlipped) return;
@@ -4536,25 +4645,13 @@ function toggleFlashcardPause() {
     flashcardSession.paused = false;
     if (overlay) overlay.style.display = "none";
     if (!flashcardSession.isFlipped) {
-      const durationSec = getFcTimerDurationSec();
-      if (durationSec > 0) {
-        const totalMs = durationSec * 1000;
-        flashcardSession.timerStartTimestamp = Date.now() - (totalMs - flashcardSession.remainingMs);
-        startFlashcardTimer();
-      }
+      startFlashcardTimer(true);
     }
   }
 }
 
-function openFlashcardQuitModal() {
-  if (!flashcardSession.active) return;
-  flashcardSession.paused = true;
-  clearFlashcardTimer();
-  const overlay = document.getElementById("fc-pause-overlay");
-  if (overlay) overlay.style.display = "flex";
-}
-
 function forceFlashcardQuit(dest) {
+  const prevSource = flashcardSession.source || "normal";
   clearFlashcardTimer();
   flashcardSession.active = false;
   flashcardSession.paused = false;
@@ -4564,8 +4661,12 @@ function forceFlashcardQuit(dest) {
   document.getElementById("flashcard-screen")?.classList.add("hidden");
 
   if (dest === "config") {
-    document.getElementById("dashboard-screen")?.classList.remove("hidden");
-    openConfigScreen(true);
+    if (prevSource === "custom_review") {
+      openReviewConfigScreen();
+    } else {
+      document.getElementById("dashboard-screen")?.classList.remove("hidden");
+      openConfigScreen(true);
+    }
   } else {
     showStartScreen();
   }
@@ -4594,6 +4695,9 @@ function answerFlashcard(isCorrect) {
   if (!q) return;
 
   if (!appState.flashWeakMap) appState.flashWeakMap = {};
+  const isCustomReviewFc = flashcardSession.source === "custom_review";
+  const st = isCustomReviewFc ? getWordStat(q.no) : null;
+
   if (isCorrect) {
     flashcardSession.correctCount = (flashcardSession.correctCount || 0) + 1;
     if (appState.flashWeakMap[q.no]) {
@@ -4602,6 +4706,15 @@ function answerFlashcard(isCorrect) {
         delete appState.flashWeakMap[q.no];
       }
     }
+    if (st) {
+      st.correct = (st.correct || 0) + 1;
+      st.streak = (st.streak || 0) + 1;
+      if (st.streak >= 2) st.mastered = true;
+      const intervals = appState.srsIntervals || [1, 3, 7, 14, 30];
+      const stepDays = intervals[Math.min(intervals.length - 1, Math.max(0, st.streak - 1))] || 1;
+      st.nextReviewAt = Date.now() + stepDays * DAY_MS;
+      st.updatedAt = Date.now();
+    }
   } else {
     const prev = appState.flashWeakMap[q.no];
     appState.flashWeakMap[q.no] = {
@@ -4609,6 +4722,14 @@ function answerFlashcard(isCorrect) {
       wrongCount: (prev?.wrongCount || 0) + 1,
       lastMistakeAt: Date.now(),
     };
+    if (st) {
+      st.wrong = (st.wrong || 0) + 1;
+      st.streak = 0;
+      st.mastered = false;
+      st.lastMistakeAt = Date.now();
+      st.nextReviewAt = Date.now();
+      st.updatedAt = Date.now();
+    }
     if (!flashcardSession.mistakes) flashcardSession.mistakes = [];
     if (!flashcardSession.mistakes.some((m) => m.no === q.no)) {
       flashcardSession.mistakes.push(q);
@@ -4641,6 +4762,8 @@ function answerFlashcard(isCorrect) {
 
 function finishFlashcardSession() {
   clearFlashcardTimer();
+  const finishedSource = flashcardSession.source || "normal";
+  window.lastFlashcardSource = finishedSource;
   flashcardSession.active = false;
   hideAllScreens();
   window.resultScreenMode = "flashcard";
@@ -4677,11 +4800,14 @@ function finishFlashcardSession() {
   if (retryBtnText) retryBtnText.textContent = "この設定でもう1セット挑戦！";
 
   const quickToggleText = document.getElementById("result-quick-config-toggle-text");
+  const quickToggleBtn = document.getElementById("result-quick-config-toggle");
+  const isCustomReviewFc = finishedSource === "custom_review";
   if (quickToggleText) quickToggleText.textContent = "出題数・範囲・出題順を変更";
+  if (quickToggleBtn) quickToggleBtn.classList.toggle("hidden", isCustomReviewFc);
 
   document.getElementById("direction-select-result")?.classList.add("hidden");
   document.getElementById("result-diff-container")?.classList.add("hidden");
-  document.getElementById("result-fc-config")?.classList.remove("hidden");
+  document.getElementById("result-fc-config")?.classList.toggle("hidden", isCustomReviewFc);
 
   const startInput = document.getElementById("result-fc-range-start");
   const endInput = document.getElementById("result-fc-range-end");
@@ -4702,22 +4828,15 @@ function setResultFlashcardOrder(order) {
   window.resultFcOrder = order;
   const randomBtn = document.getElementById("result-fc-order-random");
   const coverBtn = document.getElementById("result-fc-order-cover");
-  const weakBtn = document.getElementById("result-fc-order-weak");
   const inactiveCls = "py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer";
   const activeCls = "py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer";
   if (randomBtn && coverBtn) {
     if (order === "cover_all") {
       randomBtn.className = inactiveCls;
       coverBtn.className = activeCls;
-      if (weakBtn) weakBtn.className = inactiveCls;
-    } else if (order === "weak_pool") {
-      randomBtn.className = inactiveCls;
-      coverBtn.className = inactiveCls;
-      if (weakBtn) weakBtn.className = activeCls;
     } else {
       randomBtn.className = activeCls;
       coverBtn.className = inactiveCls;
-      if (weakBtn) weakBtn.className = inactiveCls;
     }
   }
 }
@@ -4741,6 +4860,8 @@ function startFlashcardSessionReview() {
     count: questions.length,
     mistakes: [],
     correctCount: 0,
+    source: flashcardSession.source || "normal",
+    unlimitedTimer: !!flashcardSession.unlimitedTimer,
   };
   hideAllScreens();
   document.getElementById("flashcard-screen")?.classList.remove("hidden");
@@ -4757,6 +4878,10 @@ function handleResultReviewClick() {
 
 function handleResultRetryClick() {
   if (window.resultScreenMode === "flashcard") {
+    if (window.lastFlashcardSource === "custom_review") {
+      startCustomReviewQuiz();
+      return;
+    }
     const { start: startVal, end: endVal } = getNormalizedRange("result-fc-range-start", "result-fc-range-end");
     const resStartEl = document.getElementById("result-fc-range-start");
     const resEndEl = document.getElementById("result-fc-range-end");
@@ -4789,13 +4914,22 @@ function handleResultRetryClick() {
       count: quizConfig.count,
     };
     saveState(false);
-    startQuiz("normal");
+    if (window.lastQuizType === "custom_review") startCustomReviewQuiz();
+    else if (window.lastQuizType === "srs_review") startSrsReviewQuiz();
+    else if (window.lastQuizType === "bookmark_review") startBookmarkQuiz();
+    else if (window.lastQuizType === "score_attack") startScoreAttackMode();
+    else startQuiz("normal");
   }
 }
 
 function handleResultConfigClick() {
   if (window.resultScreenMode === "flashcard") {
-    openFlashcardConfigFromHome();
+    if (window.lastFlashcardSource === "custom_review") openReviewConfigScreen();
+    else openFlashcardConfigFromHome();
+  } else if (window.lastQuizType === "custom_review") {
+    openReviewConfigScreen();
+  } else if (window.lastQuizType === "srs_review" || window.lastQuizType === "bookmark_review" || window.lastQuizType === "score_attack") {
+    showStartScreen();
   } else {
     openConfigScreen();
   }

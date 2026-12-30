@@ -6,7 +6,6 @@ const wordsDataSet = [
     kana: "クリエイト",
     meaning: "を創り出す、を引き起こす",
     synonyms: ["make", "produce"],
-    wrong: ["増加する", "を向上させる", "を所有している"],
   },
   {
     no: 2,
@@ -15,7 +14,6 @@ const wordsDataSet = [
     kana: "インクリース",
     meaning: "増加する、を増やす",
     synonyms: ["grow", "expand"],
-    wrong: ["を共有する", "を制限する", "を保存する"],
   },
   {
     no: 3,
@@ -24,7 +22,6 @@ const wordsDataSet = [
     kana: "インプルーヴ",
     meaning: "を向上させる、よくなる",
     synonyms: ["enhance", "boost"],
-    wrong: ["を意味する", "を許す", "を提案する"],
   },
   {
     no: 4,
@@ -33,7 +30,6 @@ const wordsDataSet = [
     kana: "ミーン",
     meaning: "を意味する、…するつもりである",
     synonyms: ["signify", "intend"],
-    wrong: ["を生産する", "を決める", "を提供する"],
   },
   {
     no: 5,
@@ -42,7 +38,6 @@ const wordsDataSet = [
     kana: "オウン",
     meaning: "を所有している、事実などを認める",
     synonyms: ["possess", "hold"],
-    wrong: ["を要求する", "を保存する", "を世話する"],
   },
   {
     no: 6,
@@ -51,7 +46,6 @@ const wordsDataSet = [
     kana: "インクルード",
     meaning: "を含む",
     synonyms: ["contain", "involve"],
-    wrong: ["について述べる", "を見なす", "を減らす"],
   },
   {
     no: 7,
@@ -60,7 +54,6 @@ const wordsDataSet = [
     kana: "コンシダー",
     meaning: "を見なす、について考える",
     synonyms: ["regard", "think about"],
-    wrong: ["に強いる", "を設計する", "に影響を及ぼす"],
   },
   {
     no: 8,
@@ -69,7 +62,6 @@ const wordsDataSet = [
     kana: "アラウ",
     meaning: "を許す、を与える、考慮に入れる",
     synonyms: ["permit", "let"],
-    wrong: ["を避ける", "に気づく", "を比較する"],
   },
   {
     no: 9,
@@ -78,7 +70,6 @@ const wordsDataSet = [
     kana: "サジェスト",
     meaning: "を提案する、を暗示する",
     synonyms: ["propose", "indicate"],
-    wrong: ["を測る", "存在する", "に印をつける"],
   },
   {
     no: 10,
@@ -87,7 +78,6 @@ const wordsDataSet = [
     kana: "プロデュース",
     meaning: "を生産する、を取り出す",
     synonyms: ["manufacture", "generate"],
-    wrong: ["に異議を唱える", "頼る", "反対する"],
   },
   {
     no: 11,
@@ -96,7 +86,6 @@ const wordsDataSet = [
     kana: "ディサイド",
     meaning: "を決める、に決着をつける",
     synonyms: ["determine", "choose"],
-    wrong: ["を要求する", "を設立する", "を完成させる"],
   },
   {
     no: 12,
@@ -105,7 +94,6 @@ const wordsDataSet = [
     kana: "オファー",
     meaning: "を提供する、申し出る",
     synonyms: ["provide", "propose"],
-    wrong: ["を減らす", "を避ける", "を比較する"],
   },
   {
     no: 13,
@@ -114,7 +102,6 @@ const wordsDataSet = [
     kana: "リクワイア",
     meaning: "を要求する、を必要とする",
     synonyms: ["need", "demand"],
-    wrong: ["を設計する", "に耐える", "を処理する"],
   },
   {
     no: 14,
@@ -123,7 +110,6 @@ const wordsDataSet = [
     kana: "シェア",
     meaning: "を共有する、を分担する",
     synonyms: ["divide", "distribute"],
-    wrong: ["に気づく", "を奨励する", "存在する"],
   },
   {
     no: 15,
@@ -132,7 +118,6 @@ const wordsDataSet = [
     kana: "ストア",
     meaning: "を保存する、を蓄える",
     synonyms: ["keep", "save"],
-    wrong: ["を測る", "に印をつける", "反対する"],
   },
   {
     no: 16,
@@ -141,7 +126,6 @@ const wordsDataSet = [
     kana: "テンド",
     meaning: "傾向がある、を世話する",
     synonyms: ["be inclined", "look after"],
-    wrong: ["頼る", "を要求する", "を設立する"],
   },
   {
     no: 17,
@@ -150,7 +134,6 @@ const wordsDataSet = [
     kana: "コンサーン",
     meaning: "心配している、に関係する",
     synonyms: ["worry", "relate to"],
-    wrong: ["を完成させる", "を共有する", "を保存する"],
   },
   {
     no: 18,
@@ -159,7 +142,6 @@ const wordsDataSet = [
     kana: "ディスクライブ",
     meaning: "について述べる、を説明する",
     synonyms: ["explain", "depict"],
-    wrong: ["を含む", "を見なす", "を許す"],
   },
   {
     no: 19,
@@ -168,7 +150,6 @@ const wordsDataSet = [
     kana: "インヴォルヴ",
     meaning: "を関与させる、を伴う",
     synonyms: ["include", "entail"],
-    wrong: ["を提案する", "を生産する", "を決める"],
   },
   {
     no: 20,
@@ -177,7 +158,6 @@ const wordsDataSet = [
     kana: "リデュース",
     meaning: "を減らす、に変える",
     synonyms: ["decrease", "cut"],
-    wrong: ["を提供する", "を所有している", "を関連づける"],
   },
   {
     no: 21,
@@ -186,7 +166,6 @@ const wordsDataSet = [
     kana: "デザイン",
     meaning: "を設計する、を計画する",
     synonyms: ["plan", "create"],
-    wrong: ["に影響を及ぼす", "に強いる", "を制限する"],
   },
   {
     no: 22,
@@ -195,7 +174,6 @@ const wordsDataSet = [
     kana: "フォース",
     meaning: "に強いる、を強要する",
     synonyms: ["compel", "oblige"],
-    wrong: ["に異議を唱える", "を扱う", "を証明する"],
   },
   {
     no: 23,
@@ -204,7 +182,6 @@ const wordsDataSet = [
     kana: "リミット",
     meaning: "を制限する、を規制する",
     synonyms: ["restrict", "bound"],
-    wrong: ["を適用する", "に言及する", "と連絡を取る"],
   },
   {
     no: 24,
@@ -213,7 +190,6 @@ const wordsDataSet = [
     kana: "ベア",
     meaning: "に耐える、を負う、を産む",
     synonyms: ["endure", "stand"],
-    wrong: ["を隠す", "を取り除く", "を満足させる"],
   },
   {
     no: 25,
@@ -222,7 +198,6 @@ const wordsDataSet = [
     kana: "アフェクト",
     meaning: "に影響を及ぼす、を感動させる",
     synonyms: ["influence", "impact"],
-    wrong: ["を妨げる", "を出版する", "を特定する"],
   },
   {
     no: 26,
@@ -231,7 +206,6 @@ const wordsDataSet = [
     kana: "ディール",
     meaning: "を処理する、を商う、を分配する",
     synonyms: ["handle", "trade"],
-    wrong: ["を分類する", "を実施する", "を試みる"],
   },
   {
     no: 27,
@@ -240,7 +214,6 @@ const wordsDataSet = [
     kana: "アヴォイド",
     meaning: "を避ける",
     synonyms: ["shun", "escape"],
-    wrong: ["を促進する", "を稼ぐ", "を団結させる"],
   },
   {
     no: 28,
@@ -249,7 +222,6 @@ const wordsDataSet = [
     kana: "リレイト",
     meaning: "を関連づける、関連する",
     synonyms: ["connect", "link"],
-    wrong: ["を追い求める", "を観察する", "を明らかにする"],
   },
   {
     no: 29,
@@ -258,7 +230,6 @@ const wordsDataSet = [
     kana: "リアライズ",
     meaning: "に気づく、を実現する",
     synonyms: ["notice", "achieve"],
-    wrong: ["と推定する", "を反映する", "を引きつける"],
   },
   {
     no: 30,
@@ -267,7 +238,6 @@ const wordsDataSet = [
     kana: "エンカレッジ",
     meaning: "を奨励する、を励ます",
     synonyms: ["inspire", "support"],
-    wrong: ["を無視する", "を定義する", "を交換する"],
   },
   {
     no: 31,
@@ -276,7 +246,6 @@ const wordsDataSet = [
     kana: "コンペア",
     meaning: "を比較する、にたとえる",
     synonyms: ["contrast", "liken"],
-    wrong: ["に気づく", "言及する、参照する", "に近づく"],
   },
   {
     no: 32,
@@ -285,7 +254,6 @@ const wordsDataSet = [
     kana: "メジャー",
     meaning: "を測る、評価する",
     synonyms: ["calculate", "evaluate"],
-    wrong: ["かなと思う、驚く", "想像する", "を識別できる"],
   },
   {
     no: 33,
@@ -294,7 +262,6 @@ const wordsDataSet = [
     kana: "イグジスト",
     meaning: "存在する、生存する",
     synonyms: ["be", "survive"],
-    wrong: ["を解く、解決する", "起こる、心に浮かぶ", "と主張する"],
   },
   {
     no: 34,
@@ -303,7 +270,6 @@ const wordsDataSet = [
     kana: "マーク",
     meaning: "に印をつける、示す",
     synonyms: ["indicate", "label"],
-    wrong: ["を表す、述べる", "を引き出す、描く", "を浪費する"],
   },
   {
     no: 35,
@@ -312,7 +278,6 @@ const wordsDataSet = [
     kana: "チャレンジ",
     meaning: "に異議を唱える、に挑む",
     synonyms: ["question", "confront"],
-    wrong: ["を進歩させる", "を広める", "を準備する"],
   },
   {
     no: 36,
@@ -321,7 +286,6 @@ const wordsDataSet = [
     kana: "ディペンド",
     meaning: "頼る、〜次第である",
     synonyms: ["rely", "count on"],
-    wrong: ["を獲得する", "を達成する", "を確立する"],
   },
   {
     no: 37,
@@ -330,7 +294,6 @@ const wordsDataSet = [
     kana: "オブジェクト",
     meaning: "反対する",
     synonyms: ["oppose", "protest"],
-    wrong: ["を供給する", "と仮定する", "を行う、演奏する"],
   },
   {
     no: 38,
@@ -339,7 +302,6 @@ const wordsDataSet = [
     kana: "ディマンド",
     meaning: "を要求する",
     synonyms: ["require", "claim"],
-    wrong: ["のほうを好む", "を決定する", "を扱う"],
   },
   {
     no: 39,
@@ -348,7 +310,6 @@ const wordsDataSet = [
     kana: "ファウンド",
     meaning: "を設立する、築く",
     synonyms: ["establish", "set up"],
-    wrong: ["を証明する", "を適用する", "に言及する"],
   },
   {
     no: 40,
@@ -357,7 +318,6 @@ const wordsDataSet = [
     kana: "コンプリート",
     meaning: "を完成させる、仕上げる",
     synonyms: ["finish", "accomplish"],
-    wrong: ["情報交換をする", "を含む", "と連絡を取る"],
   },
   {
     no: 41,
@@ -366,7 +326,6 @@ const wordsDataSet = [
     kana: "アイデア",
     meaning: "考え、思いつき、概念",
     synonyms: ["concept", "thought"],
-    wrong: ["一致、合意", "会社、仲間", "興味、利子"],
   },
   {
     no: 42,
@@ -375,7 +334,6 @@ const wordsDataSet = [
     kana: "アコード",
     meaning: "一致、合意、協定",
     synonyms: ["agreement", "harmony"],
-    wrong: ["研究、調査", "原因、理由", "影響、効果"],
   },
   {
     no: 43,
@@ -384,7 +342,6 @@ const wordsDataSet = [
     kana: "カンパニー",
     meaning: "会社、仲間、一座",
     synonyms: ["firm", "corporation"],
-    wrong: ["状況、立場", "環境", "技能、熟練"],
   },
   {
     no: 44,
@@ -393,7 +350,6 @@ const wordsDataSet = [
     kana: "インタレスト",
     meaning: "興味、利子、利害",
     synonyms: ["curiosity", "benefit"],
-    wrong: ["事柄、問題", "見解、見方", "価値、価格"],
   },
   {
     no: 45,
@@ -402,7 +358,6 @@ const wordsDataSet = [
     kana: "リサーチ",
     meaning: "(〜についての)研究、調査",
     synonyms: ["study", "investigation"],
-    wrong: ["種類", "考え、思考", "知識、認識"],
   },
   {
     no: 46,
@@ -411,7 +366,6 @@ const wordsDataSet = [
     kana: "コーズ",
     meaning: "原因、理由、大義",
     synonyms: ["reason", "origin"],
-    wrong: ["記憶、思い出", "実践、習慣", "利益、恩恵"],
   },
   {
     no: 47,
@@ -420,7 +374,6 @@ const wordsDataSet = [
     kana: "リーズン",
     meaning: "理由、根拠、理性、分別",
     synonyms: ["cause", "motive"],
-    wrong: ["学説、理論", "問題点、発行物", "実験"],
   },
   {
     no: 48,
@@ -429,7 +382,6 @@ const wordsDataSet = [
     kana: "エフェクト",
     meaning: "影響、効果、結果",
     synonyms: ["result", "outcome"],
-    wrong: ["記事、条項", "焦点、的", "話題、科目"],
   },
   {
     no: 49,
@@ -438,7 +390,6 @@ const wordsDataSet = [
     kana: "インフルエンス",
     meaning: "影響(力)",
     synonyms: ["impact", "effect"],
-    wrong: ["計画、事業", "質、特質", "役割"],
   },
   {
     no: 50,
@@ -447,7 +398,6 @@ const wordsDataSet = [
     kana: "シチュエーション",
     meaning: "状況、立場",
     synonyms: ["circumstance", "condition"],
-    wrong: ["専門用語、条件", "声明、主張", "材料、素材"],
   },
   {
     no: 51,
@@ -456,7 +406,6 @@ const wordsDataSet = [
     kana: "エンヴァイロンメント",
     meaning: "環境",
     synonyms: ["surroundings", "habitat"],
-    wrong: ["経済", "社会", "技術"],
   },
   {
     no: 52,
@@ -465,7 +414,6 @@ const wordsDataSet = [
     kana: "スキル",
     meaning: "技能、熟練",
     synonyms: ["ability", "craft"],
-    wrong: ["仕事", "知識", "習慣"],
   },
   {
     no: 53,
@@ -474,7 +422,6 @@ const wordsDataSet = [
     kana: "マター",
     meaning: "事柄、問題、物質",
     synonyms: ["issue", "substance"],
-    wrong: ["理由", "理論", "利益"],
   },
   {
     no: 54,
@@ -483,7 +430,6 @@ const wordsDataSet = [
     kana: "ヴュー",
     meaning: "見解、見方、眺め",
     synonyms: ["opinion", "sight"],
-    wrong: ["概念", "記事", "役割"],
   },
   {
     no: 55,
@@ -492,7 +438,6 @@ const wordsDataSet = [
     kana: "ヴァリュー",
     meaning: "価値、価格",
     synonyms: ["worth", "price"],
-    wrong: ["品質", "目的", "範囲"],
   },
   {
     no: 56,
@@ -501,7 +446,6 @@ const wordsDataSet = [
     kana: "スピーシーズ",
     meaning: "(生物の)種、種類",
     synonyms: ["kind", "sort"],
-    wrong: ["思考", "知識", "記憶"],
   },
   {
     no: 57,
@@ -510,7 +454,6 @@ const wordsDataSet = [
     kana: "ソウト",
     meaning: "考え、思考",
     synonyms: ["idea", "reflection"],
-    wrong: ["実験", "行動", "計画"],
   },
   {
     no: 58,
@@ -519,7 +462,6 @@ const wordsDataSet = [
     kana: "ナレッジ",
     meaning: "知識、認識",
     synonyms: ["understanding", "awareness"],
-    wrong: ["経験", "才能", "記憶"],
   },
   {
     no: 59,
@@ -528,7 +470,6 @@ const wordsDataSet = [
     kana: "メモリー",
     meaning: "記憶、思い出",
     synonyms: ["remembrance", "recollection"],
-    wrong: ["夢", "感覚", "意識"],
   },
   {
     no: 60,
@@ -537,7 +478,6 @@ const wordsDataSet = [
     kana: "プラクティス",
     meaning: "実践、練習、慣習",
     synonyms: ["exercise", "custom"],
-    wrong: ["理論", "規則", "約束"],
   },
   {
     no: 61,
@@ -546,7 +486,6 @@ const wordsDataSet = [
     kana: "ベネフィット",
     meaning: "利益、恩恵",
     synonyms: ["advantage", "profit"],
-    wrong: ["損失", "責任", "費用"],
   },
   {
     no: 62,
@@ -555,7 +494,6 @@ const wordsDataSet = [
     kana: "シーオリー",
     meaning: "学説、理論",
     synonyms: ["hypothesis", "concept"],
-    wrong: ["事実", "結果", "観測"],
   },
   {
     no: 63,
@@ -564,7 +502,6 @@ const wordsDataSet = [
     kana: "イシュー",
     meaning: "問題(点)、発行物",
     synonyms: ["problem", "publication"],
-    wrong: ["解決", "目的", "要因"],
   },
   {
     no: 64,
@@ -573,7 +510,6 @@ const wordsDataSet = [
     kana: "エクスペリメント",
     meaning: "実験",
     synonyms: ["test", "trial"],
-    wrong: ["証明", "計算", "分析"],
   },
   {
     no: 65,
@@ -582,7 +518,6 @@ const wordsDataSet = [
     kana: "アーティクル",
     meaning: "記事、条項",
     synonyms: ["report", "clause"],
-    wrong: ["書籍", "論文", "物語"],
   },
   {
     no: 66,
@@ -591,7 +526,6 @@ const wordsDataSet = [
     kana: "フォーカス",
     meaning: "焦点、関心の的",
     synonyms: ["center", "target"],
-    wrong: ["背景", "限界", "範囲"],
   },
   {
     no: 67,
@@ -600,7 +534,6 @@ const wordsDataSet = [
     kana: "サブジェクト",
     meaning: "話題、科目、被験者",
     synonyms: ["topic", "theme"],
-    wrong: ["結論", "方法", "資格"],
   },
   {
     no: 68,
@@ -609,7 +542,6 @@ const wordsDataSet = [
     kana: "プロジェクト",
     meaning: "計画、事業",
     synonyms: ["plan", "scheme"],
-    wrong: ["結果", "組織", "財産"],
   },
   {
     no: 69,
@@ -618,7 +550,6 @@ const wordsDataSet = [
     kana: "クオリティ",
     meaning: "質、特質",
     synonyms: ["standard", "feature"],
-    wrong: ["量", "コスト", "サイズ"],
   },
   {
     no: 70,
@@ -627,7 +558,6 @@ const wordsDataSet = [
     kana: "ロール",
     meaning: "役割",
     synonyms: ["part", "function"],
-    wrong: ["義務", "立場", "命令"],
   },
   {
     no: 71,
@@ -636,7 +566,6 @@ const wordsDataSet = [
     kana: "ターム",
     meaning: "専門用語、期間、条件",
     synonyms: ["word", "period"],
-    wrong: ["法則", "評価", "契約"],
   },
   {
     no: 72,
@@ -645,7 +574,6 @@ const wordsDataSet = [
     kana: "ステイトメント",
     meaning: "声明、主張",
     synonyms: ["declaration", "assertion"],
-    wrong: ["質疑", "噂", "対話"],
   },
   {
     no: 73,
@@ -654,7 +582,6 @@ const wordsDataSet = [
     kana: "マテリアル",
     meaning: "材料、素材、資料",
     synonyms: ["substance", "data"],
-    wrong: ["製品", "道具", "構造"],
   },
   {
     no: 74,
@@ -663,7 +590,6 @@ const wordsDataSet = [
     kana: "エヴィデンス",
     meaning: "証拠",
     synonyms: ["proof", "testimony"],
-    wrong: ["推測", "意見", "疑問"],
   },
   {
     no: 75,
@@ -672,7 +598,6 @@ const wordsDataSet = [
     kana: "ソース",
     meaning: "源、情報源",
     synonyms: ["origin", "root"],
-    wrong: ["結果", "出口", "手段"],
   },
   {
     no: 76,
@@ -681,7 +606,6 @@ const wordsDataSet = [
     kana: "コミュニティ",
     meaning: "共同社会、地域社会",
     synonyms: ["society", "neighborhood"],
-    wrong: ["国家", "家族", "会社"],
   },
   {
     no: 77,
@@ -690,7 +614,6 @@ const wordsDataSet = [
     kana: "テクノロジー",
     meaning: "科学技術、テクノロジー",
     synonyms: ["engineering", "machinery"],
-    wrong: ["芸術", "哲学", "歴史"],
   },
   {
     no: 78,
@@ -699,7 +622,6 @@ const wordsDataSet = [
     kana: "カルチャー",
     meaning: "文化、教養",
     synonyms: ["civilization", "customs"],
-    wrong: ["政治", "自然", "宗教"],
   },
   {
     no: 79,
@@ -708,7 +630,6 @@ const wordsDataSet = [
     kana: "アプロプリエイト",
     meaning: "適切な",
     synonyms: ["suitable", "proper"],
-    wrong: ["不当な", "奇妙な", "複雑な"],
   },
   {
     no: 80,
@@ -717,7 +638,6 @@ const wordsDataSet = [
     kana: "ライクリィ",
     meaning: "ありそうな",
     synonyms: ["probable", "expected"],
-    wrong: ["あり得ない", "決定的な", "未知の"],
   },
   {
     no: 81,
@@ -726,7 +646,6 @@ const wordsDataSet = [
     kana: "ポッシブル",
     meaning: "可能な",
     synonyms: ["feasible", "potential"],
-    wrong: ["不可能な", "確定した", "無効な"],
   },
   {
     no: 82,
@@ -735,7 +654,6 @@ const wordsDataSet = [
     kana: "インディヴィジュアル",
     meaning: "個々の、個人の",
     synonyms: ["personal", "single"],
-    wrong: ["集団の", "全般的な", "無作為の"],
   },
   {
     no: 83,
@@ -744,7 +662,6 @@ const wordsDataSet = [
     kana: "パブリック",
     meaning: "公の、公衆の",
     synonyms: ["open", "community"],
-    wrong: ["私的な", "秘密の", "限定された"],
   },
   {
     no: 84,
@@ -753,7 +670,6 @@ const wordsDataSet = [
     kana: "コモン",
     meaning: "共通の、普通の",
     synonyms: ["shared", "usual"],
-    wrong: ["稀な", "独特の", "専門的な"],
   },
   {
     no: 85,
@@ -762,7 +678,6 @@ const wordsDataSet = [
     kana: "サートゥン",
     meaning: "確かな、一定の",
     synonyms: ["sure", "definite"],
-    wrong: ["不確実な", "可変の", "曖昧な"],
   },
   {
     no: 86,
@@ -771,7 +686,6 @@ const wordsDataSet = [
     kana: "シミラー",
     meaning: "似ている、類似した",
     synonyms: ["alike", "resembling"],
-    wrong: ["全く異なる", "同一の", "反する"],
   },
   {
     no: 87,
@@ -780,7 +694,6 @@ const wordsDataSet = [
     kana: "リーセント",
     meaning: "最近の",
     synonyms: ["latest", "current"],
-    wrong: ["古代の", "将来の", "遥か昔の"],
   },
   {
     no: 88,
@@ -789,7 +702,6 @@ const wordsDataSet = [
     kana: "メイジャー",
     meaning: "主要な、重大な",
     synonyms: ["main", "significant"],
-    wrong: ["マイナーな", "わずかな", "無関係な"],
   },
   {
     no: 89,
@@ -798,7 +710,6 @@ const wordsDataSet = [
     kana: "ペイシェント",
     meaning: "忍耐強い",
     synonyms: ["enduring", "tolerant"],
-    wrong: ["短気な", "無神経な", "強引な"],
   },
   {
     no: 90,
@@ -807,7 +718,6 @@ const wordsDataSet = [
     kana: "パーティキュラー",
     meaning: "特定の、特別の",
     synonyms: ["specific", "special"],
-    wrong: ["一般的な", "大雑把な", "普遍的な"],
   },
   {
     no: 91,
@@ -816,7 +726,6 @@ const wordsDataSet = [
     kana: "フィジカル",
     meaning: "身体の、物質的な",
     synonyms: ["bodily", "material"],
-    wrong: ["精神的な", "架空の", "抽象的な"],
   },
   {
     no: 92,
@@ -825,7 +734,6 @@ const wordsDataSet = [
     kana: "ヴァリアス",
     meaning: "さまざまな、多様な",
     synonyms: ["diverse", "varied"],
-    wrong: ["均一な", "限定された", "固定の"],
   },
   {
     no: 93,
@@ -834,7 +742,6 @@ const wordsDataSet = [
     kana: "アヴェイラブル",
     meaning: "手に入る、利用できる",
     synonyms: ["accessible", "obtainable"],
-    wrong: ["入手不能な", "高価な", "非売品の"],
   },
   {
     no: 94,
@@ -843,7 +750,6 @@ const wordsDataSet = [
     kana: "ネイティヴ",
     meaning: "出生地の、原産の",
     synonyms: ["indigenous", "local"],
-    wrong: ["外国の", "人工的な", "侵略的な"],
   },
   {
     no: 95,
@@ -852,7 +758,6 @@ const wordsDataSet = [
     kana: "ポリティカル",
     meaning: "政治上の",
     synonyms: ["governmental", "civic"],
-    wrong: ["経済的な", "個人的な", "科学的な"],
   },
   {
     no: 96,
@@ -861,7 +766,6 @@ const wordsDataSet = [
     kana: "デュー",
     meaning: "予定された、しかるべき",
     synonyms: ["scheduled", "expected"],
-    wrong: ["突然の", "無期限の", "不要な"],
   },
   {
     no: 97,
@@ -870,7 +774,6 @@ const wordsDataSet = [
     kana: "ブランク",
     meaning: "空白の、無表情な",
     synonyms: ["empty", "expressionless"],
-    wrong: ["満たされた", "鮮やかな", "複雑な"],
   },
   {
     no: 98,
@@ -879,7 +782,6 @@ const wordsDataSet = [
     kana: "エンシェント",
     meaning: "古代の",
     synonyms: ["antique", "prehistoric"],
-    wrong: ["現代の", "未来の", "最新の"],
   },
   {
     no: 99,
@@ -888,7 +790,6 @@ const wordsDataSet = [
     kana: "コレクト",
     meaning: "正しい、適切な",
     synonyms: ["right", "accurate"],
-    wrong: ["間違った", "不正な", "不確実な"],
   },
   {
     no: 100,
@@ -897,7 +798,6 @@ const wordsDataSet = [
     kana: "ディスパイト",
     meaning: "〜にもかかわらず",
     synonyms: ["in spite of", "notwithstanding"],
-    wrong: ["〜のために", "〜に従って", "〜を除いて"],
   },
   {
     no: 101,
@@ -906,7 +806,6 @@ const wordsDataSet = [
     kana: "ノーティス",
     meaning: "に気づく",
     synonyms: ["perceive", "detect"],
-    wrong: ["無視する", "忘れる", "見落とす"],
   },
   {
     no: 102,
@@ -915,7 +814,6 @@ const wordsDataSet = [
     kana: "リファー",
     meaning: "言及する、関連する、参照する",
     synonyms: ["mention", "allude"],
-    wrong: ["隠す", "否定する", "無視する"],
   },
   {
     no: 103,
@@ -924,7 +822,6 @@ const wordsDataSet = [
     kana: "アプローチ",
     meaning: "に近づく、に取り組む",
     synonyms: ["near", "tackle"],
-    wrong: ["離れる", "諦める", "避ける"],
   },
   {
     no: 104,
@@ -933,7 +830,6 @@ const wordsDataSet = [
     kana: "ワンダー",
     meaning: "かなと思う、驚く",
     synonyms: ["ponder", "marvel"],
-    wrong: ["確信する", "納得する", "軽視する"],
   },
   {
     no: 105,
@@ -942,7 +838,6 @@ const wordsDataSet = [
     kana: "イマジン",
     meaning: "想像する、推測する",
     synonyms: ["picture", "envision"],
-    wrong: ["記憶する", "確認する", "忘れる"],
   },
   {
     no: 106,
@@ -951,7 +846,6 @@ const wordsDataSet = [
     kana: "レコグナイズ",
     meaning: "を識別できる、を認める",
     synonyms: ["identify", "acknowledge"],
-    wrong: ["見失う", "誤解する", "否認する"],
   },
   {
     no: 107,
@@ -960,7 +854,6 @@ const wordsDataSet = [
     kana: "ソルヴ",
     meaning: "を解く、解決する",
     synonyms: ["resolve", "settle"],
-    wrong: ["混乱させる", "放置する", "悪化させる"],
   },
   {
     no: 108,
@@ -969,7 +862,6 @@ const wordsDataSet = [
     kana: "オカー",
     meaning: "起こる、心に浮かぶ、現れる",
     synonyms: ["happen", "take place"],
-    wrong: ["消える", "終わる", "防止する"],
   },
   {
     no: 109,
@@ -978,7 +870,6 @@ const wordsDataSet = [
     kana: "アーギュー",
     meaning: "と主張する、議論する",
     synonyms: ["claim", "debate"],
-    wrong: ["黙認する", "同意する", "撤回する"],
   },
   {
     no: 110,
@@ -987,7 +878,6 @@ const wordsDataSet = [
     kana: "クレイム",
     meaning: "と主張する、を要求する",
     synonyms: ["assert", "demand"],
-    wrong: ["撤回する", "降伏する", "隠蔽する"],
   },
   {
     no: 111,
@@ -996,7 +886,6 @@ const wordsDataSet = [
     kana: "エクスプレス",
     meaning: "を表す、述べる",
     synonyms: ["convey", "state"],
-    wrong: ["隠す", "抑制する", "忘れる"],
   },
   {
     no: 112,
@@ -1005,7 +894,6 @@ const wordsDataSet = [
     kana: "ドロー",
     meaning: "を引き出す、を引く、を描く",
     synonyms: ["pull", "sketch"],
-    wrong: ["押し込む", "消す", "拒否する"],
   },
   {
     no: 113,
@@ -1014,7 +902,6 @@ const wordsDataSet = [
     kana: "ウェイスト",
     meaning: "を浪費する、無駄にする",
     synonyms: ["squander", "misspend"],
-    wrong: ["節約する", "蓄える", "活用する"],
   },
   {
     no: 114,
@@ -1023,7 +910,6 @@ const wordsDataSet = [
     kana: "アドヴァンス",
     meaning: "を進歩させる、進歩する、進む",
     synonyms: ["progress", "proceed"],
-    wrong: ["後退する", "停滞する", "妨げる"],
   },
   {
     no: 115,
@@ -1032,7 +918,6 @@ const wordsDataSet = [
     kana: "スプレッド",
     meaning: "を広める、広がる",
     synonyms: ["expand", "distribute"],
-    wrong: ["縮小する", "集める", "閉ざす"],
   },
   {
     no: 116,
@@ -1041,7 +926,6 @@ const wordsDataSet = [
     kana: "プリペア",
     meaning: "を準備する、を調理する",
     synonyms: ["ready", "arrange"],
-    wrong: ["怠る", "壊す", "片付ける"],
   },
   {
     no: 117,
@@ -1050,7 +934,6 @@ const wordsDataSet = [
     kana: "ゲイン",
     meaning: "を獲得する、増す",
     synonyms: ["obtain", "acquire"],
-    wrong: ["失う", "減らす", "放す"],
   },
   {
     no: 118,
@@ -1059,7 +942,6 @@ const wordsDataSet = [
     kana: "アチーヴ",
     meaning: "を達成する、を成し遂げる",
     synonyms: ["accomplish", "attain"],
-    wrong: ["失敗する", "断念する", "逃す"],
   },
   {
     no: 119,
@@ -1068,7 +950,6 @@ const wordsDataSet = [
     kana: "エスタブリッシュ",
     meaning: "を確立する、を設立する",
     synonyms: ["set up", "found"],
-    wrong: ["廃止する", "破壊する", "解散する"],
   },
   {
     no: 120,
@@ -1077,7 +958,6 @@ const wordsDataSet = [
     kana: "サプライ",
     meaning: "を供給する",
     synonyms: ["provide", "furnish"],
-    wrong: ["消費する", "要求する", "回収する"],
   },
   {
     no: 121,
@@ -1086,7 +966,6 @@ const wordsDataSet = [
     kana: "サポーズ",
     meaning: "と思う、と仮定する",
     synonyms: ["assume", "presume"],
-    wrong: ["証明する", "断定する", "疑う"],
   },
   {
     no: 122,
@@ -1095,7 +974,6 @@ const wordsDataSet = [
     kana: "パフォーム",
     meaning: "を行う、演じる、演奏する",
     synonyms: ["execute", "do"],
-    wrong: ["怠ける", "中止する", "拒否する"],
   },
   {
     no: 123,
@@ -1104,7 +982,6 @@ const wordsDataSet = [
     kana: "プリファー",
     meaning: "のほうを好む",
     synonyms: ["favor", "like better"],
-    wrong: ["嫌う", "無視する", "避ける"],
   },
   {
     no: 124,
@@ -1113,7 +990,6 @@ const wordsDataSet = [
     kana: "ディターミン",
     meaning: "を決定する、を正確に知る",
     synonyms: ["decide", "settle"],
-    wrong: ["迷う", "延期する", "変更する"],
   },
   {
     no: 125,
@@ -1122,7 +998,6 @@ const wordsDataSet = [
     kana: "トリート",
     meaning: "を扱う、を治療する",
     synonyms: ["handle", "cure"],
-    wrong: ["放置する", "痛めつける", "無視する"],
   },
   {
     no: 126,
@@ -1131,7 +1006,6 @@ const wordsDataSet = [
     kana: "プルーヴ",
     meaning: "を証明する、判明する",
     synonyms: ["verify", "demonstrate"],
-    wrong: ["捏造する", "隠す", "疑う"],
   },
   {
     no: 127,
@@ -1140,7 +1014,6 @@ const wordsDataSet = [
     kana: "アプライ",
     meaning: "を適用する、申し込む",
     synonyms: ["use", "request"],
-    wrong: ["除外する", "取り消す", "無視する"],
   },
   {
     no: 128,
@@ -1149,7 +1022,6 @@ const wordsDataSet = [
     kana: "メンション",
     meaning: "に言及する、と言う",
     synonyms: ["refer to", "state"],
-    wrong: ["黙秘する", "隠す", "忘れる"],
   },
   {
     no: 129,
@@ -1158,7 +1030,6 @@ const wordsDataSet = [
     kana: "コミュニケート",
     meaning: "情報交換をする、を伝達する",
     synonyms: ["convey", "contact"],
-    wrong: ["遮断する", "隠す", "黙る"],
   },
   {
     no: 130,
@@ -1167,7 +1038,6 @@ const wordsDataSet = [
     kana: "コンテイン",
     meaning: "を含む、を収容する、を抑える",
     synonyms: ["include", "hold"],
-    wrong: ["除外する", "放出する", "漏らす"],
   },
   {
     no: 131,
@@ -1176,7 +1046,6 @@ const wordsDataSet = [
     kana: "コンタクト",
     meaning: "と連絡を取る、接触する",
     synonyms: ["reach", "get in touch with"],
-    wrong: ["避ける", "絶交する", "無視する"],
   },
   {
     no: 132,
@@ -1185,7 +1054,6 @@ const wordsDataSet = [
     kana: "リガード",
     meaning: "を見なす、を見る、を評価する",
     synonyms: ["consider", "view"],
-    wrong: ["無視する", "軽視する", "誤解する"],
   },
   {
     no: 133,
@@ -1194,7 +1062,6 @@ const wordsDataSet = [
     kana: "リスペクト",
     meaning: "を尊敬する、を尊重する",
     synonyms: ["admire", "value"],
-    wrong: ["軽蔑する", "無視する", "侮辱する"],
   },
   {
     no: 134,
@@ -1203,7 +1070,6 @@ const wordsDataSet = [
     kana: "サーチ",
     meaning: "捜す、を捜索する、を詳しく調べる",
     synonyms: ["seek", "look for"],
-    wrong: ["隠す", "放置する", "見失う"],
   },
   {
     no: 135,
@@ -1212,7 +1078,6 @@ const wordsDataSet = [
     kana: "コネクト",
     meaning: "をつなぐ、を関連づける",
     synonyms: ["link", "join"],
-    wrong: ["切り離す", "分断する", "遮断する"],
   },
   {
     no: 136,
@@ -1221,7 +1086,6 @@ const wordsDataSet = [
     kana: "ディクライン",
     meaning: "減少する、衰退する、を断る",
     synonyms: ["decrease", "refuse"],
-    wrong: ["増加する", "繁栄する", "承諾する"],
   },
   {
     no: 137,
@@ -1230,7 +1094,6 @@ const wordsDataSet = [
     kana: "プリヴェント",
     meaning: "を妨げる、を防ぐ",
     synonyms: ["stop", "hinder"],
-    wrong: ["促進する", "許す", "助ける"],
   },
   {
     no: 138,
@@ -1239,7 +1102,6 @@ const wordsDataSet = [
     kana: "サファー",
     meaning: "苦しむ、患う、を経験する",
     synonyms: ["endure", "undergo"],
-    wrong: ["楽しむ", "免れる", "喜ぶ"],
   },
   {
     no: 139,
@@ -1248,7 +1110,6 @@ const wordsDataSet = [
     kana: "サヴァイヴ",
     meaning: "を切り抜けて生き残る、生き延びる",
     synonyms: ["outlast", "live through"],
-    wrong: ["死ぬ", "滅びる", "降伏する"],
   },
   {
     no: 140,
@@ -1257,7 +1118,6 @@ const wordsDataSet = [
     kana: "パブリッシュ",
     meaning: "を出版する、を公表する",
     synonyms: ["release", "issue"],
-    wrong: ["回収する", "秘匿する", "廃棄する"],
   },
   {
     no: 141,
@@ -1266,7 +1126,6 @@ const wordsDataSet = [
     kana: "オポチュニティ",
     meaning: "機会",
     synonyms: ["chance", "occasion"],
-    wrong: ["障害", "義務", "結果"],
   },
   {
     no: 142,
@@ -1275,7 +1134,6 @@ const wordsDataSet = [
     kana: "タスク",
     meaning: "仕事、作業、課題、タスク",
     synonyms: ["duty", "job"],
-    wrong: ["休暇", "趣味", "報酬"],
   },
   {
     no: 143,
@@ -1284,7 +1142,6 @@ const wordsDataSet = [
     kana: "インダストリー",
     meaning: "産業、勤勉",
     synonyms: ["business", "diligence"],
-    wrong: ["農業", "怠惰", "消費"],
   },
   {
     no: 144,
@@ -1293,7 +1150,6 @@ const wordsDataSet = [
     kana: "ミーディアム",
     meaning: "媒体、手段",
     synonyms: ["means", "channel"],
-    wrong: ["目的", "結果", "障害"],
   },
   {
     no: 145,
@@ -1302,7 +1158,6 @@ const wordsDataSet = [
     kana: "エコノミー",
     meaning: "経済、経済圏、節約",
     synonyms: ["finance", "thrift"],
-    wrong: ["浪費", "政治", "文化"],
   },
   {
     no: 146,
@@ -1311,7 +1166,6 @@ const wordsDataSet = [
     kana: "ポリシー",
     meaning: "政策、方針、主義",
     synonyms: ["plan", "principle"],
-    wrong: ["偶然", "感情", "結果"],
   },
   {
     no: 147,
@@ -1320,7 +1174,6 @@ const wordsDataSet = [
     kana: "アカウント",
     meaning: "説明、勘定、口座",
     synonyms: ["explanation", "report"],
-    wrong: ["疑問", "秘密", "拒絶"],
   },
   {
     no: 148,
@@ -1329,7 +1182,6 @@ const wordsDataSet = [
     kana: "トレイド",
     meaning: "貿易、商売、取引",
     synonyms: ["commerce", "business"],
-    wrong: ["生産", "消費", "寄付"],
   },
   {
     no: 149,
@@ -1338,7 +1190,6 @@ const wordsDataSet = [
     kana: "モデル",
     meaning: "模範、モデル、模型、型",
     synonyms: ["example", "pattern"],
-    wrong: ["例外", "欠陥", "実物"],
   },
   {
     no: 150,
@@ -1347,7 +1198,6 @@ const wordsDataSet = [
     kana: "フィギュア",
     meaning: "数字、姿、人物、図表",
     synonyms: ["number", "shape"],
-    wrong: ["文章", "音声", "背景"],
   },
   {
     no: 151,
@@ -1356,7 +1206,6 @@ const wordsDataSet = [
     kana: "セル",
     meaning: "細胞、独房、電池",
     synonyms: ["unit", "chamber"],
-    wrong: ["組織", "全体", "器官"],
   },
   {
     no: 152,
@@ -1365,7 +1214,6 @@ const wordsDataSet = [
     kana: "イメージ",
     meaning: "印象、イメージ、画像、像",
     synonyms: ["impression", "picture"],
-    wrong: ["実体", "音声", "事実"],
   },
   {
     no: 153,
@@ -1374,7 +1222,6 @@ const wordsDataSet = [
     kana: "エモーション",
     meaning: "感情、情動、感動",
     synonyms: ["feeling", "sentiment"],
-    wrong: ["理性", "論理", "無関心"],
   },
   {
     no: 154,
@@ -1383,7 +1230,6 @@ const wordsDataSet = [
     kana: "ストレス",
     meaning: "ストレス、圧力、強調",
     synonyms: ["pressure", "emphasis"],
-    wrong: ["安らぎ", "緩和", "無視"],
   },
   {
     no: 155,
@@ -1392,7 +1238,6 @@ const wordsDataSet = [
     kana: "ディケイド",
     meaning: "10年間",
     synonyms: ["ten years", "period"],
-    wrong: ["1世紀", "1年間", "1週間"],
   },
   {
     no: 156,
@@ -1401,7 +1246,6 @@ const wordsDataSet = [
     kana: "レインジ",
     meaning: "範囲、射程距離、組",
     synonyms: ["scope", "extent"],
-    wrong: ["一点", "限界", "中心"],
   },
   {
     no: 157,
@@ -1410,7 +1254,6 @@ const wordsDataSet = [
     kana: "キャラクター",
     meaning: "性格、個性、特徴、登場人物、文字",
     synonyms: ["personality", "trait"],
-    wrong: ["外見", "背景", "職業"],
   },
   {
     no: 158,
@@ -1419,7 +1262,6 @@ const wordsDataSet = [
     kana: "アドヴァンテージ",
     meaning: "利点、優勢、有利",
     synonyms: ["benefit", "merit"],
-    wrong: ["欠点", "不利", "損失"],
   },
   {
     no: 159,
@@ -1428,7 +1270,6 @@ const wordsDataSet = [
     kana: "フレイズ",
     meaning: "句、成句、言葉遣い",
     synonyms: ["expression", "idiom"],
-    wrong: ["段落", "物語", "沈黙"],
   },
   {
     no: 160,
@@ -1437,7 +1278,6 @@ const wordsDataSet = [
     kana: "ダメージ",
     meaning: "損害、損傷、損害賠償金",
     synonyms: ["harm", "loss"],
-    wrong: ["利益", "修復", "保護"],
   },
   {
     no: 161,
@@ -1446,7 +1286,6 @@ const wordsDataSet = [
     kana: "インパクト",
     meaning: "影響、衝突、衝撃",
     synonyms: ["effect", "influence"],
-    wrong: ["無関係", "回避", "平穏"],
   },
   {
     no: 162,
@@ -1455,7 +1294,6 @@ const wordsDataSet = [
     kana: "メソッド",
     meaning: "方法、体系、秩序",
     synonyms: ["way", "system"],
-    wrong: ["目的", "結果", "混乱"],
   },
   {
     no: 163,
@@ -1464,7 +1302,6 @@ const wordsDataSet = [
     kana: "リソース",
     meaning: "資源、資金、才覚",
     synonyms: ["supply", "asset"],
-    wrong: ["消費", "負債", "廃棄物"],
   },
   {
     no: 164,
@@ -1473,7 +1310,6 @@ const wordsDataSet = [
     kana: "リージョン",
     meaning: "地域、領域、部位",
     synonyms: ["area", "district"],
-    wrong: ["地球", "宇宙", "境界"],
   },
   {
     no: 165,
@@ -1482,7 +1318,6 @@ const wordsDataSet = [
     kana: "メディスン",
     meaning: "薬、医学",
     synonyms: ["drug", "remedy"],
-    wrong: ["毒", "病気", "手術"],
   },
   {
     no: 166,
@@ -1491,7 +1326,6 @@ const wordsDataSet = [
     kana: "ディテイル",
     meaning: "詳細、細部",
     synonyms: ["particular", "specifics"],
-    wrong: ["概要", "全体", "省略"],
   },
   {
     no: 167,
@@ -1500,7 +1334,6 @@ const wordsDataSet = [
     kana: "フィーチャー",
     meaning: "特徴、顔つき、特集記事",
     synonyms: ["characteristic", "trait"],
-    wrong: ["欠陥", "共通点", "背景"],
   },
   {
     no: 168,
@@ -1509,7 +1342,6 @@ const wordsDataSet = [
     kana: "ファンクション",
     meaning: "機能、関数",
     synonyms: ["role", "purpose"],
-    wrong: ["故障", "構造", "外見"],
   },
   {
     no: 169,
@@ -1518,7 +1350,6 @@ const wordsDataSet = [
     kana: "アクセス",
     meaning: "利用、入手、接近",
     synonyms: ["entry", "approach"],
-    wrong: ["遮断", "拒否", "撤退"],
   },
   {
     no: 170,
@@ -1527,7 +1358,6 @@ const wordsDataSet = [
     kana: "アイテム",
     meaning: "品目、項目、個、記事",
     synonyms: ["article", "object"],
-    wrong: ["全体", "一覧", "分類"],
   },
   {
     no: 171,
@@ -1536,7 +1366,6 @@ const wordsDataSet = [
     kana: "インカム",
     meaning: "収入、所得",
     synonyms: ["earnings", "revenue"],
-    wrong: ["支出", "借金", "費用"],
   },
   {
     no: 172,
@@ -1545,7 +1374,6 @@ const wordsDataSet = [
     kana: "アティテュード",
     meaning: "態度、考え方、心構え",
     synonyms: ["stance", "mindset"],
-    wrong: ["行動", "能力", "外見"],
   },
   {
     no: 173,
@@ -1554,7 +1382,6 @@ const wordsDataSet = [
     kana: "サイト",
     meaning: "用地、場所、跡地、サイト",
     synonyms: ["location", "place"],
-    wrong: ["時間", "建物", "方向"],
   },
   {
     no: 174,
@@ -1563,7 +1390,6 @@ const wordsDataSet = [
     kana: "アスペクト",
     meaning: "側面、観点、様相",
     synonyms: ["facet", "side"],
-    wrong: ["全体", "中心", "結論"],
   },
   {
     no: 175,
@@ -1572,7 +1398,6 @@ const wordsDataSet = [
     kana: "ストラクチャー",
     meaning: "構造、体系、構造物",
     synonyms: ["framework", "construction"],
-    wrong: ["機能", "表面", "破壊"],
   },
   {
     no: 176,
@@ -1581,7 +1406,6 @@ const wordsDataSet = [
     kana: "ハビット",
     meaning: "習慣、癖",
     synonyms: ["custom", "routine"],
-    wrong: ["例外", "偶然", "規則"],
   },
   {
     no: 177,
@@ -1590,7 +1414,6 @@ const wordsDataSet = [
     kana: "リンク",
     meaning: "関連、つながり、交通手段、リンク",
     synonyms: ["connection", "tie"],
-    wrong: ["分断", "孤立", "障害"],
   },
   {
     no: 178,
@@ -1599,7 +1422,6 @@ const wordsDataSet = [
     kana: "インスタンス",
     meaning: "例、実例、場合",
     synonyms: ["example", "case"],
-    wrong: ["原則", "理論", "全体"],
   },
   {
     no: 179,
@@ -1608,7 +1430,6 @@ const wordsDataSet = [
     kana: "ポジティヴ",
     meaning: "肯定的な、積極的な、確信して、陽性の",
     synonyms: ["optimistic", "affirmative"],
-    wrong: ["否定的な", "消極的な", "陰性の"],
   },
   {
     no: 180,
@@ -1617,7 +1438,6 @@ const wordsDataSet = [
     kana: "ネガティヴ",
     meaning: "否定的な、消極的な、陰性の",
     synonyms: ["pessimistic", "adverse"],
-    wrong: ["肯定的な", "積極的な", "陽性の"],
   },
   {
     no: 181,
@@ -1626,7 +1446,6 @@ const wordsDataSet = [
     kana: "コンプレックス",
     meaning: "複雑な、複合の",
     synonyms: ["complicated", "intricate"],
-    wrong: ["単純な", "簡単な", "単一の"],
   },
   {
     no: 182,
@@ -1635,7 +1454,6 @@ const wordsDataSet = [
     kana: "カレント",
     meaning: "現在の、現代の、通用している",
     synonyms: ["present", "contemporary"],
-    wrong: ["過去の", "未来の", "廃れた"],
   },
   {
     no: 183,
@@ -1644,7 +1462,6 @@ const wordsDataSet = [
     kana: "メンタル",
     meaning: "精神の、知能の、頭の中で行う",
     synonyms: ["psychological", "intellectual"],
-    wrong: ["身体の", "物質的な", "肉体の"],
   },
   {
     no: 184,
@@ -1653,7 +1470,6 @@ const wordsDataSet = [
     kana: "スペシフィック",
     meaning: "特定の、明確な、具体的な、特有の",
     synonyms: ["particular", "precise"],
-    wrong: ["一般的な", "曖昧な", "普遍的な"],
   },
   {
     no: 185,
@@ -1662,7 +1478,6 @@ const wordsDataSet = [
     kana: "シグニフィカント",
     meaning: "重要な、重大な、意義深い",
     synonyms: ["important", "notable"],
-    wrong: ["些細な", "無意味な", "軽微な"],
   },
   {
     no: 186,
@@ -1671,7 +1486,6 @@ const wordsDataSet = [
     kana: "エッセンシャル",
     meaning: "必要不可欠な、本質的な",
     synonyms: ["vital", "indispensable"],
-    wrong: ["不要な", "任意の", "表面的な"],
   },
   {
     no: 187,
@@ -1680,7 +1494,6 @@ const wordsDataSet = [
     kana: "オフィシャル",
     meaning: "公用の、公式の、役所の",
     synonyms: ["formal", "authorized"],
-    wrong: ["非公式の", "私的な", "民間の"],
   },
   {
     no: 188,
@@ -1689,7 +1502,6 @@ const wordsDataSet = [
     kana: "ファイナンシャル",
     meaning: "財政の、財界の",
     synonyms: ["monetary", "economic"],
-    wrong: ["精神的な", "自然の", "文化的な"],
   },
   {
     no: 189,
@@ -1698,7 +1510,6 @@ const wordsDataSet = [
     kana: "アカデミック",
     meaning: "学問の、大学の",
     synonyms: ["scholarly", "educational"],
-    wrong: ["商業の", "娯楽の", "実務的な"],
   },
   {
     no: 190,
@@ -1707,7 +1518,6 @@ const wordsDataSet = [
     kana: "アウェア",
     meaning: "気づいて、知って",
     synonyms: ["conscious", "mindful"],
-    wrong: ["無知な", "気づかない", "無関心な"],
   },
   {
     no: 191,
@@ -1716,7 +1526,6 @@ const wordsDataSet = [
     kana: "ワース",
     meaning: "に値する、の価値がある",
     synonyms: ["deserving", "valuable"],
-    wrong: ["無価値な", "無駄な", "有害な"],
   },
   {
     no: 192,
@@ -1725,7 +1534,6 @@ const wordsDataSet = [
     kana: "ポテンシャル",
     meaning: "潜在的な、可能性を秘めた",
     synonyms: ["possible", "latent"],
-    wrong: ["顕在的な", "不可能な", "過去の"],
   },
   {
     no: 193,
@@ -1734,7 +1542,6 @@ const wordsDataSet = [
     kana: "アクティヴ",
     meaning: "積極的な、活動的な、効力のある",
     synonyms: ["energetic", "lively"],
-    wrong: ["消極的な", "受動的な", "怠惰な"],
   },
   {
     no: 194,
@@ -1743,7 +1550,6 @@ const wordsDataSet = [
     kana: "デジタル",
     meaning: "デジタル方式の、デジタル表示の",
     synonyms: ["electronic", "computerized"],
-    wrong: ["アナログの", "手動の", "紙の"],
   },
   {
     no: 195,
@@ -1752,7 +1558,6 @@ const wordsDataSet = [
     kana: "モバイル",
     meaning: "可動式の、移動式の、流動性のある",
     synonyms: ["movable", "portable"],
-    wrong: ["固定された", "静止した", "重い"],
   },
   {
     no: 196,
@@ -1761,7 +1566,6 @@ const wordsDataSet = [
     kana: "ノヴェル",
     meaning: "斬新な、目新しい",
     synonyms: ["new", "original"],
-    wrong: ["古臭い", "伝統的な", "ありふれた"],
   },
   {
     no: 197,
@@ -1770,7 +1574,6 @@ const wordsDataSet = [
     kana: "プラスティック",
     meaning: "柔軟な、プラスチックの、ビニールの",
     synonyms: ["flexible", "pliable"],
-    wrong: ["硬直した", "金属の", "天然の"],
   },
   {
     no: 198,
@@ -1779,7 +1582,6 @@ const wordsDataSet = [
     kana: "ケミカル",
     meaning: "化学の、化学的な",
     synonyms: ["synthetic", "biochemical"],
-    wrong: ["物理的な", "自然の", "精神的な"],
   },
   {
     no: 199,
@@ -1788,7 +1590,6 @@ const wordsDataSet = [
     kana: "ネセサリー",
     meaning: "必要な",
     synonyms: ["essential", "needed"],
-    wrong: ["不必要な", "余分な", "任意の"],
   },
   {
     no: 200,
@@ -1797,7 +1598,6 @@ const wordsDataSet = [
     kana: "イヴェンチュアリー",
     meaning: "結局(は)",
     synonyms: ["finally", "ultimately"],
-    wrong: ["最初に", "突然に", "一時的に"],
   },
   {
     no: 201,
@@ -1806,7 +1606,6 @@ const wordsDataSet = [
     kana: "アイデンティファイ",
     meaning: "を特定する、同一視する",
     synonyms: ["recognize", "pinpoint"],
-    wrong: ["見失う", "誤解する", "区別する"],
   },
   {
     no: 202,
@@ -1815,7 +1614,6 @@ const wordsDataSet = [
     kana: "リプレゼント",
     meaning: "を表す、代表する",
     synonyms: ["symbolize", "stand for"],
-    wrong: ["隠す", "否定する", "破壊する"],
   },
   {
     no: 203,
@@ -1824,7 +1622,6 @@ const wordsDataSet = [
     kana: "インディケイト",
     meaning: "を指し示す、述べる",
     synonyms: ["show", "suggest"],
-    wrong: ["隠す", "見落とす", "否定する"],
   },
   {
     no: 204,
@@ -1833,7 +1630,6 @@ const wordsDataSet = [
     kana: "マネージ",
     meaning: "をなんとか成し遂げる、管理する",
     synonyms: ["control", "handle"],
-    wrong: ["失敗する", "放棄する", "放置する"],
   },
   {
     no: 205,
@@ -1842,7 +1638,6 @@ const wordsDataSet = [
     kana: "アテンド",
     meaning: "に出席する、世話する、対処する",
     synonyms: ["participate", "serve"],
-    wrong: ["欠席する", "無視する", "放棄する"],
   },
   {
     no: 206,
@@ -1851,7 +1646,6 @@ const wordsDataSet = [
     kana: "メインテイン",
     meaning: "を維持する、主張する、養う",
     synonyms: ["preserve", "keep"],
-    wrong: ["破壊する", "放棄する", "否定する"],
   },
   {
     no: 207,
@@ -1860,7 +1654,6 @@ const wordsDataSet = [
     kana: "サーヴェイ",
     meaning: "を調査する、概観する",
     synonyms: ["inspect", "examine"],
-    wrong: ["無視する", "見落とす", "隠す"],
   },
   {
     no: 208,
@@ -1869,7 +1662,6 @@ const wordsDataSet = [
     kana: "リプレイス",
     meaning: "に取って代わる、取り替える",
     synonyms: ["substitute", "supersede"],
-    wrong: ["維持する", "保持する", "継続する"],
   },
   {
     no: 209,
@@ -1878,7 +1670,6 @@ const wordsDataSet = [
     kana: "ソート",
     meaning: "を分類する、えり分ける",
     synonyms: ["classify", "separate"],
-    wrong: ["混ぜ合わせる", "混乱させる", "放置する"],
   },
   {
     no: 210,
@@ -1887,7 +1678,6 @@ const wordsDataSet = [
     kana: "コンダクト",
     meaning: "を実施する、導く",
     synonyms: ["carry out", "lead"],
-    wrong: ["中止する", "従う", "妨げる"],
   },
   {
     no: 211,
@@ -1896,7 +1686,6 @@ const wordsDataSet = [
     kana: "アソシエイト",
     meaning: "を結び付けて考える、交際する",
     synonyms: ["connect", "link"],
-    wrong: ["切り離す", "孤立させる", "対立する"],
   },
   {
     no: 212,
@@ -1905,7 +1694,6 @@ const wordsDataSet = [
     kana: "アテンプト",
     meaning: "を試みる、企てる",
     synonyms: ["try", "endeavor"],
-    wrong: ["諦める", "中止する", "回避する"],
   },
   {
     no: 213,
@@ -1914,7 +1702,6 @@ const wordsDataSet = [
     kana: "プロモート",
     meaning: "を促進する、昇進する",
     synonyms: ["advance", "boost"],
-    wrong: ["妨げる", "降格する", "阻害する"],
   },
   {
     no: 214,
@@ -1923,7 +1710,6 @@ const wordsDataSet = [
     kana: "アーン",
     meaning: "を稼ぐ、得る、もたらす",
     synonyms: ["gain", "acquire"],
-    wrong: ["失う", "浪費する", "奪う"],
   },
   {
     no: 215,
@@ -1932,7 +1718,6 @@ const wordsDataSet = [
     kana: "ユナイト",
     meaning: "を団結させる、結合する",
     synonyms: ["combine", "join"],
-    wrong: ["分割する", "分離する", "対立する"],
   },
   {
     no: 216,
@@ -1941,7 +1726,6 @@ const wordsDataSet = [
     kana: "フィード",
     meaning: "に食べ物を与える、供給する",
     synonyms: ["nourish", "supply"],
-    wrong: ["奪う", "飢えさせる", "取り上げる"],
   },
   {
     no: 217,
@@ -1950,7 +1734,6 @@ const wordsDataSet = [
     kana: "シーク",
     meaning: "を追い求める、要請する",
     synonyms: ["search for", "pursue"],
-    wrong: ["避ける", "捨てる", "逃れる"],
   },
   {
     no: 218,
@@ -1959,7 +1742,6 @@ const wordsDataSet = [
     kana: "オブザーヴ",
     meaning: "に気づく、観察する、遵守する",
     synonyms: ["watch", "notice"],
-    wrong: ["違反する", "見落とす", "無視する"],
   },
   {
     no: 219,
@@ -1968,7 +1750,6 @@ const wordsDataSet = [
     kana: "リヴィール",
     meaning: "を明らかにする、見せる",
     synonyms: ["disclose", "show"],
-    wrong: ["隠す", "覆う", "秘密にする"],
   },
   {
     no: 220,
@@ -1977,7 +1758,6 @@ const wordsDataSet = [
     kana: "エスティメイト",
     meaning: "と推定する、見積もる",
     synonyms: ["evaluate", "guess"],
-    wrong: ["断定する", "正確に測る", "無視する"],
   },
   {
     no: 221,
@@ -1986,7 +1766,6 @@ const wordsDataSet = [
     kana: "リフレクト",
     meaning: "を反映する、反射する、熟考する",
     synonyms: ["mirror", "ponder"],
-    wrong: ["歪める", "無視する", "消去する"],
   },
   {
     no: 222,
@@ -1995,7 +1774,6 @@ const wordsDataSet = [
     kana: "アトラクト",
     meaning: "を引きつける",
     synonyms: ["charm", "draw"],
-    wrong: ["遠ざける", "嫌悪させる", "排斥する"],
   },
   {
     no: 223,
@@ -2004,7 +1782,6 @@ const wordsDataSet = [
     kana: "ディクリース",
     meaning: "減少する、を減らす",
     synonyms: ["reduce", "decline"],
-    wrong: ["増加する", "拡大する", "増やす"],
   },
   {
     no: 224,
@@ -2013,7 +1790,6 @@ const wordsDataSet = [
     kana: "イグノア",
     meaning: "を無視する",
     synonyms: ["disregard", "neglect"],
-    wrong: ["注目する", "尊重する", "重視する"],
   },
   {
     no: 225,
@@ -2022,7 +1798,6 @@ const wordsDataSet = [
     kana: "マッチ",
     meaning: "と合う、匹敵する、一致する",
     synonyms: ["suit", "equal"],
-    wrong: ["食い違う", "対立する", "外れる"],
   },
   {
     no: 226,
@@ -2031,7 +1806,6 @@ const wordsDataSet = [
     kana: "ディファイン",
     meaning: "を定義する、明確にする",
     synonyms: ["specify", "explain"],
-    wrong: ["曖昧にする", "混乱させる", "ぼかす"],
   },
   {
     no: 227,
@@ -2040,7 +1814,6 @@ const wordsDataSet = [
     kana: "アダプト",
     meaning: "適応する、適合させる",
     synonyms: ["adjust", "fit"],
-    wrong: ["拒絶する", "反発する", "逸脱する"],
   },
   {
     no: 228,
@@ -2049,7 +1822,6 @@ const wordsDataSet = [
     kana: "コントリビュート",
     meaning: "貢献する、寄付する、寄稿する",
     synonyms: ["donate", "add"],
-    wrong: ["奪う", "浪費する", "妨げる"],
   },
   {
     no: 229,
@@ -2058,7 +1830,6 @@ const wordsDataSet = [
     kana: "エクスチェンジ",
     meaning: "を交換する、両替する",
     synonyms: ["trade", "swap"],
-    wrong: ["保持する", "独占する", "蓄える"],
   },
   {
     no: 230,
@@ -2067,7 +1838,6 @@ const wordsDataSet = [
     kana: "ディスプレイ",
     meaning: "を示す、発揮する、展示する",
     synonyms: ["show", "exhibit"],
-    wrong: ["隠す", "しまう", "覆う"],
   },
   {
     no: 231,
@@ -2076,7 +1846,6 @@ const wordsDataSet = [
     kana: "レスポンド",
     meaning: "反応する、答える",
     synonyms: ["reply", "answer"],
-    wrong: ["無視する", "沈黙する", "拒絶する"],
   },
   {
     no: 232,
@@ -2085,7 +1854,6 @@ const wordsDataSet = [
     kana: "ハイド",
     meaning: "を隠す、隠れる",
     synonyms: ["conceal", "cover"],
-    wrong: ["露出する", "表す", "公開する"],
   },
   {
     no: 233,
@@ -2094,7 +1862,6 @@ const wordsDataSet = [
     kana: "ダウト",
     meaning: "ではないと思う、を疑う",
     synonyms: ["suspect", "question"],
-    wrong: ["確信する", "信用する", "承認する"],
   },
   {
     no: 234,
@@ -2103,7 +1870,6 @@ const wordsDataSet = [
     kana: "リムーヴ",
     meaning: "を取り除く、解雇する",
     synonyms: ["take away", "eliminate"],
-    wrong: ["取り付ける", "加える", "雇う"],
   },
   {
     no: 235,
@@ -2112,7 +1878,6 @@ const wordsDataSet = [
     kana: "ワインド",
     meaning: "を巻く、曲がりくねる",
     synonyms: ["twist", "coil"],
-    wrong: ["真っ直ぐ進む", "ほどく", "断つ"],
   },
   {
     no: 236,
@@ -2121,7 +1886,6 @@ const wordsDataSet = [
     kana: "アシューム",
     meaning: "と仮定する、を手に入れる、引き受ける",
     synonyms: ["suppose", "presume"],
-    wrong: ["実証する", "手放す", "回避する"],
   },
   {
     no: 237,
@@ -2130,7 +1894,6 @@ const wordsDataSet = [
     kana: "リラックス",
     meaning: "くつろぐ、緩む、緩める",
     synonyms: ["unwind", "ease"],
-    wrong: ["緊張させる", "張り詰める", "強める"],
   },
   {
     no: 238,
@@ -2139,7 +1902,6 @@ const wordsDataSet = [
     kana: "サティスファイ",
     meaning: "を満足させる、満たす",
     synonyms: ["meet", "fulfill"],
-    wrong: ["失望させる", "不満にさせる", "奪う"],
   },
   {
     no: 239,
@@ -2148,7 +1910,6 @@ const wordsDataSet = [
     kana: "ディザイア",
     meaning: "を強く望む",
     synonyms: ["want", "wish for"],
-    wrong: ["嫌う", "拒絶する", "忌避する"],
   },
   {
     no: 240,
@@ -2157,7 +1918,6 @@ const wordsDataSet = [
     kana: "サクシード",
     meaning: "成功する、継承する",
     synonyms: ["prosper", "follow"],
-    wrong: ["失敗する", "放棄する", "敗北する"],
   },
   {
     no: 241,
@@ -2166,7 +1926,6 @@ const wordsDataSet = [
     kana: "コンセプト",
     meaning: "概念、考え、コンセプト",
     synonyms: ["idea", "notion"],
-    wrong: ["結果", "事実", "具体例"],
   },
   {
     no: 242,
@@ -2175,7 +1934,6 @@ const wordsDataSet = [
     kana: "ファッション",
     meaning: "流行、方法、流儀",
     synonyms: ["trend", "style"],
-    wrong: ["伝統", "定番", "例外"],
   },
   {
     no: 243,
@@ -2184,7 +1942,6 @@ const wordsDataSet = [
     kana: "デバイス",
     meaning: "装置、機器、方策",
     synonyms: ["gadget", "apparatus"],
-    wrong: ["概念", "目的", "現象"],
   },
   {
     no: 244,
@@ -2193,7 +1950,6 @@ const wordsDataSet = [
     kana: "チャージ",
     meaning: "料金、世話、管理、告発",
     synonyms: ["fee", "cost"],
-    wrong: ["報酬", "給付", "免除"],
   },
   {
     no: 245,
@@ -2202,7 +1958,6 @@ const wordsDataSet = [
     kana: "コントラスト",
     meaning: "対照",
     synonyms: ["difference", "comparison"],
-    wrong: ["類似", "一致", "調和"],
   },
   {
     no: 246,
@@ -2211,7 +1966,6 @@ const wordsDataSet = [
     kana: "コリーグ",
     meaning: "同僚",
     synonyms: ["coworker", "peer"],
-    wrong: ["他人", "上司", "顧客"],
   },
   {
     no: 247,
@@ -2220,7 +1974,6 @@ const wordsDataSet = [
     kana: "ペイン",
     meaning: "苦痛、痛み、苦悩",
     synonyms: ["ache", "suffering"],
-    wrong: ["快楽", "喜び", "安らぎ"],
   },
   {
     no: 248,
@@ -2229,7 +1982,6 @@ const wordsDataSet = [
     kana: "ビル",
     meaning: "請求書、法案",
     synonyms: ["invoice", "act"],
-    wrong: ["領収書", "契約書", "報告書"],
   },
   {
     no: 249,
@@ -2238,7 +1990,6 @@ const wordsDataSet = [
     kana: "コンテンツ",
     meaning: "内容、中身",
     synonyms: ["substance", "contents"],
-    wrong: ["表面", "形式", "外観"],
   },
   {
     no: 250,
@@ -2247,7 +1998,6 @@ const wordsDataSet = [
     kana: "セクション",
     meaning: "部門、部分、地区、欄",
     synonyms: ["part", "division"],
-    wrong: ["全体", "統合", "融合"],
   },
   {
     no: 251,
@@ -2256,7 +2006,6 @@ const wordsDataSet = [
     kana: "オーディエンス",
     meaning: "聴衆、観客、視聴者",
     synonyms: ["spectators", "listeners"],
-    wrong: ["演者", "主催者", "関係者"],
   },
   {
     no: 252,
@@ -2265,7 +2014,6 @@ const wordsDataSet = [
     kana: "サーフェス",
     meaning: "表面、外見",
     synonyms: ["exterior", "outside"],
-    wrong: ["内部", "核心", "底面"],
   },
   {
     no: 253,
@@ -2274,7 +2022,6 @@ const wordsDataSet = [
     kana: "クロップ",
     meaning: "作物、収穫高",
     synonyms: ["harvest", "yield"],
-    wrong: ["荒地", "雑草", "害虫"],
   },
   {
     no: 254,
@@ -2283,7 +2030,6 @@ const wordsDataSet = [
     kana: "トピック",
     meaning: "話題、トピック、主題",
     synonyms: ["subject", "theme"],
-    wrong: ["結論", "結果", "背景"],
   },
   {
     no: 255,
@@ -2292,7 +2038,6 @@ const wordsDataSet = [
     kana: "テクニック",
     meaning: "技術、技巧、手法",
     synonyms: ["skill", "method"],
-    wrong: ["素質", "理論", "原理"],
   },
   {
     no: 256,
@@ -2301,7 +2046,6 @@ const wordsDataSet = [
     kana: "ステータス",
     meaning: "地位、状態",
     synonyms: ["position", "standing"],
-    wrong: ["身分違い", "変動", "過程"],
   },
   {
     no: 257,
@@ -2310,7 +2054,6 @@ const wordsDataSet = [
     kana: "オプション",
     meaning: "選択肢、選択の自由",
     synonyms: ["choice", "alternative"],
-    wrong: ["義務", "強制", "制限"],
   },
   {
     no: 258,
@@ -2319,7 +2062,6 @@ const wordsDataSet = [
     kana: "リワード",
     meaning: "報酬、報い",
     synonyms: ["prize", "compensation"],
-    wrong: ["罰", "ペナルティ", "損失"],
   },
   {
     no: 259,
@@ -2328,7 +2070,6 @@ const wordsDataSet = [
     kana: "レース",
     meaning: "人種、民族、競争",
     synonyms: ["competition", "ethnic group"],
-    wrong: ["個人", "孤立", "平和"],
   },
   {
     no: 260,
@@ -2337,7 +2078,6 @@ const wordsDataSet = [
     kana: "クライム",
     meaning: "罪、犯罪、違法行為",
     synonyms: ["offense", "sin"],
-    wrong: ["善行", "合法", "功績"],
   },
   {
     no: 261,
@@ -2346,7 +2086,6 @@ const wordsDataSet = [
     kana: "コンフリクト",
     meaning: "争い、論争、不一致",
     synonyms: ["dispute", "clash"],
-    wrong: ["調和", "合意", "平和"],
   },
   {
     no: 262,
@@ -2355,7 +2094,6 @@ const wordsDataSet = [
     kana: "ストラグル",
     meaning: "闘い、懸命の努力",
     synonyms: ["fight", "effort"],
-    wrong: ["安楽", "怠惰", "平穏"],
   },
   {
     no: 263,
@@ -2364,7 +2102,6 @@ const wordsDataSet = [
     kana: "コンテクスト",
     meaning: "状況、背景、文脈",
     synonyms: ["background", "setting"],
-    wrong: ["孤立", "無関係", "結果"],
   },
   {
     no: 264,
@@ -2373,7 +2110,6 @@ const wordsDataSet = [
     kana: "ディベート",
     meaning: "討論、論争、討論会",
     synonyms: ["discussion", "argument"],
-    wrong: ["合意", "賛同", "沈黙"],
   },
   {
     no: 265,
@@ -2382,7 +2118,6 @@ const wordsDataSet = [
     kana: "フューエル",
     meaning: "燃料、勢いを増加させるもの",
     synonyms: ["combustible", "energy"],
-    wrong: ["冷却材", "抑制剤", "廃棄物"],
   },
   {
     no: 266,
@@ -2391,7 +2126,6 @@ const wordsDataSet = [
     kana: "ポルーション",
     meaning: "汚染、公害",
     synonyms: ["contamination", "impurity"],
-    wrong: ["浄化", "清潔", "保護"],
   },
   {
     no: 267,
@@ -2400,7 +2134,6 @@ const wordsDataSet = [
     kana: "トレンド",
     meaning: "傾向、流行",
     synonyms: ["tendency", "fashion"],
-    wrong: ["停滞", "定番", "時代遅れ"],
   },
   {
     no: 268,
@@ -2409,7 +2142,6 @@ const wordsDataSet = [
     kana: "バランス",
     meaning: "均衡、バランス、残高",
     synonyms: ["equilibrium", "stability"],
-    wrong: ["偏り", "不安定", "過剰"],
   },
   {
     no: 269,
@@ -2418,7 +2150,6 @@ const wordsDataSet = [
     kana: "トラフィック",
     meaning: "交通、通行、輸送量",
     synonyms: ["transportation", "movement"],
-    wrong: ["静寂", "閉鎖", "渋滞"],
   },
   {
     no: 270,
@@ -2427,7 +2158,6 @@ const wordsDataSet = [
     kana: "ストラテジー",
     meaning: "戦略",
     synonyms: ["plan", "tactic"],
-    wrong: ["戦術", "偶然", "場当たり"],
   },
   {
     no: 271,
@@ -2436,7 +2166,6 @@ const wordsDataSet = [
     kana: "ベイシス",
     meaning: "基礎、根拠、基準",
     synonyms: ["foundation", "ground"],
-    wrong: ["結果", "応用", "頂点"],
   },
   {
     no: 272,
@@ -2445,7 +2174,6 @@ const wordsDataSet = [
     kana: "コンセクエンス",
     meaning: "結果、重大性",
     synonyms: ["result", "effect"],
-    wrong: ["原因", "動機", "端緒"],
   },
   {
     no: 273,
@@ -2454,7 +2182,6 @@ const wordsDataSet = [
     kana: "エイム",
     meaning: "目的、目標、狙い",
     synonyms: ["goal", "purpose"],
-    wrong: ["偶然", "結果", "過程"],
   },
   {
     no: 274,
@@ -2463,7 +2190,6 @@ const wordsDataSet = [
     kana: "アンセスター",
     meaning: "祖先、原型",
     synonyms: ["forefather", "predecessor"],
-    wrong: ["子孫", "後輩", "模倣"],
   },
   {
     no: 275,
@@ -2472,7 +2198,6 @@ const wordsDataSet = [
     kana: "ジーン",
     meaning: "遺伝子",
     synonyms: ["DNA", "heredity"],
-    wrong: ["細胞", "器官", "組織"],
   },
   {
     no: 276,
@@ -2481,7 +2206,6 @@ const wordsDataSet = [
     kana: "トラック",
     meaning: "跡、軌道、走路",
     synonyms: ["path", "trail"],
-    wrong: ["目標", "結果", "目的地"],
   },
   {
     no: 277,
@@ -2490,7 +2214,6 @@ const wordsDataSet = [
     kana: "レヴォリューション",
     meaning: "革命、回転、公転",
     synonyms: ["reformation", "rotation"],
-    wrong: ["停滞", "退歩", "固定"],
   },
   {
     no: 278,
@@ -2499,7 +2222,6 @@ const wordsDataSet = [
     kana: "プログレス",
     meaning: "進歩、前進",
     synonyms: ["advancement", "improvement"],
-    wrong: ["後退", "停滞", "失敗"],
   },
   {
     no: 279,
@@ -2508,7 +2230,6 @@ const wordsDataSet = [
     kana: "コグニティヴ",
     meaning: "認知の",
     synonyms: ["mental", "perceptual"],
-    wrong: ["身体の", "感情の", "物理的な"],
   },
   {
     no: 280,
@@ -2517,7 +2238,6 @@ const wordsDataSet = [
     kana: "アイディール",
     meaning: "理想的な、観念的な",
     synonyms: ["perfect", "model"],
-    wrong: ["現実的な", "不完全な", "実用的な"],
   },
   {
     no: 281,
@@ -2526,7 +2246,6 @@ const wordsDataSet = [
     kana: "エフィシェント",
     meaning: "効率的な、有能な",
     synonyms: ["effective", "productive"],
-    wrong: ["非効率な", "無能な", "無駄な"],
   },
   {
     no: 282,
@@ -2535,7 +2254,6 @@ const wordsDataSet = [
     kana: "ユニヴァーサル",
     meaning: "普遍的な、宇宙の、万能の",
     synonyms: ["general", "global"],
-    wrong: ["限定的な", "局所的な", "特殊な"],
   },
   {
     no: 283,
@@ -2544,7 +2262,6 @@ const wordsDataSet = [
     kana: "ヴァスト",
     meaning: "莫大な、広大な",
     synonyms: ["huge", "immense"],
-    wrong: ["わずかな", "狭い", "小さな"],
   },
   {
     no: 284,
@@ -2553,7 +2270,6 @@ const wordsDataSet = [
     kana: "エクストラ",
     meaning: "追加の、余分の",
     synonyms: ["additional", "spare"],
-    wrong: ["不足の", "基本の", "必須の"],
   },
   {
     no: 285,
@@ -2562,7 +2278,6 @@ const wordsDataSet = [
     kana: "エンタイア",
     meaning: "全体の、完全な",
     synonyms: ["whole", "complete"],
-    wrong: ["一部の", "不完全な", "不十分な"],
   },
   {
     no: 286,
@@ -2571,7 +2286,6 @@ const wordsDataSet = [
     kana: "ファミリア",
     meaning: "精通している、よく知られている",
     synonyms: ["well-known", "acquainted"],
-    wrong: ["見慣れない", "未知の", "疎い"],
   },
   {
     no: 287,
@@ -2580,7 +2294,6 @@ const wordsDataSet = [
     kana: "オブヴィアス",
     meaning: "明らかな",
     synonyms: ["clear", "evident"],
-    wrong: ["曖昧な", "不明瞭な", "隠された"],
   },
   {
     no: 288,
@@ -2589,7 +2302,6 @@ const wordsDataSet = [
     kana: "モラル",
     meaning: "道徳上の、倫理的な",
     synonyms: ["ethical", "righteous"],
-    wrong: ["不道徳な", "違法な", "悪質な"],
   },
   {
     no: 289,
@@ -2598,7 +2310,6 @@ const wordsDataSet = [
     kana: "オーディナリー",
     meaning: "一般の、普通の、並の",
     synonyms: ["usual", "common"],
-    wrong: ["異常な", "特別な", "稀な"],
   },
   {
     no: 290,
@@ -2607,7 +2318,6 @@ const wordsDataSet = [
     kana: "イクウォル",
     meaning: "等しい、匹敵する、平等な",
     synonyms: ["equivalent", "even"],
-    wrong: ["異なる", "不平等な", "劣った"],
   },
   {
     no: 291,
@@ -2616,7 +2326,6 @@ const wordsDataSet = [
     kana: "プリーヴィアス",
     meaning: "以前の、前の",
     synonyms: ["prior", "former"],
-    wrong: ["将来の", "次の", "今後の"],
   },
   {
     no: 292,
@@ -2625,7 +2334,6 @@ const wordsDataSet = [
     kana: "フォールス",
     meaning: "間違った、虚偽の、偽の",
     synonyms: ["wrong", "fake"],
-    wrong: ["正しい", "真実の", "本物の"],
   },
   {
     no: 293,
@@ -2634,7 +2342,6 @@ const wordsDataSet = [
     kana: "レア",
     meaning: "まれな、珍しい、希少な",
     synonyms: ["scarce", "uncommon"],
-    wrong: ["普通の", "ありふれた", "一般的な"],
   },
   {
     no: 294,
@@ -2643,7 +2350,6 @@ const wordsDataSet = [
     kana: "リーガル",
     meaning: "法律の、合法の",
     synonyms: ["lawful", "legitimate"],
-    wrong: ["違法の", "非合法の", "不当な"],
   },
   {
     no: 295,
@@ -2652,7 +2358,6 @@ const wordsDataSet = [
     kana: "インディペンデント",
     meaning: "独立した",
     synonyms: ["autonomous", "free"],
-    wrong: ["従属した", "依存した", "支配された"],
   },
   {
     no: 296,
@@ -2661,7 +2366,6 @@ const wordsDataSet = [
     kana: "エクストリーム",
     meaning: "極端な、極度の、過激な",
     synonyms: ["utmost", "severe"],
-    wrong: ["中庸な", "穏健な", "適度な"],
   },
   {
     no: 297,
@@ -2670,7 +2374,6 @@ const wordsDataSet = [
     kana: "アクチュアル",
     meaning: "実際の、現実の",
     synonyms: ["real", "true"],
-    wrong: ["架空の", "理想の", "嘘の"],
   },
   {
     no: 298,
@@ -2679,7 +2382,6 @@ const wordsDataSet = [
     kana: "ウィリング",
     meaning: "いとわない、かまわないと思う",
     synonyms: ["ready", "disposed"],
-    wrong: ["嫌がる", "渋る", "拒絶する"],
   },
   {
     no: 299,
@@ -2688,7 +2390,6 @@ const wordsDataSet = [
     kana: "アーバン",
     meaning: "都市の、都会的な",
     synonyms: ["city", "metropolitan"],
-    wrong: ["田舎の", "農村の", "地方の"],
   },
   {
     no: 300,
@@ -2697,7 +2398,6 @@ const wordsDataSet = [
     kana: "ウェアアズ",
     meaning: "〜するのに対し、〜する一方",
     synonyms: ["while", "although"],
-    wrong: ["したがって", "なぜなら", "だからこそ"],
   },
   {
     no: 301,
@@ -2706,7 +2406,6 @@ const wordsDataSet = [
     kana: "プリディクト",
     meaning: "を予言・予測する",
     synonyms: ["forecast", "foresee"],
-    wrong: ["回想する", "見落とす", "曲解する"],
   },
   {
     no: 302,
@@ -2715,7 +2414,6 @@ const wordsDataSet = [
     kana: "エグザミン",
     meaning: "を調べる、診察する、尋問する",
     synonyms: ["inspect", "investigate"],
-    wrong: ["無視する", "放置する", "隠す"],
   },
   {
     no: 303,
@@ -2724,7 +2422,6 @@ const wordsDataSet = [
     kana: "トラスト",
     meaning: "を信頼する、託す",
     synonyms: ["rely on", "confide"],
-    wrong: ["疑う", "裏切る", "警戒する"],
   },
   {
     no: 304,
@@ -2733,7 +2430,6 @@ const wordsDataSet = [
     kana: "スティック",
     meaning: "を動けなくする、突き刺す、くっつく",
     synonyms: ["adhere", "fix"],
-    wrong: ["離す", "動かす", "取り除く"],
   },
   {
     no: 305,
@@ -2742,7 +2438,6 @@ const wordsDataSet = [
     kana: "イマージ",
     meaning: "現れる、明らかになる、台頭する",
     synonyms: ["appear", "loom"],
-    wrong: ["消える", "隠れる", "没する"],
   },
   {
     no: 306,
@@ -2751,7 +2446,6 @@ const wordsDataSet = [
     kana: "ヴェアリー",
     meaning: "さまざまである、変わる、変える",
     synonyms: ["differ", "change"],
-    wrong: ["固定する", "一致する", "維持する"],
   },
   {
     no: 307,
@@ -2760,7 +2454,6 @@ const wordsDataSet = [
     kana: "リリース",
     meaning: "を放出する、解放する、発表する",
     synonyms: ["free", "launch"],
-    wrong: ["拘束する", "隠す", "保持する"],
   },
   {
     no: 308,
@@ -2769,7 +2462,6 @@ const wordsDataSet = [
     kana: "ディヴァイド",
     meaning: "を分ける、分かれる",
     synonyms: ["separate", "split"],
-    wrong: ["結合する", "まとめる", "統合する"],
   },
   {
     no: 309,
@@ -2778,7 +2470,6 @@ const wordsDataSet = [
     kana: "イネイブル",
     meaning: "人が…できるようにする、を可能にする",
     synonyms: ["allow", "permit"],
-    wrong: ["妨げる", "禁止する", "阻む"],
   },
   {
     no: 310,
@@ -2787,7 +2478,6 @@ const wordsDataSet = [
     kana: "ジャッジ",
     meaning: "を判断する、に判決を下す",
     synonyms: ["evaluate", "determine"],
-    wrong: ["迷う", "放置する", "見過ごす"],
   },
   {
     no: 311,
@@ -2796,7 +2486,6 @@ const wordsDataSet = [
     kana: "リライ",
     meaning: "頼る",
     synonyms: ["depend", "count on"],
-    wrong: ["自立する", "避ける", "拒絶する"],
   },
   {
     no: 312,
@@ -2805,7 +2494,6 @@ const wordsDataSet = [
     kana: "エンゲージ",
     meaning: "を従事させる、雇う、従事する",
     synonyms: ["involve", "employ"],
-    wrong: ["解雇する", "免除する", "引退する"],
   },
   {
     no: 313,
@@ -2814,7 +2502,6 @@ const wordsDataSet = [
     kana: "シフト",
     meaning: "を変える、移す、変わる、移動する",
     synonyms: ["move", "transfer"],
-    wrong: ["固定する", "維持する", "据え置く"],
   },
   {
     no: 314,
@@ -2823,7 +2510,6 @@ const wordsDataSet = [
     kana: "アダプト",
     meaning: "を採用する、態度をとる、養子にする",
     synonyms: ["take up", "choose"],
-    wrong: ["拒絶する", "捨てる", "否認する"],
   },
   {
     no: 315,
@@ -2832,7 +2518,6 @@ const wordsDataSet = [
     kana: "アクワイヤ",
     meaning: "を得る、習得する",
     synonyms: ["gain", "obtain"],
-    wrong: ["失う", "手放す", "放棄する"],
   },
   {
     no: 316,
@@ -2841,7 +2526,6 @@ const wordsDataSet = [
     kana: "エクスパンド",
     meaning: "を拡大する、詳説する",
     synonyms: ["enlarge", "extend"],
-    wrong: ["縮小する", "凝縮する", "削減する"],
   },
   {
     no: 317,
@@ -2850,7 +2534,6 @@ const wordsDataSet = [
     kana: "リフューズ",
     meaning: "を拒む、断る",
     synonyms: ["reject", "decline"],
-    wrong: ["承諾する", "受け入れる", "歓迎する"],
   },
   {
     no: 318,
@@ -2859,7 +2542,6 @@ const wordsDataSet = [
     kana: "ストライク",
     meaning: "の心を打つ、襲う、打つ、ぶつかる",
     synonyms: ["hit", "attack"],
-    wrong: ["かわす", "避ける", "保護する"],
   },
   {
     no: 319,
@@ -2868,7 +2550,6 @@ const wordsDataSet = [
     kana: "リピート",
     meaning: "を繰り返す、複唱する",
     synonyms: ["reiterate", "do again"],
-    wrong: ["一度きりにする", "避ける", "止める"],
   },
   {
     no: 320,
@@ -2877,7 +2558,6 @@ const wordsDataSet = [
     kana: "コンシューム",
     meaning: "を消費する、食べる、飲む",
     synonyms: ["use up", "eat"],
-    wrong: ["温存する", "蓄える", "生産する"],
   },
   {
     no: 321,
@@ -2886,7 +2566,6 @@ const wordsDataSet = [
     kana: "コンフィューズ",
     meaning: "を混同する、当惑させる",
     synonyms: ["mix up", "puzzle"],
-    wrong: ["明確にする", "整理する", "理解する"],
   },
   {
     no: 322,
@@ -2895,7 +2574,6 @@ const wordsDataSet = [
     kana: "セレクト",
     meaning: "を選ぶ、えり抜く",
     synonyms: ["choose", "pick"],
-    wrong: ["除外する", "捨てる", "無視する"],
   },
   {
     no: 323,
@@ -2904,7 +2582,6 @@ const wordsDataSet = [
     kana: "イヴォルヴ",
     meaning: "発展する、進化する",
     synonyms: ["develop", "progress"],
-    wrong: ["退化する", "衰退する", "停滞する"],
   },
   {
     no: 324,
@@ -2913,7 +2590,6 @@ const wordsDataSet = [
     kana: "コンヴィンス",
     meaning: "を納得・確信させる",
     synonyms: ["persuade", "assure"],
-    wrong: ["疑わせる", "惑わせる", "困惑させる"],
   },
   {
     no: 325,
@@ -2922,7 +2598,6 @@ const wordsDataSet = [
     kana: "リコール",
     meaning: "を思い出す、呼び戻す",
     synonyms: ["remember", "call to mind"],
-    wrong: ["忘れる", "見落とす", "追放する"],
   },
   {
     no: 326,
@@ -2931,7 +2606,6 @@ const wordsDataSet = [
     kana: "デストロイ",
     meaning: "を破壊する、破滅させる",
     synonyms: ["ruin", "demolish"],
-    wrong: ["建設する", "修復する", "保護する"],
   },
   {
     no: 327,
@@ -2940,7 +2614,6 @@ const wordsDataSet = [
     kana: "プリザーヴ",
     meaning: "を保存する、保持する、保護する",
     synonyms: ["maintain", "protect"],
-    wrong: ["破壊する", "放棄する", "損なう"],
   },
   {
     no: 328,
@@ -2949,7 +2622,6 @@ const wordsDataSet = [
     kana: "オーガナイズ",
     meaning: "を準備する、組織する",
     synonyms: ["arrange", "form"],
-    wrong: ["解散する", "混乱させる", "破壊する"],
   },
   {
     no: 329,
@@ -2958,7 +2630,6 @@ const wordsDataSet = [
     kana: "ウォーン",
     meaning: "に警告・注意する",
     synonyms: ["caution", "alert"],
-    wrong: ["称賛する", "奨励する", "歓迎する"],
   },
   {
     no: 330,
@@ -2967,7 +2638,6 @@ const wordsDataSet = [
     kana: "アドレス",
     meaning: "に対処する、に演説する、宛てに出す",
     synonyms: ["handle", "deal with"],
-    wrong: ["放置する", "無視する", "回避する"],
   },
   {
     no: 331,
@@ -2976,7 +2646,6 @@ const wordsDataSet = [
     kana: "オペレート",
     meaning: "を操作する、機能する、手術する",
     synonyms: ["run", "function"],
-    wrong: ["故障する", "停止する", "放置する"],
   },
   {
     no: 332,
@@ -2985,7 +2654,6 @@ const wordsDataSet = [
     kana: "パーティシペイト",
     meaning: "参加する",
     synonyms: ["take part", "join"],
-    wrong: ["欠席する", "傍観する", "脱退する"],
   },
   {
     no: 333,
@@ -2994,7 +2662,6 @@ const wordsDataSet = [
     kana: "サラウンド",
     meaning: "を取り巻く、にまつわる",
     synonyms: ["encircle", "enclose"],
-    wrong: ["離れる", "解放する", "孤立させる"],
   },
   {
     no: 334,
@@ -3003,7 +2670,6 @@ const wordsDataSet = [
     kana: "フロウ",
     meaning: "流れる、生じる",
     synonyms: ["run", "stream"],
-    wrong: ["滞る", "止まる", "干上がる"],
   },
   {
     no: 335,
@@ -3012,7 +2678,6 @@ const wordsDataSet = [
     kana: "ボア",
     meaning: "を退屈させる、うんざりさせる",
     synonyms: ["weary", "tire"],
-    wrong: ["楽しませる", "興奮させる", "夢中にさせる"],
   },
   {
     no: 336,
@@ -3021,7 +2686,6 @@ const wordsDataSet = [
     kana: "コンプレイン",
     meaning: "不平・苦情を言う、訴える",
     synonyms: ["grumble", "protest"],
-    wrong: ["称賛する", "感謝する", "満足する"],
   },
   {
     no: 337,
@@ -3030,7 +2694,6 @@ const wordsDataSet = [
     kana: "ホスト",
     meaning: "を主催する、ホスト役を務める",
     synonyms: ["entertain", "organize"],
-    wrong: ["参加する", "訪問する", "客になる"],
   },
   {
     no: 338,
@@ -3039,7 +2702,6 @@ const wordsDataSet = [
     kana: "コンバイン",
     meaning: "を結び付ける、結び付く",
     synonyms: ["mix", "join"],
-    wrong: ["分離する", "分解する", "切り離す"],
   },
   {
     no: 339,
@@ -3048,7 +2710,6 @@ const wordsDataSet = [
     kana: "エクステンド",
     meaning: "を伸・延ばす、伸びる、及ぶ",
     synonyms: ["stretch", "lengthen"],
-    wrong: ["縮める", "短縮する", "制限する"],
   },
   {
     no: 340,
@@ -3057,7 +2718,6 @@ const wordsDataSet = [
     kana: "アプリーシエイト",
     meaning: "を正当に評価する、鑑賞する、感謝する",
     synonyms: ["value", "cherish"],
-    wrong: ["軽蔑する", "けなす", "無視する"],
   },
   {
     no: 341,
@@ -3066,7 +2726,6 @@ const wordsDataSet = [
     kana: "ターゲット",
     meaning: "目標、的",
     synonyms: ["goal", "aim"],
-    wrong: ["結果", "偶然", "出発点"],
   },
   {
     no: 342,
@@ -3075,7 +2734,6 @@ const wordsDataSet = [
     kana: "エレメント",
     meaning: "要素、成分、元素",
     synonyms: ["component", "factor"],
-    wrong: ["全体", "結果", "統合体"],
   },
   {
     no: 343,
@@ -3084,7 +2742,6 @@ const wordsDataSet = [
     kana: "プリンシプル",
     meaning: "原則、原理、主義、信条",
     synonyms: ["rule", "belief"],
-    wrong: ["例外", "妥協", "混乱"],
   },
   {
     no: 344,
@@ -3093,7 +2750,6 @@ const wordsDataSet = [
     kana: "フェノメノン",
     meaning: "現象",
     synonyms: ["occurrence", "event"],
-    wrong: ["本質", "原因", "概念"],
   },
   {
     no: 345,
@@ -3102,7 +2758,6 @@ const wordsDataSet = [
     kana: "アトモスフィア",
     meaning: "大気、雰囲気",
     synonyms: ["air", "mood"],
-    wrong: ["真空", "地面", "水中"],
   },
   {
     no: 346,
@@ -3111,7 +2766,6 @@ const wordsDataSet = [
     kana: "オリジン",
     meaning: "起源、源",
     synonyms: ["source", "root"],
-    wrong: ["結末", "結果", "終点"],
   },
   {
     no: 347,
@@ -3120,7 +2774,6 @@ const wordsDataSet = [
     kana: "パーソナリティ",
     meaning: "個性、性格",
     synonyms: ["character", "disposition"],
-    wrong: ["画一性", "類似", "外見"],
   },
   {
     no: 348,
@@ -3129,7 +2782,6 @@ const wordsDataSet = [
     kana: "カパシティ",
     meaning: "容量、収容能力、潜在能力",
     synonyms: ["volume", "ability"],
-    wrong: ["限界", "無能", "不足"],
   },
   {
     no: 349,
@@ -3138,7 +2790,6 @@ const wordsDataSet = [
     kana: "プロフィット",
     meaning: "利益、収益、得",
     synonyms: ["gain", "benefit"],
-    wrong: ["損失", "赤字", "費用"],
   },
   {
     no: 350,
@@ -3147,7 +2798,6 @@ const wordsDataSet = [
     kana: "サーカムスタンス",
     meaning: "状況、事情、境遇",
     synonyms: ["situation", "condition"],
-    wrong: ["計画", "目的", "原因"],
   },
   {
     no: 351,
@@ -3156,7 +2806,6 @@ const wordsDataSet = [
     kana: "マナー",
     meaning: "作法、方法、物腰",
     synonyms: ["way", "method"],
-    wrong: ["無作法", "結果", "偶然"],
   },
   {
     no: 352,
@@ -3165,7 +2814,6 @@ const wordsDataSet = [
     kana: "スレット",
     meaning: "脅威、兆し、脅迫",
     synonyms: ["menace", "danger"],
-    wrong: ["保護", "安全", "恩恵"],
   },
   {
     no: 353,
@@ -3174,7 +2822,6 @@ const wordsDataSet = [
     kana: "レジデント",
     meaning: "居住者、滞在者",
     synonyms: ["inhabitant", "dweller"],
-    wrong: ["訪問者", "旅人", "移民"],
   },
   {
     no: 354,
@@ -3183,7 +2830,6 @@ const wordsDataSet = [
     kana: "ウェルス",
     meaning: "富、資源、富裕",
     synonyms: ["riches", "fortune"],
-    wrong: ["貧困", "欠乏", "借金"],
   },
   {
     no: 355,
@@ -3192,7 +2838,6 @@ const wordsDataSet = [
     kana: "インスティテューション",
     meaning: "機関、協会、施設、制度",
     synonyms: ["organization", "establishment"],
-    wrong: ["個人", "私的空間", "自然物"],
   },
   {
     no: 356,
@@ -3201,7 +2846,6 @@ const wordsDataSet = [
     kana: "オーソリティ",
     meaning: "関係当局、権威、権限",
     synonyms: ["power", "expert"],
-    wrong: ["民衆", "無力", "下級者"],
   },
   {
     no: 357,
@@ -3210,7 +2854,6 @@ const wordsDataSet = [
     kana: "ヴォート",
     meaning: "投票、投票結果、選挙権",
     synonyms: ["ballot", "choice"],
-    wrong: ["棄権", "強制", "任命"],
   },
   {
     no: 358,
@@ -3219,7 +2862,6 @@ const wordsDataSet = [
     kana: "サイト",
     meaning: "光景、名所、視野、視力",
     synonyms: ["view", "vision"],
-    wrong: ["盲目", "暗闇", "隠れ家"],
   },
   {
     no: 359,
@@ -3228,7 +2870,6 @@ const wordsDataSet = [
     kana: "キャンペーン",
     meaning: "運動、軍事行動",
     synonyms: ["movement", "drive"],
-    wrong: ["静観", "停止", "放棄"],
   },
   {
     no: 360,
@@ -3237,7 +2878,6 @@ const wordsDataSet = [
     kana: "ファンド",
     meaning: "基金、資金",
     synonyms: ["capital", "money"],
-    wrong: ["負債", "借金", "赤字"],
   },
   {
     no: 361,
@@ -3246,7 +2886,6 @@ const wordsDataSet = [
     kana: "ウェブ",
     meaning: "ウェブ、クモの巣",
     synonyms: ["network", "net"],
-    wrong: ["孤立", "一本道", "壁"],
   },
   {
     no: 362,
@@ -3255,7 +2894,6 @@ const wordsDataSet = [
     kana: "シンボル",
     meaning: "象徴、シンボル、記号、標章",
     synonyms: ["emblem", "sign"],
-    wrong: ["実体", "現実", "事実"],
   },
   {
     no: 363,
@@ -3264,7 +2902,6 @@ const wordsDataSet = [
     kana: "アナリシス",
     meaning: "分析(結果)",
     synonyms: ["investigation", "examination"],
-    wrong: ["総合", "合成", "混乱"],
   },
   {
     no: 364,
@@ -3273,7 +2910,6 @@ const wordsDataSet = [
     kana: "ヴァージョン",
     meaning: "版、解釈",
     synonyms: ["edition", "adaptation"],
-    wrong: ["原稿", "原始", "全体"],
   },
   {
     no: 365,
@@ -3282,7 +2918,6 @@ const wordsDataSet = [
     kana: "パースペクティヴ",
     meaning: "観点、見方、大局観、遠近法",
     synonyms: ["viewpoint", "outlook"],
-    wrong: ["偏見", "近視眼", "盲点"],
   },
   {
     no: 366,
@@ -3291,7 +2926,6 @@ const wordsDataSet = [
     kana: "クライシス",
     meaning: "危機",
     synonyms: ["emergency", "danger"],
-    wrong: ["安定", "好景気", "平和"],
   },
   {
     no: 367,
@@ -3300,7 +2934,6 @@ const wordsDataSet = [
     kana: "ディザスター",
     meaning: "災害、惨事",
     synonyms: ["catastrophe", "tragedy"],
-    wrong: ["幸運", "祝福", "成功"],
   },
   {
     no: 368,
@@ -3309,7 +2942,6 @@ const wordsDataSet = [
     kana: "レクチャー",
     meaning: "講義、講演、説教",
     synonyms: ["speech", "talk"],
-    wrong: ["対話", "雑談", "沈黙"],
   },
   {
     no: 369,
@@ -3318,7 +2950,6 @@ const wordsDataSet = [
     kana: "サイコロジー",
     meaning: "心理学、心理(状態)",
     synonyms: ["mental study", "mind"],
-    wrong: ["生理学", "物理学", "地学"],
   },
   {
     no: 370,
@@ -3327,7 +2958,6 @@ const wordsDataSet = [
     kana: "ジェンダー",
     meaning: "(社会的・文化的)性、性別",
     synonyms: ["sex", "identity"],
-    wrong: ["年齢", "国籍", "人種"],
   },
   {
     no: 371,
@@ -3336,7 +2966,6 @@ const wordsDataSet = [
     kana: "カスタム",
     meaning: "慣習、税関、関税",
     synonyms: ["tradition", "habit"],
-    wrong: ["法律", "革新", "例外"],
   },
   {
     no: 372,
@@ -3345,7 +2974,6 @@ const wordsDataSet = [
     kana: "コート",
     meaning: "裁判所、法廷、裁判、宮廷、中庭",
     synonyms: ["tribunal", "yard"],
-    wrong: ["路上", "野外", "公園"],
   },
   {
     no: 373,
@@ -3354,7 +2982,6 @@ const wordsDataSet = [
     kana: "デザート",
     meaning: "砂漠、不毛の地",
     synonyms: ["wasteland", "wilderness"],
-    wrong: ["オアシス", "森林", "湿地"],
   },
   {
     no: 374,
@@ -3363,7 +2990,6 @@ const wordsDataSet = [
     kana: "ソイル",
     meaning: "土地、土壌、温床",
     synonyms: ["earth", "ground"],
-    wrong: ["空中", "海上", "宇宙"],
   },
   {
     no: 375,
@@ -3372,7 +2998,6 @@ const wordsDataSet = [
     kana: "アグリカルチャー",
     meaning: "農業、農学、畜産",
     synonyms: ["farming", "cultivation"],
-    wrong: ["工業", "商業", "情報産業"],
   },
   {
     no: 376,
@@ -3381,7 +3006,6 @@ const wordsDataSet = [
     kana: "フォシル",
     meaning: "化石、時代遅れの人物・物",
     synonyms: ["remains", "antiquity"],
-    wrong: ["最新", "生体", "人工物"],
   },
   {
     no: 377,
@@ -3390,7 +3014,6 @@ const wordsDataSet = [
     kana: "ドキュメント",
     meaning: "文書、書類、記録、資料",
     synonyms: ["file", "record"],
-    wrong: ["口頭", "記憶", "想像"],
   },
   {
     no: 378,
@@ -3399,7 +3022,6 @@ const wordsDataSet = [
     kana: "ヴォキャブラリー",
     meaning: "語彙",
     synonyms: ["words", "lexicon"],
-    wrong: ["文法", "発音", "構文"],
   },
   {
     no: 379,
@@ -3408,7 +3030,6 @@ const wordsDataSet = [
     kana: "インテリジェント",
     meaning: "聡明な、知能を有する",
     synonyms: ["smart", "clever"],
-    wrong: ["愚かな", "無知な", "鈍感な"],
   },
   {
     no: 380,
@@ -3417,7 +3038,6 @@ const wordsDataSet = [
     kana: "コンシャス",
     meaning: "意識して、気づいて",
     synonyms: ["aware", "mindful"],
-    wrong: ["無意識の", "気づかない", "眠っている"],
   },
   {
     no: 381,
@@ -3426,7 +3046,6 @@ const wordsDataSet = [
     kana: "ケイパブル",
     meaning: "能力がある、有能な",
     synonyms: ["competent", "able"],
-    wrong: ["無能な", "不向きな", "未熟な"],
   },
   {
     no: 382,
@@ -3435,7 +3054,6 @@ const wordsDataSet = [
     kana: "アキュレート",
     meaning: "正確な、精密な",
     synonyms: ["precise", "exact"],
-    wrong: ["不正確な", "曖昧な", "大雑把な"],
   },
   {
     no: 383,
@@ -3444,7 +3062,6 @@ const wordsDataSet = [
     kana: "ファンダメンタル",
     meaning: "基本的な、必須の",
     synonyms: ["basic", "essential"],
-    wrong: ["派生的な", "二次的な", "些細な"],
   },
   {
     no: 384,
@@ -3453,7 +3070,6 @@ const wordsDataSet = [
     kana: "アーティフィシャル",
     meaning: "人工の、不自然な",
     synonyms: ["synthetic", "man-made"],
-    wrong: ["天然の", "自然の", "生の"],
   },
   {
     no: 385,
@@ -3462,7 +3078,6 @@ const wordsDataSet = [
     kana: "ファーム",
     meaning: "確固たる、堅固な、安定した",
     synonyms: ["solid", "steady"],
-    wrong: ["不安定な", "もろい", "柔らかな"],
   },
   {
     no: 386,
@@ -3471,7 +3086,6 @@ const wordsDataSet = [
     kana: "オーヴァーオール",
     meaning: "総合的な、全体的な",
     synonyms: ["total", "comprehensive"],
-    wrong: ["局所的な", "一部分の", "個別的な"],
   },
   {
     no: 387,
@@ -3480,7 +3094,6 @@ const wordsDataSet = [
     kana: "ルーラル",
     meaning: "田舎の",
     synonyms: ["country", "rustic"],
-    wrong: ["都会の", "都市の", "近代的な"],
   },
   {
     no: 388,
@@ -3489,7 +3102,6 @@ const wordsDataSet = [
     kana: "ミリタリー",
     meaning: "軍の、軍事用の",
     synonyms: ["armed", "martial"],
-    wrong: ["民間の", "平和的な", "商業の"],
   },
   {
     no: 389,
@@ -3498,7 +3110,6 @@ const wordsDataSet = [
     kana: "ニュークリア",
     meaning: "核の、原子力の",
     synonyms: ["atomic", "fission"],
-    wrong: ["生態系の", "自然の", "有機の"],
   },
   {
     no: 390,
@@ -3507,7 +3118,6 @@ const wordsDataSet = [
     kana: "バイオロジカル",
     meaning: "生物学上の",
     synonyms: ["organic", "living"],
-    wrong: ["機械的な", "物理的な", "化学的な"],
   },
   {
     no: 391,
@@ -3516,7 +3126,6 @@ const wordsDataSet = [
     kana: "コンスタント",
     meaning: "絶え間ない、一定の",
     synonyms: ["continuous", "steady"],
-    wrong: ["不規則な", "変動する", "途切れがちな"],
   },
   {
     no: 392,
@@ -3525,7 +3134,6 @@ const wordsDataSet = [
     kana: "シヴィア",
     meaning: "厳しい、猛烈な",
     synonyms: ["harsh", "strict"],
-    wrong: ["穏やかな", "緩やかな", "優しい"],
   },
   {
     no: 393,
@@ -3534,7 +3142,6 @@ const wordsDataSet = [
     kana: "ヴィジュアル",
     meaning: "視覚の、目に見える",
     synonyms: ["optical", "visible"],
-    wrong: ["聴覚の", "触覚の", "見えない"],
   },
   {
     no: 394,
@@ -3543,7 +3150,6 @@ const wordsDataSet = [
     kana: "イノーマス",
     meaning: "莫大な、巨大な",
     synonyms: ["huge", "immense"],
-    wrong: ["微小な", "わずかな", "小さな"],
   },
   {
     no: 395,
@@ -3552,7 +3158,6 @@ const wordsDataSet = [
     kana: "コンヴィニエント",
     meaning: "便利な、都合のいい",
     synonyms: ["handy", "suitable"],
-    wrong: ["不便な", "面倒な", "不都合な"],
   },
   {
     no: 396,
@@ -3561,7 +3166,6 @@ const wordsDataSet = [
     kana: "ドメスティック",
     meaning: "家庭の、国内の、飼いならされた",
     synonyms: ["internal", "tame"],
-    wrong: ["海外の", "野性の", "外国の"],
   },
   {
     no: 397,
@@ -3570,7 +3174,6 @@ const wordsDataSet = [
     kana: "マス",
     meaning: "大規模な、大量の、大衆向けの",
     synonyms: ["bulk", "large-scale"],
-    wrong: ["小規模な", "限定的な", "個別の"],
   },
   {
     no: 398,
@@ -3579,7 +3182,6 @@ const wordsDataSet = [
     kana: "ティピカル",
     meaning: "典型的な、特有の",
     synonyms: ["representative", "characteristic"],
-    wrong: ["異例の", "例外的な", "非典型的な"],
   },
   {
     no: 399,
@@ -3588,7 +3190,6 @@ const wordsDataSet = [
     kana: "オーヴァーシーズ",
     meaning: "海外へ、海外に、海外で",
     synonyms: ["abroad", "internationally"],
-    wrong: ["国内で", "近所で", "足元で"],
   },
   {
     no: 400,
@@ -3597,7 +3198,6 @@ const wordsDataSet = [
     kana: "ネヴァーザレス",
     meaning: "それにもかかわらず",
     synonyms: ["nonetheless", "however"],
-    wrong: ["したがって", "なぜなら", "それゆえ"],
   },
   {
     no: 401,
@@ -3606,7 +3206,6 @@ const wordsDataSet = [
     kana: "デモンストレイト",
     meaning: "を論証・証明する、デモをする",
     synonyms: ["prove", "show"],
-    wrong: ["隠す", "否定する", "偽る"],
   },
   {
     no: 402,
@@ -3615,7 +3214,6 @@ const wordsDataSet = [
     kana: "ビヘイヴ",
     meaning: "振る舞う、作動する",
     synonyms: ["act", "conduct oneself"],
-    wrong: ["暴れる", "停止する", "故障する"],
   },
   {
     no: 403,
@@ -3624,7 +3222,6 @@ const wordsDataSet = [
     kana: "エデュケイト",
     meaning: "を教育する、に教える、養う",
     synonyms: ["teach", "train"],
-    wrong: ["洗脳する", "放置する", "無知にする"],
   },
   {
     no: 404,
@@ -3633,7 +3230,6 @@ const wordsDataSet = [
     kana: "パーチェス",
     meaning: "を購入する",
     synonyms: ["buy", "acquire"],
-    wrong: ["売却する", "手放す", "譲渡する"],
   },
   {
     no: 405,
@@ -3642,7 +3238,6 @@ const wordsDataSet = [
     kana: "レコメンド",
     meaning: "を勧める",
     synonyms: ["suggest", "advise"],
-    wrong: ["禁止する", "非難する", "否定する"],
   },
   {
     no: 406,
@@ -3651,7 +3246,6 @@ const wordsDataSet = [
     kana: "アドミット",
     meaning: "をしぶしぶ認める、入場を認める",
     synonyms: ["confess", "acknowledge"],
-    wrong: ["否認する", "拒絶する", "閉出しする"],
   },
   {
     no: 407,
@@ -3660,7 +3254,6 @@ const wordsDataSet = [
     kana: "ジェネレート",
     meaning: "を生み出す、電気を発生させる",
     synonyms: ["produce", "create"],
-    wrong: ["消滅させる", "消費する", "破壊する"],
   },
   {
     no: 408,
@@ -3669,7 +3262,6 @@ const wordsDataSet = [
     kana: "エクスプロー",
     meaning: "を調査・探究する、探検する",
     synonyms: ["investigate", "search"],
-    wrong: ["見過ごす", "放置する", "回避する"],
   },
   {
     no: 409,
@@ -3678,7 +3270,6 @@ const wordsDataSet = [
     kana: "アメイズ",
     meaning: "をびっくりさせる",
     synonyms: ["astonish", "surprise"],
-    wrong: ["退屈させる", "がっかりさせる", "安心させる"],
   },
   {
     no: 410,
@@ -3687,7 +3278,6 @@ const wordsDataSet = [
     kana: "テア",
     meaning: "を引き裂く、裂ける",
     synonyms: ["rip", "split"],
-    wrong: ["縫い合わせる", "修繕する", "つなぐ"],
   },
   {
     no: 411,
@@ -3696,7 +3286,6 @@ const wordsDataSet = [
     kana: "セトル",
     meaning: "を解決する、移り住む、落ち着かせる",
     synonyms: ["resolve", "colonize"],
-    wrong: ["悪化させる", "動揺させる", "立ち退かせる"],
   },
   {
     no: 412,
@@ -3705,7 +3294,6 @@ const wordsDataSet = [
     kana: "アフォード",
     meaning: "を持つ余裕がある、を与える",
     synonyms: ["spare", "provide"],
-    wrong: ["浪費する", "奪う", "拒絶する"],
   },
   {
     no: 413,
@@ -3714,7 +3302,6 @@ const wordsDataSet = [
     kana: "コンクルード",
     meaning: "と結論づける、締めくくる、締結する",
     synonyms: ["decide", "finish"],
-    wrong: ["始める", "延期する", "引き延ばす"],
   },
   {
     no: 414,
@@ -3723,7 +3310,6 @@ const wordsDataSet = [
     kana: "アドヴァータイズ",
     meaning: "を宣伝する、広告を出す",
     synonyms: ["publicize", "promote"],
-    wrong: ["隠蔽する", "秘密にする", "自粛する"],
   },
   {
     no: 415,
@@ -3732,7 +3318,6 @@ const wordsDataSet = [
     kana: "エンカウンター",
     meaning: "に遭遇する、に(思いがけず)出会う",
     synonyms: ["meet", "face"],
-    wrong: ["回避する", "別れる", "見送る"],
   },
   {
     no: 416,
@@ -3741,7 +3326,6 @@ const wordsDataSet = [
     kana: "リマインド",
     meaning: "に思い出させる",
     synonyms: ["prompt", "recall"],
-    wrong: ["忘れさせる", "消去する", "隠す"],
   },
   {
     no: 417,
@@ -3750,7 +3334,6 @@ const wordsDataSet = [
     kana: "ロケート",
     meaning: "位置する、の位置を探し当てる",
     synonyms: ["find", "position"],
-    wrong: ["見失う", "迷子にする", "撤去する"],
   },
   {
     no: 418,
@@ -3759,7 +3342,6 @@ const wordsDataSet = [
     kana: "エイド",
     meaning: "を援助する、助ける",
     synonyms: ["help", "assist"],
-    wrong: ["妨げる", "攻撃する", "邪魔する"],
   },
   {
     no: 419,
@@ -3768,7 +3350,6 @@ const wordsDataSet = [
     kana: "バイト",
     meaning: "をかむ、かみつく、刺す",
     synonyms: ["chew", "snap"],
-    wrong: ["なでる", "触れる", "飲み込む"],
   },
   {
     no: 420,
@@ -3777,7 +3358,6 @@ const wordsDataSet = [
     kana: "デリバー",
     meaning: "を配達する、演説・講義をする、子を産む",
     synonyms: ["bring", "give"],
-    wrong: ["回収する", "没収する", "隠す"],
   },
   {
     no: 421,
@@ -3786,7 +3366,6 @@ const wordsDataSet = [
     kana: "パーシーヴ",
     meaning: "に気づく、知覚する、理解する",
     synonyms: ["sense", "notice"],
-    wrong: ["見落とす", "誤解する", "無視する"],
   },
   {
     no: 422,
@@ -3795,7 +3374,6 @@ const wordsDataSet = [
     kana: "ディスティングウィッシュ",
     meaning: "を区別する",
     synonyms: ["differentiate", "discern"],
-    wrong: ["混同する", "一緒にする", "見落とす"],
   },
   {
     no: 423,
@@ -3804,7 +3382,6 @@ const wordsDataSet = [
     kana: "インプライ",
     meaning: "を暗に意味する、必然的に伴う",
     synonyms: ["suggest", "indicate"],
-    wrong: ["明言する", "否定する", "除外する"],
   },
   {
     no: 424,
@@ -3813,7 +3390,6 @@ const wordsDataSet = [
     kana: "ハンドル",
     meaning: "を処理する、扱う、論じる",
     synonyms: ["manage", "deal with"],
-    wrong: ["放置する", "放棄する", "混乱させる"],
   },
   {
     no: 425,
@@ -3822,7 +3398,6 @@ const wordsDataSet = [
     kana: "プレイズ",
     meaning: "を賞賛する、賛美する",
     synonyms: ["compliment", "admire"],
-    wrong: ["非難する", "けなす", "叱責する"],
   },
   {
     no: 426,
@@ -3831,7 +3406,6 @@ const wordsDataSet = [
     kana: "アピール",
     meaning: "訴える、抗議する、上訴する",
     synonyms: ["plead", "attract"],
-    wrong: ["無視する", "退ける", "拒絶する"],
   },
   {
     no: 427,
@@ -3840,7 +3414,6 @@ const wordsDataSet = [
     kana: "インシスト",
     meaning: "を強く主張する、要求する",
     synonyms: ["assert", "maintain"],
-    wrong: ["譲歩する", "妥協する", "諦める"],
   },
   {
     no: 428,
@@ -3849,7 +3422,6 @@ const wordsDataSet = [
     kana: "コンピート",
     meaning: "競う、匹敵する",
     synonyms: ["vie", "contest"],
-    wrong: ["協力する", "譲り合う", "調和する"],
   },
   {
     no: 429,
@@ -3858,7 +3430,6 @@ const wordsDataSet = [
     kana: "ランク",
     meaning: "を位置づける、評価する、位置する",
     synonyms: ["grade", "classify"],
-    wrong: ["混ぜる", "散らす", "無視する"],
   },
   {
     no: 430,
@@ -3867,7 +3438,6 @@ const wordsDataSet = [
     kana: "ディナイ",
     meaning: "を否定する、拒む",
     synonyms: ["contradict", "refuse"],
-    wrong: ["認める", "許可する", "受け入れる"],
   },
   {
     no: 431,
@@ -3876,7 +3446,6 @@ const wordsDataSet = [
     kana: "リジェクト",
     meaning: "を拒否する",
     synonyms: ["refuse", "dismiss"],
-    wrong: ["受け入れる", "採用する", "歓迎する"],
   },
   {
     no: 432,
@@ -3885,7 +3454,6 @@ const wordsDataSet = [
     kana: "インテンド",
     meaning: "を意図する",
     synonyms: ["mean", "plan"],
-    wrong: ["偶然行う", "迷う", "放棄する"],
   },
   {
     no: 433,
@@ -3894,7 +3462,6 @@ const wordsDataSet = [
     kana: "エクスポーズ",
     meaning: "をさらす、暴露する、露出する",
     synonyms: ["reveal", "uncover"],
-    wrong: ["隠す", "覆う", "秘密にする"],
   },
   {
     no: 434,
@@ -3903,7 +3470,6 @@ const wordsDataSet = [
     kana: "フェイヴァ",
     meaning: "に賛成する、好む、ひいきする",
     synonyms: ["support", "prefer"],
-    wrong: ["反対する", "嫌う", "差別する"],
   },
   {
     no: 435,
@@ -3912,7 +3478,6 @@ const wordsDataSet = [
     kana: "インスパイア",
     meaning: "を奮起させる、喚起する",
     synonyms: ["motivate", "stimulate"],
-    wrong: ["落胆させる", "意欲を削ぐ", "妨げる"],
   },
   {
     no: 436,
@@ -3921,7 +3486,6 @@ const wordsDataSet = [
     kana: "プロポーズ",
     meaning: "を提案する、もくろむ、結婚を申し込む",
     synonyms: ["suggest", "offer"],
-    wrong: ["反対する", "拒絶する", "取り下げる"],
   },
   {
     no: 437,
@@ -3930,7 +3494,6 @@ const wordsDataSet = [
     kana: "スペル",
     meaning: "をつづる、という語になる",
     synonyms: ["write", "mean"],
-    wrong: ["消去する", "言い間違える", "崩す"],
   },
   {
     no: 438,
@@ -3939,7 +3502,6 @@ const wordsDataSet = [
     kana: "ブリーズ",
     meaning: "呼吸する、を吸う",
     synonyms: ["respire", "inhale"],
-    wrong: ["息を止める", "吐き出す", "窒息する"],
   },
   {
     no: 439,
@@ -3948,7 +3510,6 @@ const wordsDataSet = [
     kana: "リペア",
     meaning: "を修理する、修復する",
     synonyms: ["fix", "mend"],
-    wrong: ["破壊する", "壊す", "分解する"],
   },
   {
     no: 440,
@@ -3957,7 +3518,6 @@ const wordsDataSet = [
     kana: "コンシスト",
     meaning: "から成る、にある",
     synonyms: ["be composed of", "lie in"],
-    wrong: ["欠如する", "除く", "離れる"],
   },
   {
     no: 441,
@@ -3966,7 +3526,6 @@ const wordsDataSet = [
     kana: "コメント",
     meaning: "意見、コメント、批判",
     synonyms: ["remark", "opinion"],
-    wrong: ["沈黙", "称賛", "同意"],
   },
   {
     no: 442,
@@ -3975,7 +3534,6 @@ const wordsDataSet = [
     kana: "インストラクション",
     meaning: "指示、使用書",
     synonyms: ["direction", "guideline"],
-    wrong: ["妨害", "混乱", "結果"],
   },
   {
     no: 443,
@@ -3984,7 +3542,6 @@ const wordsDataSet = [
     kana: "リリジョン",
     meaning: "宗教、信条、信仰(心)",
     synonyms: ["faith", "belief"],
-    wrong: ["科学", "迷信", "哲学"],
   },
   {
     no: 444,
@@ -3993,7 +3550,6 @@ const wordsDataSet = [
     kana: "ネイバーフッド",
     meaning: "地域、近所",
     synonyms: ["vicinity", "locality"],
-    wrong: ["遠隔地", "離島", "外国"],
   },
   {
     no: 445,
@@ -4002,7 +3558,6 @@ const wordsDataSet = [
     kana: "ラボラトリー",
     meaning: "実験室、研究室",
     synonyms: ["lab", "workroom"],
-    wrong: ["野外", "工場", "店舗"],
   },
   {
     no: 446,
@@ -4011,7 +3566,6 @@ const wordsDataSet = [
     kana: "プレゼンス",
     meaning: "存在、出席、面前",
     synonyms: ["existence", "attendance"],
-    wrong: ["不在", "欠席", "失踪"],
   },
   {
     no: 447,
@@ -4020,7 +3574,6 @@ const wordsDataSet = [
     kana: "コンフィデンス",
     meaning: "自信、信頼、秘密",
     synonyms: ["trust", "assurance"],
-    wrong: ["不信", "疑念", "不安"],
   },
   {
     no: 448,
@@ -4029,7 +3582,6 @@ const wordsDataSet = [
     kana: "ハーム",
     meaning: "害、損害",
     synonyms: ["damage", "injury"],
-    wrong: ["利益", "恩恵", "保護"],
   },
   {
     no: 449,
@@ -4038,7 +3590,6 @@ const wordsDataSet = [
     kana: "インストゥルメント",
     meaning: "器具、楽器",
     synonyms: ["tool", "device"],
-    wrong: ["雑音", "障害", "素材"],
   },
   {
     no: 450,
@@ -4047,7 +3598,6 @@ const wordsDataSet = [
     kana: "カテゴリ",
     meaning: "部類、区分、範疇",
     synonyms: ["class", "group"],
-    wrong: ["混合", "全体", "例外"],
   },
   {
     no: 451,
@@ -4056,7 +3606,6 @@ const wordsDataSet = [
     kana: "キャピタル",
     meaning: "資本、首都、大文字",
     synonyms: ["funds", "metropolis"],
-    wrong: ["田舎", "負債", "小文字"],
   },
   {
     no: 452,
@@ -4065,7 +3614,6 @@ const wordsDataSet = [
     kana: "アウトカム",
     meaning: "結果、成果",
     synonyms: ["result", "effect"],
-    wrong: ["原因", "動機", "目的"],
   },
   {
     no: 453,
@@ -4074,7 +3622,6 @@ const wordsDataSet = [
     kana: "ノーション",
     meaning: "概念、観念、見解、意向",
     synonyms: ["idea", "concept"],
-    wrong: ["現実", "事実", "具体例"],
   },
   {
     no: 454,
@@ -4083,7 +3630,6 @@ const wordsDataSet = [
     kana: "リヴュー",
     meaning: "論評、再調査、復習",
     synonyms: ["assessment", "recheck"],
-    wrong: ["予習", "放置", "無視"],
   },
   {
     no: 455,
@@ -4092,7 +3638,6 @@ const wordsDataSet = [
     kana: "トレイト",
     meaning: "特性",
     synonyms: ["characteristic", "feature"],
-    wrong: ["外見", "結果", "環境"],
   },
   {
     no: 456,
@@ -4101,7 +3646,6 @@ const wordsDataSet = [
     kana: "ダイヴァシティ",
     meaning: "多様性、相違点",
     synonyms: ["variety", "difference"],
-    wrong: ["画一性", "類似", "均一"],
   },
   {
     no: 457,
@@ -4110,7 +3654,6 @@ const wordsDataSet = [
     kana: "ビクティム",
     meaning: "犠牲者、被害者",
     synonyms: ["sufferer", "casualty"],
-    wrong: ["加害者", "受益者", "勝者"],
   },
   {
     no: 458,
@@ -4119,7 +3662,6 @@ const wordsDataSet = [
     kana: "オケージョン",
     meaning: "時、行事、機会",
     synonyms: ["time", "opportunity"],
-    wrong: ["日常", "例外", "いつも"],
   },
   {
     no: 459,
@@ -4128,7 +3670,6 @@ const wordsDataSet = [
     kana: "ファシリティ",
     meaning: "施設、設備、機能、才能",
     synonyms: ["installation", "amenity"],
-    wrong: ["無能力", "障害", "不備"],
   },
   {
     no: 460,
@@ -4137,7 +3678,6 @@ const wordsDataSet = [
     kana: "ストック",
     meaning: "在庫品、蓄え、株",
     synonyms: ["supply", "inventory"],
-    wrong: ["品切れ", "負債", "消費"],
   },
   {
     no: 461,
@@ -4146,7 +3686,6 @@ const wordsDataSet = [
     kana: "カンファレンス",
     meaning: "会議、協議",
     synonyms: ["meeting", "convention"],
-    wrong: ["私語", "独演", "沈黙"],
   },
   {
     no: 462,
@@ -4155,7 +3694,6 @@ const wordsDataSet = [
     kana: "ヒューマニティ",
     meaning: "人類、人間性、人情、人文科学",
     synonyms: ["mankind", "human nature"],
-    wrong: ["無機物", "機械", "動物性"],
   },
   {
     no: 463,
@@ -4164,7 +3702,6 @@ const wordsDataSet = [
     kana: "ダイアレクト",
     meaning: "方言",
     synonyms: ["regional speech", "vernacular"],
-    wrong: ["共通語", "標準語", "外国語"],
   },
   {
     no: 464,
@@ -4173,7 +3710,6 @@ const wordsDataSet = [
     kana: "プロポーション",
     meaning: "割合、部分、釣り合い",
     synonyms: ["ratio", "percentage"],
-    wrong: ["全体の偏り", "アンバランス", "混乱"],
   },
   {
     no: 465,
@@ -4182,7 +3718,6 @@ const wordsDataSet = [
     kana: "チップ",
     meaning: "助言、秘訣、チップ、先端",
     synonyms: ["hint", "advice"],
-    wrong: ["核心", "根源", "中心"],
   },
   {
     no: 466,
@@ -4191,7 +3726,6 @@ const wordsDataSet = [
     kana: "ロイヤー",
     meaning: "弁護士",
     synonyms: ["attorney", "counsel"],
-    wrong: ["被告", "検察官", "裁判官"],
   },
   {
     no: 467,
@@ -4200,7 +3734,6 @@ const wordsDataSet = [
     kana: "スタッフ",
     meaning: "物、素材、素質",
     synonyms: ["material", "substance"],
-    wrong: ["虚無", "空虚", "幽霊"],
   },
   {
     no: 468,
@@ -4209,7 +3742,6 @@ const wordsDataSet = [
     kana: "コンフォート",
     meaning: "快適さ、慰め",
     synonyms: ["ease", "consolation"],
-    wrong: ["苦痛", "不快", "絶望"],
   },
   {
     no: 469,
@@ -4218,7 +3750,6 @@ const wordsDataSet = [
     kana: "フィロソフィ",
     meaning: "哲学、原理、人生観",
     synonyms: ["wisdom", "view of life"],
-    wrong: ["迷信", "気まぐれ", "偏見"],
   },
   {
     no: 470,
@@ -4227,7 +3758,6 @@ const wordsDataSet = [
     kana: "ママル",
     meaning: "哺乳動物",
     synonyms: ["creature", "animal"],
-    wrong: ["爬虫類", "鳥類", "両生類"],
   },
   {
     no: 471,
@@ -4236,7 +3766,6 @@ const wordsDataSet = [
     kana: "クワンティティ",
     meaning: "量、分量",
     synonyms: ["amount", "volume"],
-    wrong: ["質", "性質", "程度"],
   },
   {
     no: 472,
@@ -4245,7 +3774,6 @@ const wordsDataSet = [
     kana: "ランドスケープ",
     meaning: "風景、領域、状況",
     synonyms: ["scenery", "view"],
-    wrong: ["室内", "抽象", "無機物"],
   },
   {
     no: 473,
@@ -4254,7 +3782,6 @@ const wordsDataSet = [
     kana: "トライブ",
     meaning: "部族、仲間",
     synonyms: ["clan", "family"],
-    wrong: ["個人", "孤立者", "異邦人"],
   },
   {
     no: 474,
@@ -4263,7 +3790,6 @@ const wordsDataSet = [
     kana: "オーガン",
     meaning: "器官、臓器、組織、オルガン",
     synonyms: ["body part", "instrument"],
-    wrong: ["体表", "体液", "骨格"],
   },
   {
     no: 475,
@@ -4272,7 +3798,6 @@ const wordsDataSet = [
     kana: "トライアル",
     meaning: "試み、試験、裁判、試用期間",
     synonyms: ["test", "experiment"],
-    wrong: ["確証", "本番", "既製品"],
   },
   {
     no: 476,
@@ -4281,7 +3806,6 @@ const wordsDataSet = [
     kana: "ノーム",
     meaning: "規範、標準",
     synonyms: ["standard", "rule"],
-    wrong: ["例外", "異端", "逸脱"],
   },
   {
     no: 477,
@@ -4290,7 +3814,6 @@ const wordsDataSet = [
     kana: "コード",
     meaning: "規範、暗号、法典",
     synonyms: ["rule", "cipher"],
-    wrong: ["雑音", "混沌", "偶然"],
   },
   {
     no: 478,
@@ -4299,7 +3822,6 @@ const wordsDataSet = [
     kana: "サブスタンス",
     meaning: "物質、実体、趣旨",
     synonyms: ["material", "essence"],
-    wrong: ["影", "虚構", "表面"],
   },
   {
     no: 479,
@@ -4308,7 +3830,6 @@ const wordsDataSet = [
     kana: "マルティプル",
     meaning: "多様な、種々雑多な",
     synonyms: ["various", "manifold"],
-    wrong: ["単一の", "一色の", "単純な"],
   },
   {
     no: 480,
@@ -4317,7 +3838,6 @@ const wordsDataSet = [
     kana: "ニューマラス",
     meaning: "非常に数の多い",
     synonyms: ["many", "countless"],
-    wrong: ["わずかな", "数えるほどの", "皆無の"],
   },
   {
     no: 481,
@@ -4326,7 +3846,6 @@ const wordsDataSet = [
     kana: "ナロー",
     meaning: "狭い、細い、限られた",
     synonyms: ["limited", "thin"],
-    wrong: ["広い", "莫大な", "開かれた"],
   },
   {
     no: 482,
@@ -4335,7 +3854,6 @@ const wordsDataSet = [
     kana: "ワイドスプレッド",
     meaning: "広範囲にわたる、広く普及した",
     synonyms: ["extensive", "general"],
-    wrong: ["局所的な", "限定的な", "未熟な"],
   },
   {
     no: 483,
@@ -4344,7 +3862,6 @@ const wordsDataSet = [
     kana: "サフィシェント",
     meaning: "十分な",
     synonyms: ["enough", "adequate"],
-    wrong: ["不十分な", "足りない", "欠乏した"],
   },
   {
     no: 484,
@@ -4353,7 +3870,6 @@ const wordsDataSet = [
     kana: "プロパー",
     meaning: "適切な、正式の、主要な、固有の",
     synonyms: ["appropriate", "correct"],
-    wrong: ["不適切な", "非公式な", "無関係な"],
   },
   {
     no: 485,
@@ -4362,7 +3878,6 @@ const wordsDataSet = [
     kana: "リングィスティック",
     meaning: "言語の、言語学の",
     synonyms: ["verbal", "language"],
-    wrong: ["非言語の", "絵画の", "数理の"],
   },
   {
     no: 486,
@@ -4371,7 +3886,6 @@ const wordsDataSet = [
     kana: "アニュアル",
     meaning: "年1回の、例年の、1年間の",
     synonyms: ["yearly", "periodic"],
-    wrong: ["毎日の", "一回限りの", "突発的な"],
   },
   {
     no: 487,
@@ -4380,7 +3894,6 @@ const wordsDataSet = [
     kana: "コンテンポラリー",
     meaning: "現代の、同時代の",
     synonyms: ["modern", "current"],
-    wrong: ["古代の", "未来の", "先祖代々の"],
   },
   {
     no: 488,
@@ -4389,7 +3902,6 @@ const wordsDataSet = [
     kana: "コントラリー",
     meaning: "反対の",
     synonyms: ["opposite", "conflicting"],
-    wrong: ["同一の", "類似の", "賛成の"],
   },
   {
     no: 489,
@@ -4398,7 +3910,6 @@ const wordsDataSet = [
     kana: "ストリクト",
     meaning: "厳しい、厳格な",
     synonyms: ["severe", "rigorous"],
-    wrong: ["寛大な", "緩い", "自由な"],
   },
   {
     no: 490,
@@ -4407,7 +3918,6 @@ const wordsDataSet = [
     kana: "シヴィル",
     meaning: "市民の、民間の、民事の",
     synonyms: ["civic", "public"],
-    wrong: ["軍事の", "刑事の", "国家の"],
   },
   {
     no: 491,
@@ -4416,7 +3926,6 @@ const wordsDataSet = [
     kana: "オッド",
     meaning: "奇妙な、奇数の",
     synonyms: ["strange", "peculiar"],
-    wrong: ["普通の", "偶数の", "定型の"],
   },
   {
     no: 492,
@@ -4425,7 +3934,6 @@ const wordsDataSet = [
     kana: "アンノウン",
     meaning: "不明の、知られていない、無名の",
     synonyms: ["unidentified", "obscure"],
-    wrong: ["有名な", "既知の", "明白な"],
   },
   {
     no: 493,
@@ -4434,7 +3942,6 @@ const wordsDataSet = [
     kana: "スーペリア",
     meaning: "よりすぐれた",
     synonyms: ["better", "greater"],
-    wrong: ["劣った", "下級の", "粗悪な"],
   },
   {
     no: 494,
@@ -4443,7 +3950,6 @@ const wordsDataSet = [
     kana: "センシティヴ",
     meaning: "敏感な、神経質な、微妙な",
     synonyms: ["delicate", "responsive"],
-    wrong: ["鈍感な", "無神経な", "大胆な"],
   },
   {
     no: 495,
@@ -4452,7 +3958,6 @@ const wordsDataSet = [
     kana: "ヴァイオレント",
     meaning: "激しい、暴力的な",
     synonyms: ["furious", "aggressive"],
-    wrong: ["穏やかな", "平和的な", "優しい"],
   },
   {
     no: 496,
@@ -4461,7 +3966,6 @@ const wordsDataSet = [
     kana: "バーチャル",
     meaning: "仮想の、事実上の",
     synonyms: ["practical", "simulated"],
-    wrong: ["現実の", "実際の", "目に見える"],
   },
   {
     no: 497,
@@ -4470,7 +3974,6 @@ const wordsDataSet = [
     kana: "リガードレス",
     meaning: "かまわない、無頓着な",
     synonyms: ["heedless", "indifferent"],
-    wrong: ["気にする", "神経質な", "配慮する"],
   },
   {
     no: 498,
@@ -4479,7 +3982,6 @@ const wordsDataSet = [
     kana: "イミディエイト",
     meaning: "即座の、当面の、すぐそばの",
     synonyms: ["instant", "prompt"],
-    wrong: ["遠い", "将来の", "遅れた"],
   },
   {
     no: 499,
@@ -4488,7 +3990,6 @@ const wordsDataSet = [
     kana: "クルーシャル",
     meaning: "重要な",
     synonyms: ["vital", "critical"],
-    wrong: ["些細な", "無関係な", "どうでもよい"],
   },
   {
     no: 500,
@@ -4497,7 +3998,6 @@ const wordsDataSet = [
     kana: "サムワット",
     meaning: "いくぶん、多少",
     synonyms: ["slightly", "rather"],
-    wrong: ["まったく", "非常に", "少しも"],
   },
   {
     no: 501,
@@ -4506,7 +4006,6 @@ const wordsDataSet = [
     kana: "インタプリット",
     meaning: "を解釈する、通訳する",
     synonyms: ["explain", "translate"],
-    wrong: ["誤解する", "曲解する", "隠す"],
   },
   {
     no: 502,
@@ -4515,7 +4014,6 @@ const wordsDataSet = [
     kana: "トランスレイト",
     meaning: "を翻訳する、変える",
     synonyms: ["convert", "interpret"],
-    wrong: ["書き間違える", "消去する", "隠す"],
   },
   {
     no: 503,
@@ -4524,7 +4022,6 @@ const wordsDataSet = [
     kana: "コンセントレイト",
     meaning: "を集中する",
     synonyms: ["focus", "center"],
-    wrong: ["散漫にする", "分散させる", "気晴らしする"],
   },
   {
     no: 504,
@@ -4533,7 +4030,6 @@ const wordsDataSet = [
     kana: "リクエスト",
     meaning: "に頼む、を要請する",
     synonyms: ["ask", "demand"],
-    wrong: ["命令する", "拒絶する", "禁止する"],
   },
   {
     no: 505,
@@ -4542,7 +4038,6 @@ const wordsDataSet = [
     kana: "クリティサイズ",
     meaning: "を批判する、批評する",
     synonyms: ["blame", "judge"],
-    wrong: ["称賛する", "褒める", "支持する"],
   },
   {
     no: 506,
@@ -4551,7 +4046,6 @@ const wordsDataSet = [
     kana: "オーヴァーカム",
     meaning: "を克服する",
     synonyms: ["conquer", "surmount"],
-    wrong: ["屈服する", "敗北する", "断念する"],
   },
   {
     no: 507,
@@ -4560,7 +4054,6 @@ const wordsDataSet = [
     kana: "オブテイン",
     meaning: "を得る",
     synonyms: ["acquire", "gain"],
-    wrong: ["失う", "手放す", "譲る"],
   },
   {
     no: 508,
@@ -4569,7 +4062,6 @@ const wordsDataSet = [
     kana: "インフォーム",
     meaning: "に知らせる、情報を提供する",
     synonyms: ["notify", "tell"],
-    wrong: ["隠す", "秘密にする", "騙す"],
   },
   {
     no: 509,
@@ -4578,7 +4070,6 @@ const wordsDataSet = [
     kana: "インシュア",
     meaning: "を確実にする、を守る",
     synonyms: ["make sure", "guarantee"],
-    wrong: ["危うくする", "脅かす", "妨げる"],
   },
   {
     no: 510,
@@ -4587,7 +4078,6 @@ const wordsDataSet = [
     kana: "アナウンス",
     meaning: "を発表・公表する、知らせる",
     synonyms: ["declare", "proclaim"],
-    wrong: ["隠す", "秘匿する", "取り下げる"],
   },
   {
     no: 511,
@@ -4596,7 +4086,6 @@ const wordsDataSet = [
     kana: "グラント",
     meaning: "に与える、を認める",
     synonyms: ["give", "allow"],
-    wrong: ["奪う", "拒絶する", "取り上げる"],
   },
   {
     no: 512,
@@ -4605,7 +4094,6 @@ const wordsDataSet = [
     kana: "フリーズ",
     meaning: "凍る、を凍らせる、凍結する",
     synonyms: ["chill", "solidify"],
-    wrong: ["溶かす", "温める", "沸騰させる"],
   },
   {
     no: 513,
@@ -4614,7 +4102,6 @@ const wordsDataSet = [
     kana: "オポーズ",
     meaning: "に反対する、対抗・対比させる",
     synonyms: ["resist", "fight"],
-    wrong: ["賛成する", "支持する", "従う"],
   },
   {
     no: 514,
@@ -4623,7 +4110,6 @@ const wordsDataSet = [
     kana: "ディファー",
     meaning: "異なる",
     synonyms: ["vary", "disagree"],
-    wrong: ["一致する", "似ている", "同調する"],
   },
   {
     no: 515,
@@ -4632,7 +4118,6 @@ const wordsDataSet = [
     kana: "ヘイト",
     meaning: "をひどく嫌う、を残念に思う",
     synonyms: ["detest", "dislike"],
-    wrong: ["愛する", "好む", "歓迎する"],
   },
   {
     no: 516,
@@ -4641,7 +4126,6 @@ const wordsDataSet = [
     kana: "エンファサイズ",
     meaning: "を強調する、を重視する",
     synonyms: ["stress", "highlight"],
-    wrong: ["軽視する", "省略する", "隠す"],
   },
   {
     no: 517,
@@ -4650,7 +4134,6 @@ const wordsDataSet = [
     kana: "エンプロイ",
     meaning: "を雇う、を使う",
     synonyms: ["hire", "use"],
-    wrong: ["解雇する", "退職させる", "避ける"],
   },
   {
     no: 518,
@@ -4659,7 +4142,6 @@ const wordsDataSet = [
     kana: "クレジット",
     meaning: "功績などを〜に帰する、を信じる",
     synonyms: ["believe", "attribute"],
-    wrong: ["疑う", "否定する", "軽蔑する"],
   },
   {
     no: 519,
@@ -4668,7 +4150,6 @@ const wordsDataSet = [
     kana: "トランスフォーム",
     meaning: "を変える、変わる",
     synonyms: ["change", "alter"],
-    wrong: ["維持する", "固定する", "据え置く"],
   },
   {
     no: 520,
@@ -4677,7 +4158,6 @@ const wordsDataSet = [
     kana: "コンストラクト",
     meaning: "を建設する、を構成する",
     synonyms: ["build", "create"],
-    wrong: ["破壊する", "壊す", "解体する"],
   },
   {
     no: 521,
@@ -4686,7 +4166,6 @@ const wordsDataSet = [
     kana: "アライズ",
     meaning: "生じる",
     synonyms: ["occur", "happen"],
-    wrong: ["消滅する", "終わる", "防ぐ"],
   },
   {
     no: 522,
@@ -4695,7 +4174,6 @@ const wordsDataSet = [
     kana: "ビート",
     meaning: "を打ち負かす、打つ、たたく",
     synonyms: ["defeat", "hit"],
-    wrong: ["敗北する", "なでる", "褒める"],
   },
   {
     no: 523,
@@ -4704,7 +4182,6 @@ const wordsDataSet = [
     kana: "リグレット",
     meaning: "を後悔する",
     synonyms: ["rue", "bemoan"],
-    wrong: ["誇る", "満足する", "歓迎する"],
   },
   {
     no: 524,
@@ -4713,7 +4190,6 @@ const wordsDataSet = [
     kana: "オルター",
     meaning: "を変える、変わる",
     synonyms: ["change", "modify"],
-    wrong: ["固定する", "維持する", "保持する"],
   },
   {
     no: 525,
@@ -4722,7 +4198,6 @@ const wordsDataSet = [
     kana: "アブソーブ",
     meaning: "を吸収する、併合する、夢中にさせる",
     synonyms: ["soak up", "engross"],
-    wrong: ["放出する", "排出する", "弾く"],
   },
   {
     no: 526,
@@ -4731,7 +4206,6 @@ const wordsDataSet = [
     kana: "ディスアポイント",
     meaning: "を失望させる、希望などをくじく",
     synonyms: ["let down", "frustrate"],
-    wrong: ["満足させる", "喜ばせる", "励ます"],
   },
   {
     no: 527,
@@ -4740,7 +4214,6 @@ const wordsDataSet = [
     kana: "キュア",
     meaning: "を治す、取り除く",
     synonyms: ["heal", "treat"],
-    wrong: ["悪化させる", "感染させる", "放置する"],
   },
   {
     no: 528,
@@ -4749,7 +4222,6 @@ const wordsDataSet = [
     kana: "トランスポート",
     meaning: "を輸送する、運ぶ",
     synonyms: ["carry", "ship"],
-    wrong: ["放置する", "固定する", "留置する"],
   },
   {
     no: 529,
@@ -4758,7 +4230,6 @@ const wordsDataSet = [
     kana: "ラッシュ",
     meaning: "急いで行く、性急に行動する、せき立てる",
     synonyms: ["hurry", "dash"],
-    wrong: ["ゆっくり進む", "躊躇する", "滞る"],
   },
   {
     no: 530,
@@ -4767,7 +4238,6 @@ const wordsDataSet = [
     kana: "ハング",
     meaning: "を掛ける、絞首刑にする、垂れ下がる",
     synonyms: ["suspend", "drape"],
-    wrong: ["立てる", "外す", "片付ける"],
   },
   {
     no: 531,
@@ -4776,7 +4246,6 @@ const wordsDataSet = [
     kana: "ブレイム",
     meaning: "を責める、責任を負わせる",
     synonyms: ["accuse", "condemn"],
-    wrong: ["褒める", "讃える", "許す"],
   },
   {
     no: 532,
@@ -4785,7 +4254,6 @@ const wordsDataSet = [
     kana: "バン",
     meaning: "を法的に禁止する、締め出す",
     synonyms: ["prohibit", "forbid"],
-    wrong: ["許可する", "奨励する", "認可する"],
   },
   {
     no: 533,
@@ -4794,7 +4262,6 @@ const wordsDataSet = [
     kana: "ファシネイト",
     meaning: "を魅了する",
     synonyms: ["charm", "captivate"],
-    wrong: ["退屈させる", "嫌悪させる", "落胆させる"],
   },
   {
     no: 534,
@@ -4803,7 +4270,6 @@ const wordsDataSet = [
     kana: "リカヴァー",
     meaning: "回復する、を取り戻す",
     synonyms: ["heal", "regain"],
-    wrong: ["悪化する", "失う", "手放す"],
   },
   {
     no: 535,
@@ -4812,7 +4278,6 @@ const wordsDataSet = [
     kana: "セレブレイト",
     meaning: "を祝う、挙行する",
     synonyms: ["observe", "honor"],
-    wrong: ["悼む", "悲しむ", "無視する"],
   },
   {
     no: 536,
@@ -4821,7 +4286,6 @@ const wordsDataSet = [
     kana: "マニュファクチャー",
     meaning: "を製造する、でっち上げる",
     synonyms: ["produce", "make"],
-    wrong: ["破壊する", "消費する", "分解する"],
   },
   {
     no: 537,
@@ -4830,7 +4294,6 @@ const wordsDataSet = [
     kana: "インタラクト",
     meaning: "影響し合う、相互に作用する",
     synonyms: ["act together", "interplay"],
-    wrong: ["孤立する", "無関係でいる", "対立する"],
   },
   {
     no: 538,
@@ -4839,7 +4302,6 @@ const wordsDataSet = [
     kana: "アレンジ",
     meaning: "の段取りをつける、手配する、配置する",
     synonyms: ["organize", "plan"],
-    wrong: ["混乱させる", "散らかす", "放置する"],
   },
   {
     no: 539,
@@ -4848,7 +4310,6 @@ const wordsDataSet = [
     kana: "アジャスト",
     meaning: "を調整する、適合させる、順応する",
     synonyms: ["adapt", "modify"],
-    wrong: ["狂わせる", "乱す", "固定する"],
   },
   {
     no: 540,
@@ -4857,7 +4318,6 @@ const wordsDataSet = [
     kana: "コンファーム",
     meaning: "を確認する、裏づける",
     synonyms: ["verify", "prove"],
-    wrong: ["否定する", "疑う", "覆す"],
   },
   {
     no: 541,
@@ -4866,7 +4326,6 @@ const wordsDataSet = [
     kana: "インサイト",
     meaning: "見識、理解(力)、洞察力",
     synonyms: ["perception", "understanding"],
-    wrong: ["無知", "偏見", "誤解"],
   },
   {
     no: 542,
@@ -4875,7 +4334,6 @@ const wordsDataSet = [
     kana: "イノヴェーション",
     meaning: "革新、新機軸",
     synonyms: ["revolution", "breakthrough"],
-    wrong: ["停滞", "保守", "旧式"],
   },
   {
     no: 543,
@@ -4884,7 +4342,6 @@ const wordsDataSet = [
     kana: "バジェット",
     meaning: "予算、経費",
     synonyms: ["financial plan", "funds"],
-    wrong: ["赤字", "浪費", "無計画"],
   },
   {
     no: 544,
@@ -4893,7 +4350,6 @@ const wordsDataSet = [
     kana: "フィー",
     meaning: "料金、謝礼",
     synonyms: ["charge", "payment"],
-    wrong: ["無料", "罰金", "給与"],
   },
   {
     no: 545,
@@ -4902,7 +4358,6 @@ const wordsDataSet = [
     kana: "エクスペンス",
     meaning: "経費、費用、犠牲",
     synonyms: ["cost", "expenditure"],
-    wrong: ["収入", "利益", "貯蓄"],
   },
   {
     no: 546,
@@ -4911,7 +4366,6 @@ const wordsDataSet = [
     kana: "デット",
     meaning: "借金、負債、恩義",
     synonyms: ["liability", "loan"],
-    wrong: ["資産", "貯金", "黒字"],
   },
   {
     no: 547,
@@ -4920,7 +4374,6 @@ const wordsDataSet = [
     kana: "ローン",
     meaning: "貸付金、融資、貸すこと",
     synonyms: ["advance", "credit"],
-    wrong: ["借金", "返済", "寄付"],
   },
   {
     no: 548,
@@ -4929,7 +4382,6 @@ const wordsDataSet = [
     kana: "デューティ",
     meaning: "義務、職務、関税",
     synonyms: ["obligation", "responsibility"],
-    wrong: ["権利", "特権", "自由"],
   },
   {
     no: 549,
@@ -4938,7 +4390,6 @@ const wordsDataSet = [
     kana: "アラーム",
     meaning: "不安、恐れ、警報装置",
     synonyms: ["fear", "warning"],
-    wrong: ["安心", "平穏", "安全"],
   },
   {
     no: 550,
@@ -4947,7 +4398,6 @@ const wordsDataSet = [
     kana: "エマージェンシー",
     meaning: "緊急(事態)",
     synonyms: ["crisis", "urgency"],
-    wrong: ["日常", "平時", "安全"],
   },
   {
     no: 551,
@@ -4956,7 +4406,6 @@ const wordsDataSet = [
     kana: "デモクラシー",
     meaning: "民主主義、民主政治、民主国家",
     synonyms: ["self-government", "republic"],
-    wrong: ["独裁", "専制", "君主制"],
   },
   {
     no: 552,
@@ -4965,7 +4414,6 @@ const wordsDataSet = [
     kana: "ミニスター",
     meaning: "大臣、聖職者",
     synonyms: ["cabinet member", "priest"],
-    wrong: ["市民", "平民", "部下"],
   },
   {
     no: 553,
@@ -4974,7 +4422,6 @@ const wordsDataSet = [
     kana: "フェロー",
     meaning: "仲間、同僚、同級生、男",
     synonyms: ["companion", "associate"],
-    wrong: ["他人", "敵対者", "よそ者"],
   },
   {
     no: 554,
@@ -4983,7 +4430,6 @@ const wordsDataSet = [
     kana: "キャンディデイト",
     meaning: "候補(者)、志願者",
     synonyms: ["applicant", "nominee"],
-    wrong: ["当選者", "傍観者", "脱落者"],
   },
   {
     no: 555,
@@ -4992,7 +4438,6 @@ const wordsDataSet = [
     kana: "コーポレーション",
     meaning: "(大)企業、法人",
     synonyms: ["company", "enterprise"],
-    wrong: ["個人事業", "ボランティア", "非営利団体"],
   },
   {
     no: 556,
@@ -5001,7 +4446,6 @@ const wordsDataSet = [
     kana: "ステレオタイプ",
     meaning: "固定観念、決まり文句",
     synonyms: ["cliché", "conventional idea"],
-    wrong: ["独創性", "多様性", "革新"],
   },
   {
     no: 557,
@@ -5010,7 +4454,6 @@ const wordsDataSet = [
     kana: "ルート",
     meaning: "道(筋)、路線、ルート、手段",
     synonyms: ["path", "way"],
-    wrong: ["目的地", "出発点", "行き止まり"],
   },
   {
     no: 558,
@@ -5019,7 +4462,6 @@ const wordsDataSet = [
     kana: "ディスオーダー",
     meaning: "障害、心身の不調、混乱",
     synonyms: ["malady", "confusion"],
-    wrong: ["秩序", "健康", "安定"],
   },
   {
     no: 559,
@@ -5028,7 +4470,6 @@ const wordsDataSet = [
     kana: "ディプレッション",
     meaning: "憂うつ、うつ病、不況、低気圧",
     synonyms: ["melancholy", "recession"],
-    wrong: ["好景気", "高揚", "高気圧"],
   },
   {
     no: 560,
@@ -5037,7 +4478,6 @@ const wordsDataSet = [
     kana: "ウェポン",
     meaning: "兵器、武器",
     synonyms: ["arms", "armament"],
-    wrong: ["防具", "盾", "道具"],
   },
   {
     no: 561,
@@ -5046,7 +4486,6 @@ const wordsDataSet = [
     kana: "イミグレイション",
     meaning: "移民、移住、入国管理",
     synonyms: ["migration", "inflow"],
-    wrong: ["出国", "鎖国", "追放"],
   },
   {
     no: 562,
@@ -5055,7 +4494,6 @@ const wordsDataSet = [
     kana: "バリア",
     meaning: "障壁、防壁",
     synonyms: ["obstacle", "hurdle"],
-    wrong: ["通路", "橋", "開放"],
   },
   {
     no: 563,
@@ -5064,7 +4502,6 @@ const wordsDataSet = [
     kana: "ディスアドヴァンテージ",
     meaning: "不利(な点)、障害、損失",
     synonyms: ["drawback", "handicap"],
-    wrong: ["利点", "有利", "優勢"],
   },
   {
     no: 564,
@@ -5073,7 +4510,6 @@ const wordsDataSet = [
     kana: "ムード",
     meaning: "気分、機嫌、雰囲気",
     synonyms: ["humor", "atmosphere"],
-    wrong: ["事実", "実体", "論理"],
   },
   {
     no: 565,
@@ -5082,7 +4518,6 @@ const wordsDataSet = [
     kana: "モーション",
     meaning: "動き、動作、運動、動議",
     synonyms: ["movement", "gesture"],
-    wrong: ["静止", "固定", "停止"],
   },
   {
     no: 566,
@@ -5091,7 +4526,6 @@ const wordsDataSet = [
     kana: "ルーティン",
     meaning: "決まり切った仕事、いつもの手順",
     synonyms: ["habit", "procedure"],
-    wrong: ["例外", "突発", "変化"],
   },
   {
     no: 567,
@@ -5100,7 +4534,6 @@ const wordsDataSet = [
     kana: "ディシプリン",
     meaning: "規律、しつけ、訓練、学問分野",
     synonyms: ["order", "training"],
-    wrong: ["放縦", "混乱", "無秩序"],
   },
   {
     no: 568,
@@ -5109,7 +4542,6 @@ const wordsDataSet = [
     kana: "ミス",
     meaning: "作り話、神話",
     synonyms: ["legend", "fable"],
-    wrong: ["事実", "歴史", "真実"],
   },
   {
     no: 569,
@@ -5118,7 +4550,6 @@ const wordsDataSet = [
     kana: "ハイポシシス",
     meaning: "仮説、憶測",
     synonyms: ["theory", "supposition"],
-    wrong: ["証明", "定説", "真理"],
   },
   {
     no: 570,
@@ -5127,7 +4558,6 @@ const wordsDataSet = [
     kana: "フィジシャン",
     meaning: "医師、内科医",
     synonyms: ["doctor", "medic"],
-    wrong: ["患者", "薬剤師", "看護師"],
   },
   {
     no: 571,
@@ -5136,7 +4566,6 @@ const wordsDataSet = [
     kana: "クライアント",
     meaning: "顧客、依頼人",
     synonyms: ["customer", "patron"],
-    wrong: ["提供者", "主人", "販売者"],
   },
   {
     no: 572,
@@ -5145,7 +4574,6 @@ const wordsDataSet = [
     kana: "コロニー",
     meaning: "植民地、集団居住地、コロニー",
     synonyms: ["settlement", "community"],
-    wrong: ["本国", "独立国", "孤立地"],
   },
   {
     no: 573,
@@ -5154,7 +4582,6 @@ const wordsDataSet = [
     kana: "スタティスティクス",
     meaning: "統計、統計学",
     synonyms: ["data", "figures"],
-    wrong: ["推論", "憶測", "直感"],
   },
   {
     no: 574,
@@ -5163,7 +4590,6 @@ const wordsDataSet = [
     kana: "グレイン",
     meaning: "穀物、粒、きめ",
     synonyms: ["corn", "cereal"],
-    wrong: ["液体", "粉末", "塊"],
   },
   {
     no: 575,
@@ -5172,7 +4598,6 @@ const wordsDataSet = [
     kana: "イングレディエント",
     meaning: "材料、成分、要因",
     synonyms: ["component", "element"],
-    wrong: ["完成品", "結果", "全体"],
   },
   {
     no: 576,
@@ -5181,7 +4606,6 @@ const wordsDataSet = [
     kana: "トレジャー",
     meaning: "宝物、財宝、財産",
     synonyms: ["valuable", "riches"],
-    wrong: ["ゴミ", "ガラクタ", "廃棄物"],
   },
   {
     no: 577,
@@ -5190,7 +4614,6 @@ const wordsDataSet = [
     kana: "コントラクト",
     meaning: "契約(書)、協定",
     synonyms: ["agreement", "pact"],
-    wrong: ["破棄", "口約束", "不和"],
   },
   {
     no: 578,
@@ -5199,7 +4622,6 @@ const wordsDataSet = [
     kana: "ウェルフェア",
     meaning: "福祉、幸福",
     synonyms: ["well-being", "benefit"],
-    wrong: ["不幸", "災難", "不遇"],
   },
   {
     no: 579,
@@ -5208,7 +4630,6 @@ const wordsDataSet = [
     kana: "プライム",
     meaning: "主要な、最も重要な、最適な、極上の",
     synonyms: ["main", "primary"],
-    wrong: ["次善の", "些細な", "劣った"],
   },
   {
     no: 580,
@@ -5217,7 +4638,6 @@ const wordsDataSet = [
     kana: "キュリアス",
     meaning: "好奇心の強い、奇妙な",
     synonyms: ["inquisitive", "strange"],
-    wrong: ["無関心な", "普通の", "ありふれた"],
   },
   {
     no: 581,
@@ -5226,7 +4646,6 @@ const wordsDataSet = [
     kana: "ドラマチック",
     meaning: "劇的な、演劇の",
     synonyms: ["thrilling", "striking"],
-    wrong: ["退屈な", "地味な", "平凡な"],
   },
   {
     no: 582,
@@ -5235,7 +4654,6 @@ const wordsDataSet = [
     kana: "ディスティンクト",
     meaning: "明らかに異なる、明瞭な",
     synonyms: ["clear", "different"],
-    wrong: ["類似した", "曖昧な", "不明瞭な"],
   },
   {
     no: 583,
@@ -5244,7 +4662,6 @@ const wordsDataSet = [
     kana: "アンクシャス",
     meaning: "心配して、切望して",
     synonyms: ["worried", "eager"],
-    wrong: ["安心した", "無関心な", "冷淡な"],
   },
   {
     no: 584,
@@ -5253,7 +4670,6 @@ const wordsDataSet = [
     kana: "ヴァイタル",
     meaning: "必要不可欠な、活気のある、生命にかかわる",
     synonyms: ["essential", "crucial"],
-    wrong: ["不要な", "死活に関わらない", "無気力な"],
   },
   {
     no: 585,
@@ -5262,7 +4678,6 @@ const wordsDataSet = [
     kana: "コンヴェンショナル",
     meaning: "従来の、月並みな",
     synonyms: ["traditional", "customary"],
-    wrong: ["革新的な", "斬新な", "独特な"],
   },
   {
     no: 586,
@@ -5271,7 +4686,6 @@ const wordsDataSet = [
     kana: "アブストラクト",
     meaning: "抽象的な",
     synonyms: ["theoretical", "conceptual"],
-    wrong: ["具体的な", "実体の", "有形の"],
   },
   {
     no: 587,
@@ -5280,7 +4694,6 @@ const wordsDataSet = [
     kana: "マイナー",
     meaning: "重要でない、小さい",
     synonyms: ["unimportant", "small"],
-    wrong: ["主要な", "重大な", "大きな"],
   },
   {
     no: 588,
@@ -5289,7 +4702,6 @@ const wordsDataSet = [
     kana: "エクストラオーディナリー",
     meaning: "並はずれた、異常な、驚くべき",
     synonyms: ["remarkable", "unusual"],
-    wrong: ["普通の", "平凡な", "ありふれた"],
   },
   {
     no: 589,
@@ -5298,7 +4710,6 @@ const wordsDataSet = [
     kana: "ステイブル",
     meaning: "安定した、動じない",
     synonyms: ["steady", "secure"],
-    wrong: ["不安定な", "ぐらつく", "変動する"],
   },
   {
     no: 590,
@@ -5307,7 +4718,6 @@ const wordsDataSet = [
     kana: "フレキシブル",
     meaning: "融通の利く、柔軟な",
     synonyms: ["adaptable", "pliant"],
-    wrong: ["頑固な", "硬直した", "固定された"],
   },
   {
     no: 591,
@@ -5316,7 +4726,6 @@ const wordsDataSet = [
     kana: "ブリーフ",
     meaning: "簡潔な、短い",
     synonyms: ["short", "concise"],
-    wrong: ["長い", "冗長な", "詳細な"],
   },
   {
     no: 592,
@@ -5325,7 +4734,6 @@ const wordsDataSet = [
     kana: "アグレッシヴ",
     meaning: "攻撃的な、意欲的な",
     synonyms: ["hostile", "ambitious"],
-    wrong: ["消極的な", "穏やかな", "受動的な"],
   },
   {
     no: 593,
@@ -5334,7 +4742,6 @@ const wordsDataSet = [
     kana: "ヴィジブル",
     meaning: "(目に)見える、明白な",
     synonyms: ["apparent", "noticeable"],
-    wrong: ["見えない", "隠された", "不明瞭な"],
   },
   {
     no: 594,
@@ -5343,7 +4750,6 @@ const wordsDataSet = [
     kana: "アンエクスペクテッド",
     meaning: "思いがけない、不意の",
     synonyms: ["unforeseen", "surprising"],
-    wrong: ["予想通りの", "お決まりの", "当然の"],
   },
   {
     no: 595,
@@ -5352,7 +4758,6 @@ const wordsDataSet = [
     kana: "エスニック",
     meaning: "民族の、人種の、民族特有の",
     synonyms: ["racial", "cultural"],
-    wrong: ["国家の", "個人の", "人類全体の"],
   },
   {
     no: 596,
@@ -5361,7 +4766,6 @@ const wordsDataSet = [
     kana: "エイリアン",
     meaning: "異質の、外国の、宇宙人の",
     synonyms: ["foreign", "strange"],
-    wrong: ["地元の", "おなじみの", "固有の"],
   },
   {
     no: 597,
@@ -5370,7 +4774,6 @@ const wordsDataSet = [
     kana: "イニシャル",
     meaning: "初めの",
     synonyms: ["first", "beginning"],
-    wrong: ["最後の", "終わりの", "中間の"],
   },
   {
     no: 598,
@@ -5379,7 +4782,6 @@ const wordsDataSet = [
     kana: "エグザクト",
     meaning: "正確な、まさにその",
     synonyms: ["precise", "accurate"],
-    wrong: ["不正確な", "おおまかな", "曖昧な"],
   },
   {
     no: 599,
@@ -5388,7 +4790,6 @@ const wordsDataSet = [
     kana: "プリサイス",
     meaning: "正確な、精密な、まさにその",
     synonyms: ["exact", "accurate"],
-    wrong: ["大雑把な", "大体の", "不正確な"],
   },
   {
     no: 600,
@@ -5397,7 +4798,6 @@ const wordsDataSet = [
     kana: "ラター",
     meaning: "後者の、後半の",
     synonyms: ["second", "following"],
-    wrong: ["前者の", "前半の", "最初の"],
   },
   {
     no: 601,
@@ -5406,7 +4806,6 @@ const wordsDataSet = [
     kana: "コミット",
     meaning: "献身する、罪を犯す、を投入する",
     synonyms: ["devote", "perpetrate"],
-    wrong: ["回避する", "逃避する", "放棄する"],
   },
   {
     no: 602,
@@ -5415,7 +4814,6 @@ const wordsDataSet = [
     kana: "スティミュレート",
     meaning: "を刺激する",
     synonyms: ["encourage", "provoke"],
-    wrong: ["抑制する", "鎮静する", "鈍らせる"],
   },
   {
     no: 603,
@@ -5424,7 +4822,6 @@ const wordsDataSet = [
     kana: "エンハンス",
     meaning: "を高める、増す",
     synonyms: ["improve", "boost"],
-    wrong: ["低下させる", "減らす", "損なう"],
   },
   {
     no: 604,
@@ -5433,7 +4830,6 @@ const wordsDataSet = [
     kana: "パースュー",
     meaning: "を追求する、に従事する",
     synonyms: ["chase", "follow"],
-    wrong: ["逃げる", "放棄する", "避ける"],
   },
   {
     no: 605,
@@ -5442,7 +4838,6 @@ const wordsDataSet = [
     kana: "リアクト",
     meaning: "反応する、化学反応を起こす",
     synonyms: ["respond", "act back"],
-    wrong: ["無視する", "沈黙する", "無反応でいる"],
   },
   {
     no: 606,
@@ -5451,7 +4846,6 @@ const wordsDataSet = [
     kana: "ディサグリー",
     meaning: "不賛成である、意見が食い違う",
     synonyms: ["differ", "object"],
-    wrong: ["同意する", "賛成する", "一致する"],
   },
   {
     no: 607,
@@ -5460,7 +4854,6 @@ const wordsDataSet = [
     kana: "ステア",
     meaning: "じっと見る、見つめる",
     synonyms: ["gaze", "look fixedly"],
-    wrong: ["ちらっと見る", "見過ごす", "目を背ける"],
   },
   {
     no: 608,
@@ -5469,7 +4862,6 @@ const wordsDataSet = [
     kana: "アバンドン",
     meaning: "を捨てる、放棄する、断念する",
     synonyms: ["desert", "give up"],
-    wrong: ["保持する", "継続する", "守る"],
   },
   {
     no: 609,
@@ -5478,7 +4870,6 @@ const wordsDataSet = [
     kana: "クイット",
     meaning: "をやめる、その場を去る",
     synonyms: ["stop", "leave"],
-    wrong: ["続ける", "始める", "留まる"],
   },
   {
     no: 610,
@@ -5487,7 +4878,6 @@ const wordsDataSet = [
     kana: "キャプチャー",
     meaning: "をとらえる、とりこにする",
     synonyms: ["seize", "catch"],
-    wrong: ["解放する", "逃がす", "見逃す"],
   },
   {
     no: 611,
@@ -5496,7 +4886,6 @@ const wordsDataSet = [
     kana: "トランスファー",
     meaning: "を移す、伝える、移る、乗り換える",
     synonyms: ["move", "shift"],
-    wrong: ["固定する", "据え置く", "留まる"],
   },
   {
     no: 612,
@@ -5505,7 +4894,6 @@ const wordsDataSet = [
     kana: "ボザー",
     meaning: "を悩ます、気にかける",
     synonyms: ["annoy", "worry"],
-    wrong: ["安心させる", "喜ばせる", "無視する"],
   },
   {
     no: 613,
@@ -5514,7 +4902,6 @@ const wordsDataSet = [
     kana: "パースウェイド",
     meaning: "を説得する、に確信させる",
     synonyms: ["convince", "urge"],
-    wrong: ["惑わせる", "諦めさせる", "思いとどまらせる"],
   },
   {
     no: 614,
@@ -5523,7 +4910,6 @@ const wordsDataSet = [
     kana: "レント",
     meaning: "を賃借りする、賃貸しする",
     synonyms: ["lease", "hire"],
-    wrong: ["購入する", "所有する", "寄付する"],
   },
   {
     no: 615,
@@ -5532,7 +4918,6 @@ const wordsDataSet = [
     kana: "ブリード",
     meaning: "を繁殖させる、育てる、繁殖する",
     synonyms: ["raise", "reproduce"],
-    wrong: ["駆除する", "絶滅させる", "破壊する"],
   },
   {
     no: 616,
@@ -5541,7 +4926,6 @@ const wordsDataSet = [
     kana: "インヴェスト",
     meaning: "を投資する、に与える",
     synonyms: ["spend", "fund"],
-    wrong: ["回収する", "浪費する", "没収する"],
   },
   {
     no: 617,
@@ -5550,7 +4934,6 @@ const wordsDataSet = [
     kana: "リザーヴ",
     meaning: "を予約する、取っておく、判断を保留する",
     synonyms: ["book", "keep"],
-    wrong: ["放出する", "使い果たす", "破棄する"],
   },
   {
     no: 618,
@@ -5559,7 +4942,6 @@ const wordsDataSet = [
     kana: "トレース",
     meaning: "をたどる、捜し出す",
     synonyms: ["track", "follow"],
-    wrong: ["見失う", "消去する", "隠す"],
   },
   {
     no: 619,
@@ -5568,7 +4950,6 @@ const wordsDataSet = [
     kana: "イラストレイト",
     meaning: "を説明する、に挿絵を入れる",
     synonyms: ["explain", "demonstrate"],
-    wrong: ["隠す", "曖昧にする", "省略する"],
   },
   {
     no: 620,
@@ -5577,7 +4958,6 @@ const wordsDataSet = [
     kana: "アドヴァイズ",
     meaning: "に忠告・助言する",
     synonyms: ["recommend", "counsel"],
-    wrong: ["唆す", "騙す", "放置する"],
   },
   {
     no: 621,
@@ -5586,7 +4966,6 @@ const wordsDataSet = [
     kana: "コンヴェイ",
     meaning: "を伝える、運ぶ、運搬する",
     synonyms: ["transport", "communicate"],
-    wrong: ["隠す", "遮断する", "留める"],
   },
   {
     no: 622,
@@ -5595,7 +4974,6 @@ const wordsDataSet = [
     kana: "アタッチ",
     meaning: "を取り付ける、を付与する",
     synonyms: ["fix", "connect"],
-    wrong: ["切り離す", "取り外す", "外す"],
   },
   {
     no: 623,
@@ -5604,7 +4982,6 @@ const wordsDataSet = [
     kana: "ストレッチ",
     meaning: "を伸ばす、広げる、伸びる、及ぶ",
     synonyms: ["extend", "lengthen"],
-    wrong: ["縮める", "丸める", "凝縮する"],
   },
   {
     no: 624,
@@ -5613,7 +4990,6 @@ const wordsDataSet = [
     kana: "パズル",
     meaning: "を当惑させる",
     synonyms: ["perplex", "baffle"],
-    wrong: ["明快にする", "納得させる", "解明する"],
   },
   {
     no: 625,
@@ -5622,7 +4998,6 @@ const wordsDataSet = [
     kana: "ディスターブ",
     meaning: "をかき乱す、妨害する、動揺させる",
     synonyms: ["interrupt", "trouble"],
-    wrong: ["落ち着かせる", "助ける", "促進する"],
   },
   {
     no: 626,
@@ -5631,7 +5006,6 @@ const wordsDataSet = [
     kana: "クラッシュ",
     meaning: "衝突する、墜落する、ぶつけて壊す",
     synonyms: ["collide", "smash"],
-    wrong: ["避ける", "回避する", "着陸する"],
   },
   {
     no: 627,
@@ -5640,7 +5014,6 @@ const wordsDataSet = [
     kana: "コープ",
     meaning: "うまく処理する",
     synonyms: ["deal with", "manage"],
-    wrong: ["屈する", "逃避する", "失敗する"],
   },
   {
     no: 628,
@@ -5649,7 +5022,6 @@ const wordsDataSet = [
     kana: "パーミット",
     meaning: "を許可する",
     synonyms: ["allow", "let"],
-    wrong: ["禁止する", "妨げる", "拒絶する"],
   },
   {
     no: 629,
@@ -5658,7 +5030,6 @@ const wordsDataSet = [
     kana: "インプレス",
     meaning: "を感動させる、に印象を与える",
     synonyms: ["strike", "affect"],
-    wrong: ["失望させる", "退屈させる", "忘却させる"],
   },
   {
     no: 630,
@@ -5667,7 +5038,6 @@ const wordsDataSet = [
     kana: "サスペクト",
     meaning: "ではないかと思う、を疑う",
     synonyms: ["doubt", "surmise"],
-    wrong: ["確信する", "信頼する", "承認する"],
   },
   {
     no: 631,
@@ -5676,7 +5046,6 @@ const wordsDataSet = [
     kana: "アップセット",
     meaning: "を動揺させる、をだめにする",
     synonyms: ["disturb", "overturn"],
-    wrong: ["安心させる", "整える", "立て直す"],
   },
   {
     no: 632,
@@ -5685,7 +5054,6 @@ const wordsDataSet = [
     kana: "フライトン",
     meaning: "を怖がらせる、を脅す",
     synonyms: ["scare", "terrify"],
-    wrong: ["安心させる", "勇気づける", "喜ばせる"],
   },
   {
     no: 633,
@@ -5694,7 +5062,6 @@ const wordsDataSet = [
     kana: "インポート",
     meaning: "を輸入する",
     synonyms: ["bring in", "buy in"],
-    wrong: ["輸出する", "送り出す", "排除する"],
   },
   {
     no: 634,
@@ -5703,7 +5070,6 @@ const wordsDataSet = [
     kana: "エクスポート",
     meaning: "を輸出する",
     synonyms: ["send abroad", "sell abroad"],
-    wrong: ["輸入する", "国内に留める", "買い取る"],
   },
   {
     no: 635,
@@ -5712,7 +5078,6 @@ const wordsDataSet = [
     kana: "インヴェスティゲイト",
     meaning: "を調査する、究明する",
     synonyms: ["examine", "explore"],
-    wrong: ["見過ごす", "放置する", "隠蔽する"],
   },
   {
     no: 636,
@@ -5721,7 +5086,6 @@ const wordsDataSet = [
     kana: "モニター",
     meaning: "を監視する、傍受する",
     synonyms: ["observe", "track"],
-    wrong: ["無視する", "放置する", "見落とす"],
   },
   {
     no: 637,
@@ -5730,7 +5094,6 @@ const wordsDataSet = [
     kana: "カルキュレート",
     meaning: "を計算する、予測する",
     synonyms: ["compute", "estimate"],
-    wrong: ["推測する", "勘に頼る", "適当にする"],
   },
   {
     no: 638,
@@ -5739,7 +5102,6 @@ const wordsDataSet = [
     kana: "エリミネイト",
     meaning: "を取り除く",
     synonyms: ["remove", "get rid of"],
-    wrong: ["導入する", "温存する", "追加する"],
   },
   {
     no: 639,
@@ -5748,7 +5110,6 @@ const wordsDataSet = [
     kana: "イーズ",
     meaning: "を軽減する、和らぐ、緩む",
     synonyms: ["relieve", "alleviate"],
-    wrong: ["悪化させる", "強める", "緊張させる"],
   },
   {
     no: 640,
@@ -5757,7 +5118,6 @@ const wordsDataSet = [
     kana: "ローンチ",
     meaning: "を開始する、売り出す、発射する",
     synonyms: ["start", "initiate"],
-    wrong: ["中止する", "廃止する", "終了する"],
   },
   {
     no: 641,
@@ -5766,7 +5126,6 @@ const wordsDataSet = [
     kana: "シーケンス",
     meaning: "連続、一連のもの",
     synonyms: ["succession", "series"],
-    wrong: ["散漫", "単発", "無秩序"],
   },
   {
     no: 642,
@@ -5775,7 +5134,6 @@ const wordsDataSet = [
     kana: "セラピー",
     meaning: "療法、心理療法",
     synonyms: ["treatment", "remedy"],
-    wrong: ["病気", "感染", "悪化"],
   },
   {
     no: 643,
@@ -5784,7 +5142,6 @@ const wordsDataSet = [
     kana: "シンプトム",
     meaning: "症状、兆候",
     synonyms: ["sign", "indication"],
-    wrong: ["原因", "完治", "健康"],
   },
   {
     no: 644,
@@ -5793,7 +5150,6 @@ const wordsDataSet = [
     kana: "インシデント",
     meaning: "出来事、事件、紛争",
     synonyms: ["event", "occurrence"],
-    wrong: ["平穏", "無風", "日常"],
   },
   {
     no: 645,
@@ -5802,7 +5158,6 @@ const wordsDataSet = [
     kana: "ウィットネス",
     meaning: "目撃者、証人、証拠、証言",
     synonyms: ["observer", "testimony"],
-    wrong: ["当事者", "加害者", "傍観者"],
   },
   {
     no: 646,
@@ -5811,7 +5166,6 @@ const wordsDataSet = [
     kana: "サム",
     meaning: "金額、合計、要点",
     synonyms: ["total", "amount"],
-    wrong: ["一部", "端数", "残余"],
   },
   {
     no: 647,
@@ -5820,7 +5174,6 @@ const wordsDataSet = [
     kana: "バーデン",
     meaning: "負担、重い義務、積み荷",
     synonyms: ["load", "responsibility"],
-    wrong: ["軽減", "解放", "安楽"],
   },
   {
     no: 648,
@@ -5829,7 +5182,6 @@ const wordsDataSet = [
     kana: "トーン",
     meaning: "口調、音色、雰囲気、色調",
     synonyms: ["pitch", "atmosphere"],
-    wrong: ["沈黙", "無音", "単色"],
   },
   {
     no: 649,
@@ -5838,7 +5190,6 @@ const wordsDataSet = [
     kana: "オナー",
     meaning: "光栄、名誉、敬意",
     synonyms: ["glory", "respect"],
-    wrong: ["不名誉", "恥", "侮辱"],
   },
   {
     no: 650,
@@ -5847,7 +5198,6 @@ const wordsDataSet = [
     kana: "アワード",
     meaning: "賞、授与",
     synonyms: ["prize", "grant"],
-    wrong: ["罰", "ペナルティ", "剥奪"],
   },
   {
     no: 651,
@@ -5856,7 +5206,6 @@ const wordsDataSet = [
     kana: "プライオリティ",
     meaning: "優先(事項)",
     synonyms: ["preference", "precedence"],
-    wrong: ["後回し", "軽視", "末端"],
   },
   {
     no: 652,
@@ -5865,7 +5214,6 @@ const wordsDataSet = [
     kana: "ロジック",
     meaning: "論理、道理、論理学",
     synonyms: ["reason", "rationality"],
-    wrong: ["矛盾", "感情", "迷信"],
   },
   {
     no: 653,
@@ -5874,7 +5222,6 @@ const wordsDataSet = [
     kana: "ミニマム",
     meaning: "最小限度",
     synonyms: ["lowest level", "least amount"],
-    wrong: ["最大限", "最高額", "過剰"],
   },
   {
     no: 654,
@@ -5883,7 +5230,6 @@ const wordsDataSet = [
     kana: "エクセプション",
     meaning: "例外",
     synonyms: ["exclusion", "anomaly"],
-    wrong: ["原則", "規準", "一般"],
   },
   {
     no: 655,
@@ -5892,7 +5238,6 @@ const wordsDataSet = [
     kana: "クルー",
     meaning: "手がかり、ヒント",
     synonyms: ["hint", "indication"],
-    wrong: ["迷宮", "謎", "隠蔽"],
   },
   {
     no: 656,
@@ -5901,7 +5246,6 @@ const wordsDataSet = [
     kana: "ボンド",
     meaning: "絆、債券、束縛、接着剤",
     synonyms: ["tie", "connection"],
-    wrong: ["断絶", "分離", "孤立"],
   },
   {
     no: 657,
@@ -5910,7 +5254,6 @@ const wordsDataSet = [
     kana: "ヴァイラス",
     meaning: "ウイルス、病原体",
     synonyms: ["germ", "pathogen"],
-    wrong: ["抗体", "栄養", "細胞"],
   },
   {
     no: 658,
@@ -5919,7 +5262,6 @@ const wordsDataSet = [
     kana: "サージェリー",
     meaning: "外科手術、外科、外科医学",
     synonyms: ["operation", "procedure"],
-    wrong: ["内科", "投薬", "診断"],
   },
   {
     no: 659,
@@ -5928,7 +5270,6 @@ const wordsDataSet = [
     kana: "インシュアランス",
     meaning: "保険、保険料、保険金",
     synonyms: ["coverage", "assurance"],
-    wrong: ["自費", "リスク", "無保証"],
   },
   {
     no: 660,
@@ -5937,7 +5278,6 @@ const wordsDataSet = [
     kana: "フレーム",
     meaning: "枠、骨組み、体格",
     synonyms: ["structure", "border"],
-    wrong: ["中身", "中心", "中核"],
   },
   {
     no: 661,
@@ -5946,7 +5286,6 @@ const wordsDataSet = [
     kana: "シェルター",
     meaning: "避難所、保護",
     synonyms: ["refuge", "protection"],
-    wrong: ["危険地帯", "暴風雨", "攻撃"],
   },
   {
     no: 662,
@@ -5955,7 +5294,6 @@ const wordsDataSet = [
     kana: "テリトリー",
     meaning: "領土、領域、テリトリー",
     synonyms: ["domain", "region"],
-    wrong: ["公海", "中立地", "無主地"],
   },
   {
     no: 663,
@@ -5964,7 +5302,6 @@ const wordsDataSet = [
     kana: "バウンダリー",
     meaning: "境界線、限界",
     synonyms: ["border", "limit"],
-    wrong: ["中心", "広大", "無制限"],
   },
   {
     no: 664,
@@ -5973,7 +5310,6 @@ const wordsDataSet = [
     kana: "ハビタット",
     meaning: "生息地、居住地",
     synonyms: ["environment", "home"],
-    wrong: ["人工環境", "実験室", "檻"],
   },
   {
     no: 665,
@@ -5982,7 +5318,6 @@ const wordsDataSet = [
     kana: "ディストリクト",
     meaning: "地区、行政区",
     synonyms: ["area", "region"],
-    wrong: ["全土", "国家", "大陸"],
   },
   {
     no: 666,
@@ -5991,7 +5326,6 @@ const wordsDataSet = [
     kana: "コンサヴェーション",
     meaning: "保護、保存",
     synonyms: ["preservation", "protection"],
-    wrong: ["破壊", "乱獲", "浪費"],
   },
   {
     no: 667,
@@ -6000,7 +5334,6 @@ const wordsDataSet = [
     kana: "ハーヴェスト",
     meaning: "収穫物、収穫期、漁獲高",
     synonyms: ["crop", "yield"],
-    wrong: ["不作", "飢饉", "荒廃"],
   },
   {
     no: 668,
@@ -6009,7 +5342,6 @@ const wordsDataSet = [
     kana: "プレデター",
     meaning: "捕食動物、略奪者",
     synonyms: ["carnivore", "hunter"],
-    wrong: ["草食動物", "被食者", "獲物"],
   },
   {
     no: 669,
@@ -6018,7 +5350,6 @@ const wordsDataSet = [
     kana: "トラップ",
     meaning: "わな、苦境",
     synonyms: ["snare", "pitfall"],
-    wrong: ["脱出路", "安全", "好機"],
   },
   {
     no: 670,
@@ -6027,7 +5358,6 @@ const wordsDataSet = [
     kana: "トリック",
     meaning: "こつ、策略、いたずら、芸当",
     synonyms: ["method", "prank"],
-    wrong: ["真実", "誠実", "正道"],
   },
   {
     no: 671,
@@ -6036,7 +5366,6 @@ const wordsDataSet = [
     kana: "フォルト",
     meaning: "責任、欠点、誤り",
     synonyms: ["blame", "flaw"],
-    wrong: ["功績", "長所", "正解"],
   },
   {
     no: 672,
@@ -6045,7 +5374,6 @@ const wordsDataSet = [
     kana: "ディスカウント",
     meaning: "割引",
     synonyms: ["reduction", "deduction"],
-    wrong: ["割増", "上乗せ", "定価"],
   },
   {
     no: 673,
@@ -6054,7 +5382,6 @@ const wordsDataSet = [
     kana: "バイアス",
     meaning: "偏見、傾向",
     synonyms: ["prejudice", "slant"],
-    wrong: ["公平", "客観", "中立"],
   },
   {
     no: 674,
@@ -6063,7 +5390,6 @@ const wordsDataSet = [
     kana: "コオペレーション",
     meaning: "協力、共同",
     synonyms: ["collaboration", "assistance"],
-    wrong: ["対立", "妨害", "競合"],
   },
   {
     no: 675,
@@ -6072,7 +5398,6 @@ const wordsDataSet = [
     kana: "パテント",
     meaning: "特許権、特許品",
     synonyms: ["copyright", "license"],
-    wrong: ["共有", "公共", "模倣"],
   },
   {
     no: 676,
@@ -6081,7 +5406,6 @@ const wordsDataSet = [
     kana: "ダイアログ",
     meaning: "対話、会話、意見の交換",
     synonyms: ["conversation", "talk"],
-    wrong: ["独演", "沈黙", "拒絶"],
   },
   {
     no: 677,
@@ -6090,7 +5414,6 @@ const wordsDataSet = [
     kana: "コンポーネント",
     meaning: "構成要素、部品",
     synonyms: ["element", "part"],
-    wrong: ["完成品", "全体", "集合"],
   },
   {
     no: 678,
@@ -6099,7 +5422,6 @@ const wordsDataSet = [
     kana: "レピュテーション",
     meaning: "評判、名声",
     synonyms: ["fame", "status"],
-    wrong: ["悪名", "不評", "無名"],
   },
   {
     no: 679,
@@ -6108,7 +5430,6 @@ const wordsDataSet = [
     kana: "ヴァーバル",
     meaning: "言葉の、口頭での、動詞の",
     synonyms: ["spoken", "oral"],
-    wrong: ["非言語の", "文書の", "直観の"],
   },
   {
     no: 680,
@@ -6117,7 +5438,6 @@ const wordsDataSet = [
     kana: "インターナル",
     meaning: "内部の、国内の、内面的な",
     synonyms: ["inner", "domestic"],
-    wrong: ["外部の", "国外の", "表面的な"],
   },
   {
     no: 681,
@@ -6126,7 +5446,6 @@ const wordsDataSet = [
     kana: "ソリッド",
     meaning: "しっかりした、硬い、固体の",
     synonyms: ["firm", "hard"],
-    wrong: ["液体の", "気体の", "もろい"],
   },
   {
     no: 682,
@@ -6135,7 +5454,6 @@ const wordsDataSet = [
     kana: "リモート",
     meaning: "遠く離れた、かけ離れた",
     synonyms: ["distant", "far"],
-    wrong: ["近接した", "身近な", "密接な"],
   },
   {
     no: 683,
@@ -6144,7 +5462,6 @@ const wordsDataSet = [
     kana: "プリンシパル",
     meaning: "主要な、資本金の",
     synonyms: ["main", "major"],
-    wrong: ["従属的な", "些細な", "二次的な"],
   },
   {
     no: 684,
@@ -6153,7 +5470,6 @@ const wordsDataSet = [
     kana: "ソフィスティケイテッド",
     meaning: "高性能の、精巧な、洗練された",
     synonyms: ["advanced", "refined"],
-    wrong: ["原始的な", "粗野な", "稚拙な"],
   },
   {
     no: 685,
@@ -6162,7 +5478,6 @@ const wordsDataSet = [
     kana: "イクイヴァレント",
     meaning: "等しい、相当する",
     synonyms: ["equal", "comparable"],
-    wrong: ["異なる", "不釣り合いな", "劣った"],
   },
   {
     no: 686,
@@ -6171,7 +5486,6 @@ const wordsDataSet = [
     kana: "ラショナル",
     meaning: "理性的な、合理的な",
     synonyms: ["logical", "reasonable"],
-    wrong: ["非合理な", "感情的な", "無謀な"],
   },
   {
     no: 687,
@@ -6180,7 +5494,6 @@ const wordsDataSet = [
     kana: "レレヴァント",
     meaning: "関係がある、適切な",
     synonyms: ["pertinent", "applicable"],
-    wrong: ["無関係な", "不適切な", "見当違いの"],
   },
   {
     no: 688,
@@ -6189,7 +5502,6 @@ const wordsDataSet = [
     kana: "アブソルート",
     meaning: "絶対的な",
     synonyms: ["complete", "unconditional"],
-    wrong: ["相対的な", "限定的な", "条件付きの"],
   },
   {
     no: 689,
@@ -6198,7 +5510,6 @@ const wordsDataSet = [
     kana: "フリークエント",
     meaning: "頻繁な",
     synonyms: ["regular", "common"],
-    wrong: ["稀な", "めったにない", "単発の"],
   },
   {
     no: 690,
@@ -6207,7 +5518,6 @@ const wordsDataSet = [
     kana: "パーマネント",
     meaning: "永続的な",
     synonyms: ["lasting", "eternal"],
-    wrong: ["一時的な", "束の間の", "不安定な"],
   },
   {
     no: 691,
@@ -6216,7 +5526,6 @@ const wordsDataSet = [
     kana: "インテンス",
     meaning: "強烈な、熱烈な",
     synonyms: ["strong", "extreme"],
-    wrong: ["弱い", "穏やかな", "希薄な"],
   },
   {
     no: 692,
@@ -6225,7 +5534,6 @@ const wordsDataSet = [
     kana: "ミーニングフル",
     meaning: "意味のある",
     synonyms: ["significant", "expressive"],
-    wrong: ["無意味な", "無価値な", "空虚な"],
   },
   {
     no: 693,
@@ -6234,7 +5542,6 @@ const wordsDataSet = [
     kana: "イーヴィル",
     meaning: "邪悪な、有害な",
     synonyms: ["wicked", "bad"],
-    wrong: ["善なる", "有益な", "純粋な"],
   },
   {
     no: 694,
@@ -6243,7 +5550,6 @@ const wordsDataSet = [
     kana: "エクスティンクト",
     meaning: "絶滅した、廃止された",
     synonyms: ["dead", "defunct"],
-    wrong: ["現存する", "生き延びた", "有効な"],
   },
   {
     no: 695,
@@ -6252,7 +5558,6 @@ const wordsDataSet = [
     kana: "ランダム",
     meaning: "無作為の、手当たり次第の",
     synonyms: ["haphazard", "arbitrary"],
-    wrong: ["計画的な", "意図的な", "秩序ある"],
   },
   {
     no: 696,
@@ -6261,7 +5566,6 @@ const wordsDataSet = [
     kana: "ロー",
     meaning: "生の、未加工の",
     synonyms: ["uncooked", "unprocessed"],
-    wrong: ["調理された", "加工済みの", "熟した"],
   },
   {
     no: 697,
@@ -6270,7 +5574,6 @@ const wordsDataSet = [
     kana: "ルード",
     meaning: "無礼な、粗野な",
     synonyms: ["impolite", "crude"],
-    wrong: ["礼儀正しい", "上品な", "洗練された"],
   },
   {
     no: 698,
@@ -6279,7 +5582,6 @@ const wordsDataSet = [
     kana: "ミア",
     meaning: "単なる、ほんの",
     synonyms: ["simple", "only"],
-    wrong: ["大いなる", "多大な", "重要な"],
   },
   {
     no: 699,
@@ -6288,7 +5590,6 @@ const wordsDataSet = [
     kana: "トロピカル",
     meaning: "熱帯の",
     synonyms: ["equatorial", "hot"],
-    wrong: ["寒帯の", "極地の", "冷涼な"],
   },
   {
     no: 700,
@@ -6297,7 +5598,6 @@ const wordsDataSet = [
     kana: "フォース",
     meaning: "前へ、先へ、それ以降",
     synonyms: ["forward", "onward"],
-    wrong: ["後方へ", "戻って", "停止して"],
   },
   {
     no: 701,
@@ -6306,7 +5606,6 @@ const wordsDataSet = [
     kana: "ポゼス",
     meaning: "を所有している、の心をとらえる",
     synonyms: ["have", "own"],
-    wrong: ["手放す", "失う", "放棄する"],
   },
   {
     no: 702,
@@ -6315,7 +5614,6 @@ const wordsDataSet = [
     kana: "ドミネイト",
     meaning: "を支配する、優勢である",
     synonyms: ["rule", "control"],
-    wrong: ["従属する", "服従する", "劣勢である"],
   },
   {
     no: 703,
@@ -6324,7 +5622,6 @@ const wordsDataSet = [
     kana: "ギャランティー",
     meaning: "を保証する",
     synonyms: ["ensure", "warrant"],
-    wrong: ["疑う", "否定する", "破る"],
   },
   {
     no: 704,
@@ -6333,7 +5630,6 @@ const wordsDataSet = [
     kana: "メルト",
     meaning: "溶ける、なごむ、を溶かす",
     synonyms: ["thaw", "dissolve"],
-    wrong: ["凍る", "固まる", "凝固する"],
   },
   {
     no: 705,
@@ -6342,7 +5638,6 @@ const wordsDataSet = [
     kana: "エンバラス",
     meaning: "に恥ずかしい思いをさせる",
     synonyms: ["humiliate", "disconcert"],
-    wrong: ["褒める", "誇りに思わせる", "安心させる"],
   },
   {
     no: 706,
@@ -6351,7 +5646,6 @@ const wordsDataSet = [
     kana: "ディスカレッジ",
     meaning: "にやる気をなくさせる、落胆させる",
     synonyms: ["deter", "dishearten"],
-    wrong: ["励ます", "元気づける", "鼓舞する"],
   },
   {
     no: 707,
@@ -6360,7 +5654,6 @@ const wordsDataSet = [
     kana: "ディテクト",
     meaning: "を感知する、見つけ出す、に気づく",
     synonyms: ["spot", "discover"],
-    wrong: ["見落とす", "隠す", "見失う"],
   },
   {
     no: 708,
@@ -6369,7 +5662,6 @@ const wordsDataSet = [
     kana: "ディヴォート",
     meaning: "をささげる",
     synonyms: ["dedicate", "commit"],
-    wrong: ["浪費する", "奪う", "放棄する"],
   },
   {
     no: 709,
@@ -6378,7 +5670,6 @@ const wordsDataSet = [
     kana: "アージュ",
     meaning: "に強く促す、強く主張する、駆り立てる",
     synonyms: ["push", "encourage"],
-    wrong: ["引き留める", "制止する", "思いとどまらせる"],
   },
   {
     no: 710,
@@ -6387,7 +5678,6 @@ const wordsDataSet = [
     kana: "レンド",
     meaning: "を貸す、に助言・援助などを与える",
     synonyms: ["loan", "provide"],
-    wrong: ["借りる", "奪う", "返却する"],
   },
   {
     no: 711,
@@ -6396,7 +5686,6 @@ const wordsDataSet = [
     kana: "リストリクト",
     meaning: "を制限する",
     synonyms: ["limit", "control"],
-    wrong: ["緩和する", "自由にする", "拡大する"],
   },
   {
     no: 712,
@@ -6405,7 +5694,6 @@ const wordsDataSet = [
     kana: "アイソレイト",
     meaning: "を孤立させる",
     synonyms: ["separate", "segregate"],
-    wrong: ["統合する", "結びつける", "仲間に入れる"],
   },
   {
     no: 713,
@@ -6414,7 +5702,6 @@ const wordsDataSet = [
     kana: "アカンパニー",
     meaning: "に同行する、に付随する",
     synonyms: ["escort", "attend"],
-    wrong: ["見送る", "置き去りにする", "離れる"],
   },
   {
     no: 714,
@@ -6423,7 +5710,6 @@ const wordsDataSet = [
     kana: "エグゾースト",
     meaning: "を疲れ果てさせる、使い尽くす、排気する",
     synonyms: ["tire out", "consume"],
-    wrong: ["元気にする", "温存する", "補給する"],
   },
   {
     no: 715,
@@ -6432,7 +5718,6 @@ const wordsDataSet = [
     kana: "アノイ",
     meaning: "を悩ます、腹が立つ",
     synonyms: ["irritate", "bother"],
-    wrong: ["喜ばせる", "楽しませる", "安心させる"],
   },
   {
     no: 716,
@@ -6441,7 +5726,6 @@ const wordsDataSet = [
     kana: "エンデンジャー",
     meaning: "を危険にさらす",
     synonyms: ["imperil", "jeopardize"],
-    wrong: ["保護する", "救う", "守る"],
   },
   {
     no: 717,
@@ -6450,7 +5734,6 @@ const wordsDataSet = [
     kana: "アクノレッジ",
     meaning: "事実などを認める、謝意を表す",
     synonyms: ["admit", "recognize"],
-    wrong: ["否定する", "隠蔽する", "無視する"],
   },
   {
     no: 718,
@@ -6459,7 +5742,6 @@ const wordsDataSet = [
     kana: "アドマイア",
     meaning: "に敬服・感心する",
     synonyms: ["respect", "praise"],
-    wrong: ["軽蔑する", "見下す", "非難する"],
   },
   {
     no: 719,
@@ -6468,7 +5750,6 @@ const wordsDataSet = [
     kana: "エヴァリュエイト",
     meaning: "を評価する、査定する",
     synonyms: ["assess", "judge"],
-    wrong: ["無視する", "見くびる", "過小評価する"],
   },
   {
     no: 720,
@@ -6477,7 +5758,6 @@ const wordsDataSet = [
     kana: "ディクレア",
     meaning: "を宣言する、申告する",
     synonyms: ["announce", "proclaim"],
-    wrong: ["隠す", "秘匿する", "撤回する"],
   },
   {
     no: 721,
@@ -6486,7 +5766,6 @@ const wordsDataSet = [
     kana: "セキュア",
     meaning: "を確保する、守る",
     synonyms: ["obtain", "protect"],
-    wrong: ["手放す", "危険にさらす", "失う"],
   },
   {
     no: 722,
@@ -6495,7 +5774,6 @@ const wordsDataSet = [
     kana: "スペシャライズ",
     meaning: "専門とする、専攻する",
     synonyms: ["focus on", "concentrate on"],
-    wrong: ["広く浅く学ぶ", "共通化する", "混合する"],
   },
   {
     no: 723,
@@ -6504,7 +5782,6 @@ const wordsDataSet = [
     kana: "アトリビュート",
     meaning: "結果などを〜に帰する",
     synonyms: ["ascribe", "assign"],
-    wrong: ["切り離す", "無関係とする", "否定する"],
   },
   {
     no: 724,
@@ -6513,7 +5790,6 @@ const wordsDataSet = [
     kana: "プリテンド",
     meaning: "のふりをする",
     synonyms: ["feign", "make believe"],
-    wrong: ["正直に明かす", "露骨にする", "現実を見据える"],
   },
   {
     no: 725,
@@ -6522,7 +5798,6 @@ const wordsDataSet = [
     kana: "ベリー",
     meaning: "を埋める、埋葬する、隠す",
     synonyms: ["inter", "hide"],
-    wrong: ["掘り出す", "露出する", "公表する"],
   },
   {
     no: 726,
@@ -6531,7 +5806,6 @@ const wordsDataSet = [
     kana: "リヴァース",
     meaning: "を逆転させる、反対にする",
     synonyms: ["invert", "turn around"],
-    wrong: ["維持する", "固定する", "進める"],
   },
   {
     no: 727,
@@ -6540,7 +5814,6 @@ const wordsDataSet = [
     kana: "リジスト",
     meaning: "に抵抗する、我慢する",
     synonyms: ["withstand", "oppose"],
-    wrong: ["屈服する", "受け入れる", "降伏する"],
   },
   {
     no: 728,
@@ -6549,7 +5822,6 @@ const wordsDataSet = [
     kana: "スケアー",
     meaning: "をおびえさせる、を脅す",
     synonyms: ["frighten", "terrify"],
-    wrong: ["安心させる", "和らげる", "喜ばせる"],
   },
   {
     no: 729,
@@ -6558,7 +5830,6 @@ const wordsDataSet = [
     kana: "イミテイト",
     meaning: "をまねる、模造する",
     synonyms: ["copy", "mimic"],
-    wrong: ["創出する", "独自に行う", "改良する"],
   },
   {
     no: 730,
@@ -6567,7 +5838,6 @@ const wordsDataSet = [
     kana: "アシスト",
     meaning: "援助する、手伝う",
     synonyms: ["help", "aid"],
-    wrong: ["妨げる", "邪魔する", "放置する"],
   },
   {
     no: 731,
@@ -6576,7 +5846,6 @@ const wordsDataSet = [
     kana: "リゼンブル",
     meaning: "に似ている",
     synonyms: ["take after", "be similar to"],
-    wrong: ["異なる", "かけ離れる", "対照的である"],
   },
   {
     no: 732,
@@ -6585,7 +5854,6 @@ const wordsDataSet = [
     kana: "リタイア",
     meaning: "引退する、退職する、退く",
     synonyms: ["step down", "leave"],
-    wrong: ["就職する", "復帰する", "参入する"],
   },
   {
     no: 733,
@@ -6594,7 +5862,6 @@ const wordsDataSet = [
     kana: "ネグレクト",
     meaning: "をおろそかにする、怠る、無視する",
     synonyms: ["ignore", "disregard"],
-    wrong: ["大切にする", "重視する", "世話する"],
   },
   {
     no: 734,
@@ -6603,7 +5870,6 @@ const wordsDataSet = [
     kana: "コラプス",
     meaning: "崩壊する、倒れる、折り畳む",
     synonyms: ["fall apart", "crash"],
-    wrong: ["構築する", "起立する", "直立する"],
   },
   {
     no: 735,
@@ -6612,7 +5878,6 @@ const wordsDataSet = [
     kana: "リフォーム",
     meaning: "を改革する、改心させる",
     synonyms: ["improve", "revamp"],
-    wrong: ["悪化させる", "改悪する", "放置する"],
   },
   {
     no: 736,
@@ -6621,7 +5886,6 @@ const wordsDataSet = [
     kana: "プロテスト",
     meaning: "に抗議する、を主張する",
     synonyms: ["object", "complain"],
-    wrong: ["賛成する", "受け入れる", "妥協する"],
   },
   {
     no: 737,
@@ -6630,7 +5894,6 @@ const wordsDataSet = [
     kana: "オウ",
     meaning: "に借りがある、のおかげである",
     synonyms: ["be indebted to", "be obliged to"],
-    wrong: ["貸す", "与える", "帳消しにする"],
   },
   {
     no: 738,
@@ -6639,7 +5902,6 @@ const wordsDataSet = [
     kana: "サステイン",
     meaning: "を持続させる、を支える",
     synonyms: ["maintain", "support"],
-    wrong: ["断つ", "放棄する", "破壊する"],
   },
   {
     no: 739,
@@ -6648,7 +5910,6 @@ const wordsDataSet = [
     kana: "アサイン",
     meaning: "を割り当てる、配属する",
     synonyms: ["allocate", "allot"],
-    wrong: ["取り上げる", "剥奪する", "免除する"],
   },
   {
     no: 740,
@@ -6657,7 +5918,6 @@ const wordsDataSet = [
     kana: "アコンプリッシュ",
     meaning: "を成し遂げる",
     synonyms: ["achieve", "fulfill"],
-    wrong: ["失敗する", "挫折する", "放棄する"],
   },
   {
     no: 741,
@@ -6666,7 +5926,6 @@ const wordsDataSet = [
     kana: "ウィズダム",
     meaning: "知恵、賢明さ、学識",
     synonyms: ["knowledge", "sense"],
-    wrong: ["愚かさ", "無知", "無分別"],
   },
   {
     no: 742,
@@ -6675,7 +5934,6 @@ const wordsDataSet = [
     kana: "リテラシー",
     meaning: "読み書きの能力、知識",
     synonyms: ["ability to read", "knowledge"],
-    wrong: ["無知", "非力", "不学"],
   },
   {
     no: 743,
@@ -6684,7 +5942,6 @@ const wordsDataSet = [
     kana: "ヘリテージ",
     meaning: "遺産",
     synonyms: ["inheritance", "legacy"],
-    wrong: ["負債", "借金", "消耗品"],
   },
   {
     no: 744,
@@ -6693,7 +5950,6 @@ const wordsDataSet = [
     kana: "ミッション",
     meaning: "使命、外交使節団、布教",
     synonyms: ["task", "calling"],
-    wrong: ["気まぐれ", "遊び", "無目的"],
   },
   {
     no: 745,
@@ -6702,7 +5958,6 @@ const wordsDataSet = [
     kana: "ライセンス",
     meaning: "免許証、許可",
     synonyms: ["permit", "certificate"],
-    wrong: ["禁止", "無免許", "剥奪"],
   },
   {
     no: 746,
@@ -6711,7 +5966,6 @@ const wordsDataSet = [
     kana: "エリート",
     meaning: "エリート",
     synonyms: ["chosen few", "upper crust"],
-    wrong: ["大衆", "一般人", "底辺"],
   },
   {
     no: 747,
@@ -6720,7 +5974,6 @@ const wordsDataSet = [
     kana: "レイヤー",
     meaning: "層",
     synonyms: ["stratum", "tier"],
-    wrong: ["全体", "単一", "塊"],
   },
   {
     no: 748,
@@ -6729,7 +5982,6 @@ const wordsDataSet = [
     kana: "モーター",
     meaning: "モーター、原動力",
     synonyms: ["engine", "driver"],
-    wrong: ["ブレーキ", "抵抗", "足かせ"],
   },
   {
     no: 749,
@@ -6738,7 +5990,6 @@ const wordsDataSet = [
     kana: "プロテイン",
     meaning: "たんぱく質",
     synonyms: ["albumin", "nutrient"],
-    wrong: ["脂肪", "炭水化物", "鉱物"],
   },
   {
     no: 750,
@@ -6747,7 +5998,6 @@ const wordsDataSet = [
     kana: "プロフェッション",
     meaning: "職業、専門職、同業者仲間",
     synonyms: ["occupation", "career"],
-    wrong: ["趣味", "遊び", "素人"],
   },
   {
     no: 751,
@@ -6756,7 +6006,6 @@ const wordsDataSet = [
     kana: "エディター",
     meaning: "編集者、編集長",
     synonyms: ["publisher", "compiler"],
-    wrong: ["読者", "作者", "傍観者"],
   },
   {
     no: 752,
@@ -6765,7 +6014,6 @@ const wordsDataSet = [
     kana: "エージェント",
     meaning: "仲介者、代理人、薬剤",
     synonyms: ["representative", "broker"],
-    wrong: ["当事者", "主人", "独立者"],
   },
   {
     no: 753,
@@ -6774,7 +6022,6 @@ const wordsDataSet = [
     kana: "グローブ",
     meaning: "地球、世界、球",
     synonyms: ["earth", "world"],
-    wrong: ["平面", "局部", "点"],
   },
   {
     no: 754,
@@ -6783,7 +6030,6 @@ const wordsDataSet = [
     kana: "ヘイヴン",
     meaning: "避難所、保護区、港",
     synonyms: ["refuge", "sanctuary"],
-    wrong: ["危険地帯", "戦場", "監獄"],
   },
   {
     no: 755,
@@ -6792,7 +6038,6 @@ const wordsDataSet = [
     kana: "ロウ",
     meaning: "列、通り",
     synonyms: ["line", "file"],
-    wrong: ["乱雑", "混沌", "散乱"],
   },
   {
     no: 756,
@@ -6801,7 +6046,6 @@ const wordsDataSet = [
     kana: "サクリファイス",
     meaning: "犠牲、いけにえ",
     synonyms: ["loss", "victim"],
-    wrong: ["利益", "報酬", "独占"],
   },
   {
     no: 757,
@@ -6810,7 +6054,6 @@ const wordsDataSet = [
     kana: "ミーンズ",
     meaning: "手段、資力、収入",
     synonyms: ["method", "resources"],
-    wrong: ["目的", "結果", "目標"],
   },
   {
     no: 758,
@@ -6819,7 +6062,6 @@ const wordsDataSet = [
     kana: "セッション",
     meaning: "集まり、会期、議会",
     synonyms: ["meeting", "assembly"],
-    wrong: ["解散", "閉会", "孤立"],
   },
   {
     no: 759,
@@ -6828,7 +6070,6 @@ const wordsDataSet = [
     kana: "リーグ",
     meaning: "競技連盟、同盟",
     synonyms: ["alliance", "association"],
-    wrong: ["分裂", "敵対", "孤立"],
   },
   {
     no: 760,
@@ -6837,7 +6078,6 @@ const wordsDataSet = [
     kana: "コンテスト",
     meaning: "コンテスト、競技会、争い",
     synonyms: ["competition", "match"],
-    wrong: ["協調", "平和", "譲歩"],
   },
   {
     no: 761,
@@ -6846,7 +6086,6 @@ const wordsDataSet = [
     kana: "ガード",
     meaning: "警備員、警備隊、監視、警戒",
     synonyms: ["watchman", "protection"],
-    wrong: ["侵略者", "油断", "無警戒"],
   },
   {
     no: 762,
@@ -6855,7 +6094,6 @@ const wordsDataSet = [
     kana: "オポーネント",
     meaning: "試合・論争などの相手、反対者",
     synonyms: ["adversary", "rival"],
-    wrong: ["味方", "協力者", "支援者"],
   },
   {
     no: 763,
@@ -6864,7 +6102,6 @@ const wordsDataSet = [
     kana: "グランス",
     meaning: "ちらっと見ること",
     synonyms: ["peek", "glimpse"],
-    wrong: ["凝視", "直視", "注視"],
   },
   {
     no: 764,
@@ -6873,7 +6110,6 @@ const wordsDataSet = [
     kana: "ディヴォース",
     meaning: "離婚、分離",
     synonyms: ["separation", "dissolution"],
-    wrong: ["結婚", "結合", "一体化"],
   },
   {
     no: 765,
@@ -6882,7 +6118,6 @@ const wordsDataSet = [
     kana: "ティッシュ",
     meaning: "生物の組織、ティッシュペーパー",
     synonyms: ["structure", "paper"],
-    wrong: ["骨格", "臓器", "単体"],
   },
   {
     no: 766,
@@ -6891,7 +6126,6 @@ const wordsDataSet = [
     kana: "リキッド",
     meaning: "液体",
     synonyms: ["fluid", "solution"],
-    wrong: ["固体", "気体", "粉末"],
   },
   {
     no: 767,
@@ -6900,7 +6134,6 @@ const wordsDataSet = [
     kana: "イニクオリティ",
     meaning: "不平等、不公平な事柄",
     synonyms: ["disparity", "imbalance"],
-    wrong: ["平等", "公平", "均衡"],
   },
   {
     no: 768,
@@ -6909,7 +6142,6 @@ const wordsDataSet = [
     kana: "プレジュディス",
     meaning: "偏見",
     synonyms: ["bias", "discrimination"],
-    wrong: ["公平", "公正", "偏りのなさ"],
   },
   {
     no: 769,
@@ -6918,7 +6150,6 @@ const wordsDataSet = [
     kana: "ジャスティス",
     meaning: "公正、正義、司法",
     synonyms: ["fairness", "rightness"],
-    wrong: ["不正", "不義", "私刑"],
   },
   {
     no: 770,
@@ -6927,7 +6158,6 @@ const wordsDataSet = [
     kana: "ガイドライン",
     meaning: "指針、ガイドライン、指導基準",
     synonyms: ["standard", "policy"],
-    wrong: ["気まぐれ", "場当たり", "無方針"],
   },
   {
     no: 771,
@@ -6936,7 +6166,6 @@ const wordsDataSet = [
     kana: "プラットフォーム",
     meaning: "プラットフォーム、演壇、舞台",
     synonyms: ["stage", "dais"],
-    wrong: ["客席", "フロア", "地下"],
   },
   {
     no: 772,
@@ -6945,7 +6174,6 @@ const wordsDataSet = [
     kana: "セクター",
     meaning: "部門、セクター、地域",
     synonyms: ["segment", "area"],
-    wrong: ["全体", "統合", "混合"],
   },
   {
     no: 773,
@@ -6954,7 +6182,6 @@ const wordsDataSet = [
     kana: "チャンネル",
     meaning: "チャンネル、伝達経路、海峡",
     synonyms: ["medium", "route"],
-    wrong: ["遮断", "行き止まり", "孤立"],
   },
   {
     no: 774,
@@ -6963,7 +6190,6 @@ const wordsDataSet = [
     kana: "グレイシャー",
     meaning: "氷河",
     synonyms: ["ice sheet", "iceberg"],
-    wrong: ["溶岩", "砂漠", "草原"],
   },
   {
     no: 775,
@@ -6972,7 +6198,6 @@ const wordsDataSet = [
     kana: "プライメート",
     meaning: "霊長目の動物",
     synonyms: ["ape", "monkey"],
-    wrong: ["爬虫類", "魚類", "鳥類"],
   },
   {
     no: 776,
@@ -6981,7 +6206,6 @@ const wordsDataSet = [
     kana: "ユーセージ",
     meaning: "用法、語法、習慣",
     synonyms: ["convention", "practice"],
-    wrong: ["誤用", "違反", "例外"],
   },
   {
     no: 777,
@@ -6990,7 +6214,6 @@ const wordsDataSet = [
     kana: "フォーチュン",
     meaning: "財産、幸運、運命",
     synonyms: ["wealth", "luck"],
-    wrong: ["貧困", "不運", "悲劇"],
   },
   {
     no: 778,
@@ -6999,7 +6222,6 @@ const wordsDataSet = [
     kana: "コリレイション",
     meaning: "相互関係、相関関係",
     synonyms: ["connection", "link"],
-    wrong: ["無関係", "独立", "乖離"],
   },
   {
     no: 779,
@@ -7008,7 +6230,6 @@ const wordsDataSet = [
     kana: "アーティスティック",
     meaning: "芸術的な",
     synonyms: ["creative", "aesthetic"],
-    wrong: ["科学的な", "実用的な", "無機質な"],
   },
   {
     no: 780,
@@ -7017,7 +6238,6 @@ const wordsDataSet = [
     kana: "リテラリー",
     meaning: "文学の、文語の",
     synonyms: ["poetic", "written"],
-    wrong: ["口語の", "俗語の", "科学の"],
   },
   {
     no: 781,
@@ -7026,7 +6246,6 @@ const wordsDataSet = [
     kana: "クラシック",
     meaning: "第一級の、典型的な、定番の",
     synonyms: ["traditional", "standard"],
-    wrong: ["前衛的な", "現代風の", "一過性の"],
   },
   {
     no: 782,
@@ -7035,7 +6254,6 @@ const wordsDataSet = [
     kana: "リベラル",
     meaning: "自由主義の、寛大な、一般教養の",
     synonyms: ["tolerant", "broad-minded"],
-    wrong: ["保守的な", "厳格な", "狭量な"],
   },
   {
     no: 783,
@@ -7044,7 +6262,6 @@ const wordsDataSet = [
     kana: "コンクリート",
     meaning: "具体的な、有形の",
     synonyms: ["specific", "tangible"],
-    wrong: ["抽象的な", "架空の", "無形の"],
   },
   {
     no: 784,
@@ -7053,7 +6270,6 @@ const wordsDataSet = [
     kana: "スライト",
     meaning: "わずかな、取るに足らない",
     synonyms: ["minor", "small"],
-    wrong: ["多大な", "重大な", "著しい"],
   },
   {
     no: 785,
@@ -7062,7 +6278,6 @@ const wordsDataSet = [
     kana: "フェデラル",
     meaning: "連邦政府の",
     synonyms: ["national", "central"],
-    wrong: ["地方の", "民間の", "個人の"],
   },
   {
     no: 786,
@@ -7071,7 +6286,6 @@ const wordsDataSet = [
     kana: "プリミティブ",
     meaning: "原始的な、未開の",
     synonyms: ["ancient", "early"],
-    wrong: ["近代的な", "高度な", "先進的な"],
   },
   {
     no: 787,
@@ -7080,7 +6294,6 @@ const wordsDataSet = [
     kana: "アンファミリア",
     meaning: "不慣れな、知られていない",
     synonyms: ["unknown", "unaccustomed"],
-    wrong: ["熟知した", "おなじみの", "有名な"],
   },
   {
     no: 788,
@@ -7089,7 +6302,6 @@ const wordsDataSet = [
     kana: "サトル",
     meaning: "微妙な、希薄な",
     synonyms: ["delicate", "fine"],
-    wrong: ["明確な", "顕著な", "濃厚な"],
   },
   {
     no: 789,
@@ -7098,7 +6310,6 @@ const wordsDataSet = [
     kana: "プレーン",
     meaning: "明らかな、平易な、飾りのない、率直な",
     synonyms: ["clear", "simple"],
-    wrong: ["複雑な", "装飾された", "曖昧な"],
   },
   {
     no: 790,
@@ -7107,7 +6318,6 @@ const wordsDataSet = [
     kana: "マリーン",
     meaning: "海の、船舶の",
     synonyms: ["aquatic", "oceanic"],
-    wrong: ["陸上の", "森林の", "空中の"],
   },
   {
     no: 791,
@@ -7116,7 +6326,6 @@ const wordsDataSet = [
     kana: "アペアレント",
     meaning: "明白な、一見〜らしい",
     synonyms: ["obvious", "evident"],
-    wrong: ["隠された", "不鮮明な", "疑わしい"],
   },
   {
     no: 792,
@@ -7125,7 +6334,6 @@ const wordsDataSet = [
     kana: "リラクタント",
     meaning: "気が進まない、嫌がる",
     synonyms: ["unwilling", "hesitant"],
-    wrong: ["積極的な", "熱心な", "快諾する"],
   },
   {
     no: 793,
@@ -7134,7 +6342,6 @@ const wordsDataSet = [
     kana: "テンポラリー",
     meaning: "一時的な",
     synonyms: ["transient", "provisional"],
-    wrong: ["永続的な", "恒久的な", "永久の"],
   },
   {
     no: 794,
@@ -7143,7 +6350,6 @@ const wordsDataSet = [
     kana: "ギルティ",
     meaning: "罪悪感のある、有罪の",
     synonyms: ["blameworthy", "culpable"],
-    wrong: ["無罪の", "潔白な", "誇らしい"],
   },
   {
     no: 795,
@@ -7152,7 +6358,6 @@ const wordsDataSet = [
     kana: "ロイヤル",
     meaning: "王の",
     synonyms: ["regal", "kingly"],
-    wrong: ["平民の", "共和制の", "無名の"],
   },
   {
     no: 796,
@@ -7161,7 +6366,6 @@ const wordsDataSet = [
     kana: "ピュア",
     meaning: "純粋な、潔白な、まったくの",
     synonyms: ["clean", "genuine"],
-    wrong: ["汚れた", "混濁した", "不純な"],
   },
   {
     no: 797,
@@ -7170,7 +6374,6 @@ const wordsDataSet = [
     kana: "インクレディブル",
     meaning: "信じられない、すばらしい",
     synonyms: ["unbelievable", "amazing"],
-    wrong: ["ありふれた", "退屈な", "凡庸な"],
   },
   {
     no: 798,
@@ -7179,7 +6382,6 @@ const wordsDataSet = [
     kana: "イーガー",
     meaning: "熱望して、熱心な",
     synonyms: ["keen", "enthusiastic"],
-    wrong: ["冷淡な", "無関心な", "気乗りしない"],
   },
   {
     no: 799,
@@ -7188,7 +6390,6 @@ const wordsDataSet = [
     kana: "アデクワット",
     meaning: "十分な、適切な",
     synonyms: ["sufficient", "suitable"],
-    wrong: ["不十分な", "不適切な", "欠乏した"],
   },
   {
     no: 800,
@@ -7197,7 +6398,6 @@ const wordsDataSet = [
     kana: "ヴィア",
     meaning: "〜経由で、〜の媒介で",
     synonyms: ["through", "by way of"],
-    wrong: ["〜なしで", "〜を避けて", "〜を無視して"],
   },
   {
     no: 801,
@@ -7206,7 +6406,6 @@ const wordsDataSet = [
     kana: "アセス",
     meaning: "を評価する、を査定する",
     synonyms: ["evaluate", "estimate"],
-    wrong: ["賛成する", "と述べる", "を引き起こす"],
   },
   {
     no: 802,
@@ -7215,7 +6414,6 @@ const wordsDataSet = [
     kana: "アプルーヴ",
     meaning: "賛成する、を承認する",
     synonyms: ["agree", "consent"],
-    wrong: ["を評価する", "と述べる", "を引き起こす"],
   },
   {
     no: 803,
@@ -7224,7 +6422,6 @@ const wordsDataSet = [
     kana: "リマーク",
     meaning: "と述べる、意見を述べる",
     synonyms: ["state", "comment"],
-    wrong: ["を評価する", "を承認する", "を引き起こす"],
   },
   {
     no: 804,
@@ -7233,7 +6430,6 @@ const wordsDataSet = [
     kana: "ポーズ",
     meaning: "（危険）を引き起こす、を提起する",
     synonyms: ["cause", "present"],
-    wrong: ["を評価する", "を承認する", "と述べる"],
   },
   {
     no: 805,
@@ -7242,7 +6438,6 @@ const wordsDataSet = [
     kana: "イールド",
     meaning: "をもたらす、を譲る、に屈する",
     synonyms: ["produce", "surrender"],
-    wrong: ["を評価する", "を承認する", "と述べる"],
   },
   {
     no: 806,
@@ -7251,7 +6446,6 @@ const wordsDataSet = [
     kana: "イグジビット",
     meaning: "を示す、見せる、を展示する",
     synonyms: ["show", "display"],
-    wrong: ["を評価する", "を承認する", "と述べる"],
   },
   {
     no: 807,
@@ -7260,7 +6454,6 @@ const wordsDataSet = [
     kana: "ディストリビュート",
     meaning: "を分配する、分布する",
     synonyms: ["divide", "allocate"],
-    wrong: ["を評価する", "を承認する", "を展示する"],
   },
   {
     no: 808,
@@ -7269,7 +6462,6 @@ const wordsDataSet = [
     kana: "コマンド",
     meaning: "を命じる、を指揮する",
     synonyms: ["order", "instruct"],
-    wrong: ["を分配する", "を展示する", "を占める"],
   },
   {
     no: 809,
@@ -7278,7 +6470,6 @@ const wordsDataSet = [
     kana: "オキュパイ",
     meaning: "（空間・時間）を占める、を占領する",
     synonyms: ["take up", "hold"],
-    wrong: ["を命じる", "を分配する", "を展示する"],
   },
   {
     no: 810,
@@ -7287,7 +6478,6 @@ const wordsDataSet = [
     kana: "ポップ",
     meaning: "ひょいと動く、不意に現れる",
     synonyms: ["appear", "jump"],
-    wrong: ["を占める", "を命じる", "を分配する"],
   },
   {
     no: 811,
@@ -7296,7 +6486,6 @@ const wordsDataSet = [
     kana: "パイル",
     meaning: "を積み重ねる、積み重なる",
     synonyms: ["stack", "accumulate"],
-    wrong: ["不意に現れる", "を命じる", "を占める"],
   },
   {
     no: 812,
@@ -7305,7 +6494,6 @@ const wordsDataSet = [
     kana: "グリート",
     meaning: "に挨拶する、を迎える",
     synonyms: ["welcome", "salute"],
-    wrong: ["を積み重ねる", "不意に現れる", "を占める"],
   },
   {
     no: 813,
@@ -7314,7 +6502,6 @@ const wordsDataSet = [
     kana: "アポロジャイズ",
     meaning: "謝る、弁明する",
     synonyms: ["say sorry", "excuse"],
-    wrong: ["を迎える", "を積み重ねる", "不意に現れる"],
   },
   {
     no: 814,
@@ -7323,7 +6510,6 @@ const wordsDataSet = [
     kana: "フラストレート",
     meaning: "をいら立たせる、を挫折させる",
     synonyms: ["disappoint", "thwart"],
-    wrong: ["謝る", "を迎える", "を積み重ねる"],
   },
   {
     no: 815,
@@ -7332,7 +6518,6 @@ const wordsDataSet = [
     kana: "リリーヴ",
     meaning: "を和らげる、安心させる、を解放する",
     synonyms: ["ease", "comfort"],
-    wrong: ["をいら立たせる", "謝る", "を迎える"],
   },
   {
     no: 816,
@@ -7341,7 +6526,6 @@ const wordsDataSet = [
     kana: "ディライブ",
     meaning: "由来する、を引き出す、を推論する",
     synonyms: ["obtain", "stem"],
-    wrong: ["を和らげる", "をいら立たせる", "謝る"],
   },
   {
     no: 817,
@@ -7350,7 +6534,6 @@ const wordsDataSet = [
     kana: "ディザーブ",
     meaning: "に値する",
     synonyms: ["be worthy of", "earn"],
-    wrong: ["由来する", "を和らげる", "をいら立たせる"],
   },
   {
     no: 818,
@@ -7359,7 +6542,6 @@ const wordsDataSet = [
     kana: "ピア",
     meaning: "じっと見る",
     synonyms: ["gaze", "stare"],
-    wrong: ["に値する", "由来する", "を和らげる"],
   },
   {
     no: 819,
@@ -7368,7 +6550,6 @@ const wordsDataSet = [
     kana: "ディフィート",
     meaning: "を負かす、を失敗させる",
     synonyms: ["beat", "conquer"],
-    wrong: ["じっと見る", "に値する", "由来する"],
   },
   {
     no: 820,
@@ -7377,7 +6558,6 @@ const wordsDataSet = [
     kana: "コンバート",
     meaning: "を変える、を改宗させる",
     synonyms: ["change", "transform"],
-    wrong: ["を負かす", "じっと見る", "に値する"],
   },
   {
     no: 821,
@@ -7386,7 +6566,6 @@ const wordsDataSet = [
     kana: "ウェッド",
     meaning: "と結婚する、を結婚させる",
     synonyms: ["marry", "join"],
-    wrong: ["を変える", "を負かす", "じっと見る"],
   },
   {
     no: 822,
@@ -7395,7 +6574,6 @@ const wordsDataSet = [
     kana: "ディライト",
     meaning: "を喜ばせる、大いに喜ぶ",
     synonyms: ["please", "rejoice"],
-    wrong: ["と結婚する", "を変える", "を負かす"],
   },
   {
     no: 823,
@@ -7404,7 +6582,6 @@ const wordsDataSet = [
     kana: "ブースト",
     meaning: "を押し上げる、を増加させる",
     synonyms: ["increase", "raise"],
-    wrong: ["を喜ばせる", "と結婚する", "を変える"],
   },
   {
     no: 824,
@@ -7413,7 +6590,6 @@ const wordsDataSet = [
     kana: "エンデュア",
     meaning: "に耐える、持ちこたえる",
     synonyms: ["bear", "sustain"],
-    wrong: ["を押し上げる", "を喜ばせる", "と結婚する"],
   },
   {
     no: 825,
@@ -7422,7 +6598,6 @@ const wordsDataSet = [
     kana: "コレスポンド",
     meaning: "一致する、相当する、文通する",
     synonyms: ["match", "agree"],
-    wrong: ["に耐える", "を押し上げる", "を喜ばせる"],
   },
   {
     no: 826,
@@ -7431,7 +6606,6 @@ const wordsDataSet = [
     kana: "インポーズ",
     meaning: "を課す、を押しつける",
     synonyms: ["inflict", "force"],
-    wrong: ["一致する", "に耐える", "を押し上げる"],
   },
   {
     no: 827,
@@ -7440,7 +6614,6 @@ const wordsDataSet = [
     kana: "レスキュー",
     meaning: "を救う",
     synonyms: ["save", "deliver"],
-    wrong: ["を課す", "一致する", "に耐える"],
   },
   {
     no: 828,
@@ -7449,7 +6622,6 @@ const wordsDataSet = [
     kana: "リゾルブ",
     meaning: "を解決する、を決意する",
     synonyms: ["solve", "determine"],
-    wrong: ["を救う", "を課す", "一致する"],
   },
   {
     no: 829,
@@ -7458,7 +6630,6 @@ const wordsDataSet = [
     kana: "レジスター",
     meaning: "を記録する、登録する",
     synonyms: ["record", "enroll"],
-    wrong: ["を解決する", "を救う", "を課す"],
   },
   {
     no: 830,
@@ -7467,7 +6638,6 @@ const wordsDataSet = [
     kana: "インタラプト",
     meaning: "を中断させる、の邪魔をする",
     synonyms: ["disrupt", "disturb"],
-    wrong: ["を記録する", "を解決する", "を救う"],
   },
   {
     no: 831,
@@ -7476,7 +6646,6 @@ const wordsDataSet = [
     kana: "リッド",
     meaning: "から取り除く、除去する",
     synonyms: ["remove", "clear"],
-    wrong: ["を中断させる", "を記録する", "を解決する"],
   },
   {
     no: 832,
@@ -7485,7 +6654,6 @@ const wordsDataSet = [
     kana: "プロヒビット",
     meaning: "を禁止する",
     synonyms: ["ban", "forbid"],
-    wrong: ["から取り除く", "を中断させる", "を記録する"],
   },
   {
     no: 833,
@@ -7494,7 +6662,6 @@ const wordsDataSet = [
     kana: "コンポーズ",
     meaning: "を構成する、を創作する",
     synonyms: ["constitute", "create"],
-    wrong: ["を禁止する", "から取り除く", "を中断させる"],
   },
   {
     no: 834,
@@ -7503,7 +6670,6 @@ const wordsDataSet = [
     kana: "ミスアンダスタンド",
     meaning: "を誤解する",
     synonyms: ["mistake", "misconstrue"],
-    wrong: ["を構成する", "を禁止する", "から取り除く"],
   },
   {
     no: 835,
@@ -7512,7 +6678,6 @@ const wordsDataSet = [
     kana: "パニッシュ",
     meaning: "を罰する、に損傷を与える",
     synonyms: ["penalize", "discipline"],
-    wrong: ["を誤解する", "を構成する", "を禁止する"],
   },
   {
     no: 836,
@@ -7521,7 +6686,6 @@ const wordsDataSet = [
     kana: "ルイン",
     meaning: "をだめにする、を破滅させる",
     synonyms: ["destroy", "wreck"],
-    wrong: ["を罰する", "を誤解する", "を構成する"],
   },
   {
     no: 837,
@@ -7530,7 +6694,6 @@ const wordsDataSet = [
     kana: "ディフェンド",
     meaning: "を防御する、を弁護する",
     synonyms: ["protect", "guard"],
-    wrong: ["をだめにする", "を罰する", "を誤解する"],
   },
   {
     no: 838,
@@ -7539,7 +6702,6 @@ const wordsDataSet = [
     kana: "エンブレイス",
     meaning: "を受け入れる、を抱擁する",
     synonyms: ["accept", "hug"],
-    wrong: ["を防御する", "をだめにする", "を罰する"],
   },
   {
     no: 839,
@@ -7548,7 +6710,6 @@ const wordsDataSet = [
     kana: "モディファイ",
     meaning: "を修正する、を緩和する",
     synonyms: ["change", "alter"],
-    wrong: ["を受け入れる", "を防御する", "をだめにする"],
   },
   {
     no: 840,
@@ -7557,7 +6718,6 @@ const wordsDataSet = [
     kana: "クオリファイ",
     meaning: "に資格を与える、資格がある",
     synonyms: ["entitle", "fit"],
-    wrong: ["を修正する", "を受け入れる", "を防御する"],
   },
   {
     no: 841,
@@ -7566,7 +6726,6 @@ const wordsDataSet = [
     kana: "パッション",
     meaning: "情熱、熱中",
     synonyms: ["enthusiasm", "zeal"],
-    wrong: ["教育課程", "管理", "議会"],
   },
   {
     no: 842,
@@ -7575,7 +6734,6 @@ const wordsDataSet = [
     kana: "エンスージアズム",
     meaning: "熱意、熱情",
     synonyms: ["passion", "zeal"],
-    wrong: ["情熱", "教育課程", "管理"],
   },
   {
     no: 843,
@@ -7584,7 +6742,6 @@ const wordsDataSet = [
     kana: "フェーズ",
     meaning: "段階、局面、側面",
     synonyms: ["stage", "aspect"],
-    wrong: ["熱意", "情熱", "教育課程"],
   },
   {
     no: 844,
@@ -7593,7 +6750,6 @@ const wordsDataSet = [
     kana: "モード",
     meaning: "方式、気分、形態",
     synonyms: ["method", "style"],
-    wrong: ["段階", "熱意", "情熱"],
   },
   {
     no: 845,
@@ -7602,7 +6758,6 @@ const wordsDataSet = [
     kana: "スパン",
     meaning: "期間、範囲",
     synonyms: ["period", "range"],
-    wrong: ["方式", "段階", "熱意"],
   },
   {
     no: 846,
@@ -7611,7 +6766,6 @@ const wordsDataSet = [
     kana: "グラビティ",
     meaning: "重力、引力、重大さ",
     synonyms: ["weight", "seriousness"],
-    wrong: ["期間", "方式", "段階"],
   },
   {
     no: 847,
@@ -7620,7 +6774,6 @@ const wordsDataSet = [
     kana: "オービット",
     meaning: "軌道",
     synonyms: ["trajectory", "path"],
-    wrong: ["重力", "期間", "方式"],
   },
   {
     no: 848,
@@ -7629,7 +6782,6 @@ const wordsDataSet = [
     kana: "アステロイド",
     meaning: "小惑星",
     synonyms: ["minor planet", "planetoid"],
-    wrong: ["軌道", "重力", "期間"],
   },
   {
     no: 849,
@@ -7638,7 +6790,6 @@ const wordsDataSet = [
     kana: "コア",
     meaning: "核心、芯",
     synonyms: ["center", "heart"],
-    wrong: ["小惑星", "軌道", "重力"],
   },
   {
     no: 850,
@@ -7647,7 +6798,6 @@ const wordsDataSet = [
     kana: "ソウル",
     meaning: "精神、魂、生気",
     synonyms: ["spirit", "mind"],
-    wrong: ["核心", "小惑星", "軌道"],
   },
   {
     no: 851,
@@ -7656,7 +6806,6 @@ const wordsDataSet = [
     kana: "ナーヴ",
     meaning: "神経、度胸",
     synonyms: ["courage", "grit"],
-    wrong: ["精神", "核心", "小惑星"],
   },
   {
     no: 852,
@@ -7665,7 +6814,6 @@ const wordsDataSet = [
     kana: "インフェクション",
     meaning: "感染、感染症",
     synonyms: ["contagion", "disease"],
-    wrong: ["神経", "精神", "核心"],
   },
   {
     no: 853,
@@ -7674,7 +6822,6 @@ const wordsDataSet = [
     kana: "モール",
     meaning: "ショッピングセンター",
     synonyms: ["shopping center", "arcade"],
-    wrong: ["感染", "神経", "精神"],
   },
   {
     no: 854,
@@ -7683,7 +6830,6 @@ const wordsDataSet = [
     kana: "グローサリー",
     meaning: "食料雑貨、食料雑貨店",
     synonyms: ["provision", "foodstore"],
-    wrong: ["モール", "感染", "神経"],
   },
   {
     no: 855,
@@ -7692,7 +6838,6 @@ const wordsDataSet = [
     kana: "ユーモア",
     meaning: "ユーモア、気分、機嫌",
     synonyms: ["comedy", "wit"],
-    wrong: ["食料雑貨", "モール", "感染"],
   },
   {
     no: 856,
@@ -7701,7 +6846,6 @@ const wordsDataSet = [
     kana: "インスティンクト",
     meaning: "本能、勘、直感",
     synonyms: ["intuition", "urge"],
-    wrong: ["ユーモア", "食料雑貨", "モール"],
   },
   {
     no: 857,
@@ -7710,7 +6854,6 @@ const wordsDataSet = [
     kana: "フェイス",
     meaning: "信頼、信仰",
     synonyms: ["trust", "belief"],
-    wrong: ["本能", "ユーモア", "食料雑貨"],
   },
   {
     no: 858,
@@ -7719,7 +6862,6 @@ const wordsDataSet = [
     kana: "カリッジ",
     meaning: "勇気",
     synonyms: ["bravery", "nerve"],
-    wrong: ["信頼", "本能", "ユーモア"],
   },
   {
     no: 859,
@@ -7728,7 +6870,6 @@ const wordsDataSet = [
     kana: "インセンティブ",
     meaning: "動機づけ、報奨金",
     synonyms: ["motivation", "stimulus"],
-    wrong: ["勇気", "信頼", "本能"],
   },
   {
     no: 860,
@@ -7737,7 +6878,6 @@ const wordsDataSet = [
     kana: "プロスペクト",
     meaning: "見込み、展望",
     synonyms: ["outlook", "expectation"],
-    wrong: ["動機づけ", "勇気", "信頼"],
   },
   {
     no: 861,
@@ -7746,7 +6886,6 @@ const wordsDataSet = [
     kana: "オブスタクル",
     meaning: "障害物",
     synonyms: ["barrier", "hurdle"],
-    wrong: ["見込み", "動機づけ", "勇気"],
   },
   {
     no: 862,
@@ -7755,7 +6894,6 @@ const wordsDataSet = [
     kana: "アーキテクチャ",
     meaning: "建築、建築様式",
     synonyms: ["structure", "building"],
-    wrong: ["障害物", "見込み", "動機づけ"],
   },
   {
     no: 863,
@@ -7764,7 +6902,6 @@ const wordsDataSet = [
     kana: "ステム",
     meaning: "茎、幹",
     synonyms: ["stalk", "trunk"],
-    wrong: ["建築", "障害物", "見込み"],
   },
   {
     no: 864,
@@ -7773,7 +6910,6 @@ const wordsDataSet = [
     kana: "イリュージョン",
     meaning: "錯覚、思い違い、幻想",
     synonyms: ["delusion", "phantasm"],
-    wrong: ["茎", "建築", "障害物"],
   },
   {
     no: 865,
@@ -7782,7 +6918,6 @@ const wordsDataSet = [
     kana: "ディスクリミネーション",
     meaning: "差別、区別",
     synonyms: ["bias", "distinction"],
-    wrong: ["錯覚", "茎", "建築"],
   },
   {
     no: 866,
@@ -7791,7 +6926,6 @@ const wordsDataSet = [
     kana: "シェイム",
     meaning: "恥、残念なこと",
     synonyms: ["disgrace", "humiliation"],
-    wrong: ["差別", "錯覚", "茎"],
   },
   {
     no: 867,
@@ -7800,7 +6934,6 @@ const wordsDataSet = [
     kana: "ドラウト",
     meaning: "干ばつ、不足",
     synonyms: ["dryness", "aridity"],
-    wrong: ["恥", "差別", "錯覚"],
   },
   {
     no: 868,
@@ -7809,7 +6942,6 @@ const wordsDataSet = [
     kana: "フレイヴァー",
     meaning: "風味、特色",
     synonyms: ["taste", "savor"],
-    wrong: ["干ばつ", "恥", "差別"],
   },
   {
     no: 869,
@@ -7818,7 +6950,6 @@ const wordsDataSet = [
     kana: "ポーション",
     meaning: "部分、1人前、割り当て",
     synonyms: ["part", "share"],
-    wrong: ["風味", "干ばつ", "恥"],
   },
   {
     no: 870,
@@ -7827,7 +6958,6 @@ const wordsDataSet = [
     kana: "レシピ",
     meaning: "調理法、手順、秘訣",
     synonyms: ["formula", "method"],
-    wrong: ["部分", "風味", "干ばつ"],
   },
   {
     no: 871,
@@ -7836,7 +6966,6 @@ const wordsDataSet = [
     kana: "ラグジュアリー",
     meaning: "ぜいたく品",
     synonyms: ["extravagance", "splendor"],
-    wrong: ["調理法", "部分", "風味"],
   },
   {
     no: 872,
@@ -7845,7 +6974,6 @@ const wordsDataSet = [
     kana: "チップ",
     meaning: "小片、破片、集積回路",
     synonyms: ["piece", "fragment"],
-    wrong: ["ぜいたく品", "調理法", "部分"],
   },
   {
     no: 873,
@@ -7854,7 +6982,6 @@ const wordsDataSet = [
     kana: "リチュアル",
     meaning: "儀式、習慣的行為",
     synonyms: ["ceremony", "rite"],
-    wrong: ["小片", "ぜいたく品", "調理法"],
   },
   {
     no: 874,
@@ -7863,7 +6990,6 @@ const wordsDataSet = [
     kana: "セイク",
     meaning: "ため、目的",
     synonyms: ["purpose", "benefit"],
-    wrong: ["儀式", "小片", "ぜいたく品"],
   },
   {
     no: 875,
@@ -7872,7 +6998,6 @@ const wordsDataSet = [
     kana: "プリフェクチャー",
     meaning: "県、府",
     synonyms: ["district", "province"],
-    wrong: ["ため", "儀式", "小片"],
   },
   {
     no: 876,
@@ -7881,7 +7006,6 @@ const wordsDataSet = [
     kana: "カウンシル",
     meaning: "議会、評議会",
     synonyms: ["committee", "board"],
-    wrong: ["県", "ため", "儀式"],
   },
   {
     no: 877,
@@ -7890,7 +7014,6 @@ const wordsDataSet = [
     kana: "アドミニストレーション",
     meaning: "管理、行政、政府",
     synonyms: ["management", "government"],
-    wrong: ["議会", "県", "ため"],
   },
   {
     no: 878,
@@ -7899,7 +7022,6 @@ const wordsDataSet = [
     kana: "カリキュラム",
     meaning: "教育課程",
     synonyms: ["syllabus", "course"],
-    wrong: ["管理", "議会", "県"],
   },
   {
     no: 879,
@@ -7908,7 +7030,6 @@ const wordsDataSet = [
     kana: "プレシャス",
     meaning: "貴重な、高価な",
     synonyms: ["valuable", "dear"],
-    wrong: ["成熟した", "着実な", "重大な"],
   },
   {
     no: 880,
@@ -7917,7 +7038,6 @@ const wordsDataSet = [
     kana: "ジェネラス",
     meaning: "寛大な、気前のよい",
     synonyms: ["liberal", "charitable"],
-    wrong: ["貴重な", "成熟した", "着実な"],
   },
   {
     no: 881,
@@ -7926,7 +7046,6 @@ const wordsDataSet = [
     kana: "カジュアル",
     meaning: "何気ない、形式ばらない",
     synonyms: ["informal", "relaxed"],
-    wrong: ["寛大な", "貴重な", "成熟した"],
   },
   {
     no: 882,
@@ -7935,7 +7054,6 @@ const wordsDataSet = [
     kana: "オプティミスティック",
     meaning: "楽観的な",
     synonyms: ["positive", "hopeful"],
-    wrong: ["何気ない", "寛大な", "貴重な"],
   },
   {
     no: 883,
@@ -7944,7 +7062,6 @@ const wordsDataSet = [
     kana: "ラフ",
     meaning: "粗い、大まかな、乱暴な",
     synonyms: ["coarse", "crude"],
-    wrong: ["楽観的な", "何気ない", "寛大な"],
   },
   {
     no: 884,
@@ -7953,7 +7070,6 @@ const wordsDataSet = [
     kana: "アンプレザント",
     meaning: "不愉快な、不親切な",
     synonyms: ["disagreeable", "offensive"],
-    wrong: ["粗い", "楽観的な", "何気ない"],
   },
   {
     no: 885,
@@ -7962,7 +7078,6 @@ const wordsDataSet = [
     kana: "アークティック",
     meaning: "北極の",
     synonyms: ["polar", "northern"],
-    wrong: ["不愉快な", "粗い", "楽観的な"],
   },
   {
     no: 886,
@@ -7971,7 +7086,6 @@ const wordsDataSet = [
     kana: "アルティメット",
     meaning: "究極の",
     synonyms: ["final", "utmost"],
-    wrong: ["北極の", "不愉快な", "粗い"],
   },
   {
     no: 887,
@@ -7980,7 +7094,6 @@ const wordsDataSet = [
     kana: "デフ",
     meaning: "耳が聞こえない",
     synonyms: ["hearing-impaired", "stone-deaf"],
-    wrong: ["究極の", "北極の", "不愉快な"],
   },
   {
     no: 888,
@@ -7989,7 +7102,6 @@ const wordsDataSet = [
     kana: "ジェニュイン",
     meaning: "本物の、偽りのない",
     synonyms: ["real", "authentic"],
-    wrong: ["耳が聞こえない", "究極の", "北極の"],
   },
   {
     no: 889,
@@ -7998,7 +7110,6 @@ const wordsDataSet = [
     kana: "マニュアル",
     meaning: "手を使う、手動式の",
     synonyms: ["hand-operated", "physical"],
-    wrong: ["本物の", "耳が聞こえない", "究極の"],
   },
   {
     no: 890,
@@ -8007,7 +7118,6 @@ const wordsDataSet = [
     kana: "メカニカル",
     meaning: "機械の、機械的な",
     synonyms: ["automatic", "machine-like"],
-    wrong: ["手動式の", "本物の", "耳が聞こえない"],
   },
   {
     no: 891,
@@ -8016,7 +7126,6 @@ const wordsDataSet = [
     kana: "インスタント",
     meaning: "即時の、即席の",
     synonyms: ["immediate", "prompt"],
-    wrong: ["機械の", "手動式の", "本物の"],
   },
   {
     no: 892,
@@ -8025,7 +7134,6 @@ const wordsDataSet = [
     kana: "スペア",
     meaning: "余分の、予備の",
     synonyms: ["extra", "alternative"],
-    wrong: ["即時の", "機械の", "手動式の"],
   },
   {
     no: 893,
@@ -8034,7 +7142,6 @@ const wordsDataSet = [
     kana: "イミューン",
     meaning: "免疫を持つ、免れた",
     synonyms: ["resistant", "exempt"],
-    wrong: ["余分の", "即時の", "機械の"],
   },
   {
     no: 894,
@@ -8043,7 +7150,6 @@ const wordsDataSet = [
     kana: "ハーシュ",
     meaning: "厳しい、不快な",
     synonyms: ["severe", "strict"],
-    wrong: ["免疫を持つ", "余分の", "即時の"],
   },
   {
     no: 895,
@@ -8052,7 +7158,6 @@ const wordsDataSet = [
     kana: "コレクティブ",
     meaning: "集団の、共同の",
     synonyms: ["joint", "shared"],
-    wrong: ["厳しい", "免疫を持つ", "余分の"],
   },
   {
     no: 896,
@@ -8061,7 +7166,6 @@ const wordsDataSet = [
     kana: "イネヴィタブル",
     meaning: "避けられない",
     synonyms: ["unavoidable", "certain"],
-    wrong: ["集団の", "厳しい", "免疫を持つ"],
   },
   {
     no: 897,
@@ -8070,7 +7174,6 @@ const wordsDataSet = [
     kana: "プロファウンド",
     meaning: "重大な、深い、難解な",
     synonyms: ["deep", "significant"],
-    wrong: ["避けられない", "集団の", "厳しい"],
   },
   {
     no: 898,
@@ -8079,7 +7182,6 @@ const wordsDataSet = [
     kana: "ステディ",
     meaning: "着実な、一定の、安定した",
     synonyms: ["stable", "constant"],
-    wrong: ["重大な", "避けられない", "集団の"],
   },
   {
     no: 899,
@@ -8088,7 +7190,6 @@ const wordsDataSet = [
     kana: "マチュア",
     meaning: "成熟した、熟した",
     synonyms: ["ripe", "adult"],
-    wrong: ["着実な", "重大な", "避けられない"],
   },
   {
     no: 900,
@@ -8097,7 +7198,6 @@ const wordsDataSet = [
     kana: "ライクワイズ",
     meaning: "同様に",
     synonyms: ["similarly", "also"],
-    wrong: ["それにもかかわらず", "結局", "前へ"],
   },
   {
     no: 901,
@@ -8106,7 +7206,6 @@ const wordsDataSet = [
     kana: "チェイス",
     meaning: "追跡する、追求する",
     synonyms: ["pursue", "track"],
-    wrong: ["を実現させる", "に相談する", "に立ち向かう"],
   },
   {
     no: 902,
@@ -8115,7 +7214,6 @@ const wordsDataSet = [
     kana: "スー",
     meaning: "告訴する、訴訟を起こす",
     synonyms: ["prosecute", "litigate"],
-    wrong: ["追跡する", "を実現させる", "に相談する"],
   },
   {
     no: 903,
@@ -8124,7 +7222,6 @@ const wordsDataSet = [
     kana: "ゲイズ",
     meaning: "じっと見る",
     synonyms: ["stare", "peer"],
-    wrong: ["告訴する", "追跡する", "を実現させる"],
   },
   {
     no: 904,
@@ -8133,7 +7230,6 @@ const wordsDataSet = [
     kana: "スリップ",
     meaning: "滑る、滑り落ちる、そっと動く",
     synonyms: ["slide", "glide"],
-    wrong: ["じっと見る", "告訴する", "追跡する"],
   },
   {
     no: 905,
@@ -8142,7 +7238,6 @@ const wordsDataSet = [
     kana: "ロード",
     meaning: "に積む、に負わせる",
     synonyms: ["burden", "fill"],
-    wrong: ["滑る", "じっと見る", "告訴する"],
   },
   {
     no: 906,
@@ -8151,7 +7246,6 @@ const wordsDataSet = [
     kana: "オーヴァーウェルム",
     meaning: "を圧倒する、打ちのめす",
     synonyms: ["overpower", "defeat"],
-    wrong: ["に積む", "滑る", "じっと見る"],
   },
   {
     no: 907,
@@ -8160,7 +7254,6 @@ const wordsDataSet = [
     kana: "ワンダー",
     meaning: "歩き回る、それる",
     synonyms: ["roam", "stray"],
-    wrong: ["を圧倒する", "に積む", "滑る"],
   },
   {
     no: 908,
@@ -8169,7 +7262,6 @@ const wordsDataSet = [
     kana: "フロート",
     meaning: "漂う、浮かぶ",
     synonyms: ["drift", "hover"],
-    wrong: ["歩き回る", "を圧倒する", "に積む"],
   },
   {
     no: 909,
@@ -8178,7 +7270,6 @@ const wordsDataSet = [
     kana: "ポア",
     meaning: "注ぐ、激しく降る",
     synonyms: ["stream", "flow"],
-    wrong: ["漂う", "歩き回る", "を圧倒する"],
   },
   {
     no: 910,
@@ -8187,7 +7278,6 @@ const wordsDataSet = [
     kana: "サブスティチュート",
     meaning: "代わりに使う、代理をする",
     synonyms: ["replace", "exchange"],
-    wrong: ["注ぐ", "漂う", "歩き回る"],
   },
   {
     no: 911,
@@ -8196,7 +7286,6 @@ const wordsDataSet = [
     kana: "プロナウンス",
     meaning: "発音する、宣言する",
     synonyms: ["articulate", "declare"],
-    wrong: ["代わりに使う", "注ぐ", "漂う"],
   },
   {
     no: 912,
@@ -8205,7 +7294,6 @@ const wordsDataSet = [
     kana: "シュリンク",
     meaning: "縮む、減少する、ひるむ",
     synonyms: ["contract", "decrease"],
-    wrong: ["発音する", "代わりに使う", "注ぐ"],
   },
   {
     no: 913,
@@ -8214,7 +7302,6 @@ const wordsDataSet = [
     kana: "リストア",
     meaning: "を回復させる、修復する",
     synonyms: ["recover", "repair"],
-    wrong: ["縮む", "発音する", "代わりに使う"],
   },
   {
     no: 914,
@@ -8223,7 +7310,6 @@ const wordsDataSet = [
     kana: "トリガー",
     meaning: "を引き起こす、のきっかけとなる",
     synonyms: ["cause", "spark"],
-    wrong: ["を回復させる", "縮む", "発音する"],
   },
   {
     no: 915,
@@ -8232,7 +7318,6 @@ const wordsDataSet = [
     kana: "グラブ",
     meaning: "つかむ、横取りする",
     synonyms: ["seize", "snatch"],
-    wrong: ["を引き起こす", "を回復させる", "縮む"],
   },
   {
     no: 916,
@@ -8241,7 +7326,6 @@ const wordsDataSet = [
     kana: "リテイン",
     meaning: "を保持する、覚えている",
     synonyms: ["keep", "maintain"],
-    wrong: ["つかむ", "を引き起こす", "を回復させる"],
   },
   {
     no: 917,
@@ -8250,7 +7334,6 @@ const wordsDataSet = [
     kana: "リプロデュース",
     meaning: "を複製する、繁殖する",
     synonyms: ["copy", "breed"],
-    wrong: ["を保持する", "つかむ", "を引き起こす"],
   },
   {
     no: 918,
@@ -8259,7 +7342,6 @@ const wordsDataSet = [
     kana: "ボブ",
     meaning: "上下に動く、急に動く",
     synonyms: ["bounce", "jerk"],
-    wrong: ["を複製する", "を保持する", "つかむ"],
   },
   {
     no: 919,
@@ -8268,7 +7350,6 @@ const wordsDataSet = [
     kana: "エンターテイン",
     meaning: "を楽しませる、もてなす",
     synonyms: ["amuse", "please"],
-    wrong: ["上下に動く", "を複製する", "を保持する"],
   },
   {
     no: 920,
@@ -8277,7 +7358,6 @@ const wordsDataSet = [
     kana: "インターフィア",
     meaning: "干渉する、邪魔する",
     synonyms: ["meddle", "obstruct"],
-    wrong: ["を楽しませる", "上下に動く", "を複製する"],
   },
   {
     no: 921,
@@ -8286,7 +7366,6 @@ const wordsDataSet = [
     kana: "カルティベート",
     meaning: "を養う、耕す",
     synonyms: ["grow", "develop"],
-    wrong: ["干渉する", "を楽しませる", "上下に動く"],
   },
   {
     no: 922,
@@ -8295,7 +7374,6 @@ const wordsDataSet = [
     kana: "アンダーライ",
     meaning: "の根底にある",
     synonyms: ["form the basis of", "support"],
-    wrong: ["を養う", "干渉する", "を楽しませる"],
   },
   {
     no: 923,
@@ -8304,7 +7382,6 @@ const wordsDataSet = [
     kana: "アンティシペイト",
     meaning: "を予期する、楽しみに待つ",
     synonyms: ["expect", "foresee"],
-    wrong: ["の根底にある", "を養う", "干渉する"],
   },
   {
     no: 924,
@@ -8313,7 +7390,6 @@ const wordsDataSet = [
     kana: "ジャスティファイ",
     meaning: "を正当化する",
     synonyms: ["defend", "validate"],
-    wrong: ["を予期する", "の根底にある", "を養う"],
   },
   {
     no: 925,
@@ -8322,7 +7398,6 @@ const wordsDataSet = [
     kana: "レギュレイト",
     meaning: "を規制する、調整する",
     synonyms: ["control", "adjust"],
-    wrong: ["を正当化する", "を予期する", "の根底にある"],
   },
   {
     no: 926,
@@ -8331,7 +7406,6 @@ const wordsDataSet = [
     kana: "スキャン",
     meaning: "を走査する、ざっと見る",
     synonyms: ["examine", "browse"],
-    wrong: ["を規制する", "を正当化する", "を予期する"],
   },
   {
     no: 927,
@@ -8340,7 +7414,6 @@ const wordsDataSet = [
     kana: "クラシファイ",
     meaning: "を分類する",
     synonyms: ["categorize", "sort"],
-    wrong: ["を走査する", "を規制する", "を正当化する"],
   },
   {
     no: 928,
@@ -8349,7 +7422,6 @@ const wordsDataSet = [
     kana: "サブミット",
     meaning: "を提出する、従う",
     synonyms: ["hand in", "yield"],
-    wrong: ["を分類する", "を走査する", "を規制する"],
   },
   {
     no: 929,
@@ -8358,7 +7430,6 @@ const wordsDataSet = [
     kana: "ポーズ",
     meaning: "中止する、立ち止まる",
     synonyms: ["stop", "rest"],
-    wrong: ["を提出する", "を分類する", "を走査する"],
   },
   {
     no: 930,
@@ -8367,7 +7438,6 @@ const wordsDataSet = [
     kana: "リーン",
     meaning: "傾く、寄りかかる",
     synonyms: ["tilt", "bend"],
-    wrong: ["中止する", "を提出する", "を分類する"],
   },
   {
     no: 931,
@@ -8376,7 +7446,6 @@ const wordsDataSet = [
     kana: "バンプ",
     meaning: "ぶつかる",
     synonyms: ["hit", "crash"],
-    wrong: ["傾く", "中止する", "を提出する"],
   },
   {
     no: 932,
@@ -8385,7 +7454,6 @@ const wordsDataSet = [
     kana: "フォールド",
     meaning: "を折り畳む、組む",
     synonyms: ["bend", "wrap"],
-    wrong: ["ぶつかる", "傾く", "中止する"],
   },
   {
     no: 933,
@@ -8394,7 +7462,6 @@ const wordsDataSet = [
     kana: "ヘジテイト",
     meaning: "躊躇する、ためらう",
     synonyms: ["pause", "waver"],
-    wrong: ["を折り畳む", "ぶつかる", "傾く"],
   },
   {
     no: 934,
@@ -8403,7 +7470,6 @@ const wordsDataSet = [
     kana: "ポンプ",
     meaning: "ポンプで送り込む、くみ出す",
     synonyms: ["inject", "draw"],
-    wrong: ["躊躇する", "を折り畳む", "ぶつかる"],
   },
   {
     no: 935,
@@ -8412,7 +7478,6 @@ const wordsDataSet = [
     kana: "マウント",
     meaning: "据えつける、に乗る、増える",
     synonyms: ["climb", "rise"],
-    wrong: ["ポンプで送り込む", "躊躇する", "を折り畳む"],
   },
   {
     no: 936,
@@ -8421,7 +7486,6 @@ const wordsDataSet = [
     kana: "エクシード",
     meaning: "を超える、に勝る",
     synonyms: ["surpass", "outdo"],
-    wrong: ["据えつける", "ポンプで送り込む", "躊躇する"],
   },
   {
     no: 937,
@@ -8430,7 +7494,6 @@ const wordsDataSet = [
     kana: "アンダーゴー",
     meaning: "を経験する、受ける",
     synonyms: ["experience", "suffer"],
-    wrong: ["を超える", "据えつける", "ポンプで送り込む"],
   },
   {
     no: 938,
@@ -8439,7 +7502,6 @@ const wordsDataSet = [
     kana: "コンフロント",
     meaning: "に立ち向かう",
     synonyms: ["face", "challenge"],
-    wrong: ["を経験する", "を超える", "据えつける"],
   },
   {
     no: 939,
@@ -8448,7 +7510,6 @@ const wordsDataSet = [
     kana: "コンサルト",
     meaning: "に相談する、を参照する",
     synonyms: ["refer to", "ask"],
-    wrong: ["に立ち向かう", "を経験する", "を超える"],
   },
   {
     no: 940,
@@ -8457,7 +7518,6 @@ const wordsDataSet = [
     kana: "フルフィル",
     meaning: "を実現させる、果たす",
     synonyms: ["achieve", "satisfy"],
-    wrong: ["に相談する", "に立ち向かう", "を経験する"],
   },
   {
     no: 941,
@@ -8466,7 +7526,6 @@ const wordsDataSet = [
     kana: "プリビレッジ",
     meaning: "特権、特典",
     synonyms: ["advantage", "right"],
-    wrong: ["願望", "魅力", "混合物"],
   },
   {
     no: 942,
@@ -8475,7 +7534,6 @@ const wordsDataSet = [
     kana: "フォーメーション",
     meaning: "形成、構成",
     synonyms: ["creation", "structure"],
-    wrong: ["特権", "願望", "魅力"],
   },
   {
     no: 943,
@@ -8484,7 +7542,6 @@ const wordsDataSet = [
     kana: "ディメンション",
     meaning: "側面、次元、寸法",
     synonyms: ["aspect", "size"],
-    wrong: ["形成", "特権", "願望"],
   },
   {
     no: 944,
@@ -8493,7 +7550,6 @@ const wordsDataSet = [
     kana: "ニューロン",
     meaning: "ニューロン、神経単位",
     synonyms: ["nerve cell", "axon"],
-    wrong: ["側面", "形成", "特権"],
   },
   {
     no: 945,
@@ -8502,7 +7558,6 @@ const wordsDataSet = [
     kana: "センセーション",
     meaning: "感覚、大評判",
     synonyms: ["feeling", "perception"],
-    wrong: ["ニューロン", "側面", "形成"],
   },
   {
     no: 946,
@@ -8511,7 +7566,6 @@ const wordsDataSet = [
     kana: "チャート",
     meaning: "図、グラフ",
     synonyms: ["graph", "map"],
-    wrong: ["感覚", "ニューロン", "側面"],
   },
   {
     no: 947,
@@ -8520,7 +7574,6 @@ const wordsDataSet = [
     kana: "ジオグラフィー",
     meaning: "地理、地理学",
     synonyms: ["topography", "earth science"],
-    wrong: ["図", "感覚", "ニューロン"],
   },
   {
     no: 948,
@@ -8529,7 +7582,6 @@ const wordsDataSet = [
     kana: "パネル",
     meaning: "一団、討論者一同",
     synonyms: ["committee", "board"],
-    wrong: ["地理", "図", "感覚"],
   },
   {
     no: 949,
@@ -8538,7 +7590,6 @@ const wordsDataSet = [
     kana: "セメスター",
     meaning: "学期",
     synonyms: ["term", "trimester"],
-    wrong: ["一団", "地理", "図"],
   },
   {
     no: 950,
@@ -8547,7 +7598,6 @@ const wordsDataSet = [
     kana: "ワークフォース",
     meaning: "労働人口、全従業員",
     synonyms: ["labor force", "employees"],
-    wrong: ["学期", "一団", "地理"],
   },
   {
     no: 951,
@@ -8556,7 +7606,6 @@ const wordsDataSet = [
     kana: "ミル",
     meaning: "製造工場、製粉所",
     synonyms: ["factory", "plant"],
-    wrong: ["労働人口", "学期", "一団"],
   },
   {
     no: 952,
@@ -8565,7 +7614,6 @@ const wordsDataSet = [
     kana: "アビューズ",
     meaning: "乱用、虐待",
     synonyms: ["misuse", "mistreatment"],
-    wrong: ["製造工場", "労働人口", "学期"],
   },
   {
     no: 953,
@@ -8574,7 +7622,6 @@ const wordsDataSet = [
     kana: "バイス",
     meaning: "悪、欠点",
     synonyms: ["sin", "evil"],
-    wrong: ["乱用", "製造工場", "労働人口"],
   },
   {
     no: 954,
@@ -8583,7 +7630,6 @@ const wordsDataSet = [
     kana: "フェイト",
     meaning: "運命、結末",
     synonyms: ["destiny", "doom"],
-    wrong: ["悪", "乱用", "製造工場"],
   },
   {
     no: 955,
@@ -8592,7 +7638,6 @@ const wordsDataSet = [
     kana: "トラジェディ",
     meaning: "悲劇",
     synonyms: ["disaster", "catastrophe"],
-    wrong: ["運命", "悪", "乱用"],
   },
   {
     no: 956,
@@ -8601,7 +7646,6 @@ const wordsDataSet = [
     kana: "シナリオ",
     meaning: "筋書き、事態",
     synonyms: ["outline", "plot"],
-    wrong: ["悲劇", "運命", "悪"],
   },
   {
     no: 957,
@@ -8610,7 +7654,6 @@ const wordsDataSet = [
     kana: "アレルギー",
     meaning: "アレルギー",
     synonyms: ["sensitivity", "reaction"],
-    wrong: ["筋書き", "悲劇", "運命"],
   },
   {
     no: 958,
@@ -8619,7 +7662,6 @@ const wordsDataSet = [
     kana: "ウウンド",
     meaning: "傷、痛手",
     synonyms: ["injury", "cut"],
-    wrong: ["アレルギー", "筋書き", "悲劇"],
   },
   {
     no: 959,
@@ -8628,7 +7670,6 @@ const wordsDataSet = [
     kana: "アンチバイオティック",
     meaning: "抗生物質",
     synonyms: ["antibacterial", "drug"],
-    wrong: ["傷", "アレルギー", "筋書き"],
   },
   {
     no: 960,
@@ -8637,7 +7678,6 @@ const wordsDataSet = [
     kana: "ワクチン",
     meaning: "ワクチン",
     synonyms: ["inoculation", "immunization"],
-    wrong: ["抗生物質", "傷", "アレルギー"],
   },
   {
     no: 961,
@@ -8646,7 +7686,6 @@ const wordsDataSet = [
     kana: "メタファー",
     meaning: "隠喩、比喩",
     synonyms: ["figure of speech", "symbol"],
-    wrong: ["ワクチン", "抗生物質", "傷"],
   },
   {
     no: 962,
@@ -8655,7 +7694,6 @@ const wordsDataSet = [
     kana: "フォーク",
     meaning: "人々、家族",
     synonyms: ["people", "family"],
-    wrong: ["隠喩", "ワクチン", "抗生物質"],
   },
   {
     no: 963,
@@ -8664,7 +7702,6 @@ const wordsDataSet = [
     kana: "フェア",
     meaning: "料金",
     synonyms: ["fee", "charge"],
-    wrong: ["人々", "隠喩", "ワクチン"],
   },
   {
     no: 964,
@@ -8673,7 +7710,6 @@ const wordsDataSet = [
     kana: "トランジション",
     meaning: "移り変わり、過渡期",
     synonyms: ["change", "shift"],
-    wrong: ["料金", "人々", "隠喩"],
   },
   {
     no: 965,
@@ -8682,7 +7718,6 @@ const wordsDataSet = [
     kana: "マキシマム",
     meaning: "最大限",
     synonyms: ["limit", "peak"],
-    wrong: ["移り変わり", "料金", "人々"],
   },
   {
     no: 966,
@@ -8691,7 +7726,6 @@ const wordsDataSet = [
     kana: "ギャラクシー",
     meaning: "銀河、銀河系",
     synonyms: ["milky way", "system"],
-    wrong: ["最大限", "移り変わり", "料金"],
   },
   {
     no: 967,
@@ -8700,7 +7734,6 @@ const wordsDataSet = [
     kana: "ミネラル",
     meaning: "鉱物、ミネラル",
     synonyms: ["ore", "nutritive"],
-    wrong: ["銀河", "最大限", "移り変わり"],
   },
   {
     no: 968,
@@ -8709,7 +7742,6 @@ const wordsDataSet = [
     kana: "スケルトン",
     meaning: "骨格、骨組み",
     synonyms: ["framework", "structure"],
-    wrong: ["鉱物", "銀河", "最大限"],
   },
   {
     no: 969,
@@ -8718,7 +7750,6 @@ const wordsDataSet = [
     kana: "カウンターパート",
     meaning: "相当する物",
     synonyms: ["equivalent", "match"],
-    wrong: ["骨格", "鉱物", "銀河"],
   },
   {
     no: 970,
@@ -8727,7 +7758,6 @@ const wordsDataSet = [
     kana: "ストローク",
     meaning: "脳卒中、打つこと",
     synonyms: ["attack", "blow"],
-    wrong: ["相当する物", "骨格", "鉱物"],
   },
   {
     no: 971,
@@ -8736,7 +7766,6 @@ const wordsDataSet = [
     kana: "ペデストリアン",
     meaning: "歩行者",
     synonyms: ["walker", "passerby"],
-    wrong: ["脳卒中", "相当する物", "骨格"],
   },
   {
     no: 972,
@@ -8745,7 +7774,6 @@ const wordsDataSet = [
     kana: "トレイル",
     meaning: "小道、手がかり",
     synonyms: ["path", "track"],
-    wrong: ["歩行者", "脳卒中", "相当する物"],
   },
   {
     no: 973,
@@ -8754,7 +7782,6 @@ const wordsDataSet = [
     kana: "エコロジー",
     meaning: "生態学、環境保護",
     synonyms: ["bionomics", "environment"],
-    wrong: ["小道", "歩行者", "脳卒中"],
   },
   {
     no: 974,
@@ -8763,7 +7790,6 @@ const wordsDataSet = [
     kana: "シブリング",
     meaning: "きょうだい",
     synonyms: ["brother", "sister"],
-    wrong: ["生態学", "小道", "歩行者"],
   },
   {
     no: 975,
@@ -8772,7 +7798,6 @@ const wordsDataSet = [
     kana: "レイシオ",
     meaning: "比率",
     synonyms: ["proportion", "rate"],
-    wrong: ["きょうだい", "生態学", "小道"],
   },
   {
     no: 976,
@@ -8781,7 +7806,6 @@ const wordsDataSet = [
     kana: "ミクスチャー",
     meaning: "混合物",
     synonyms: ["blend", "combination"],
-    wrong: ["比率", "きょうだい", "生態学"],
   },
   {
     no: 977,
@@ -8790,7 +7814,6 @@ const wordsDataSet = [
     kana: "チャーム",
     meaning: "魅力、お守り",
     synonyms: ["appeal", "fascination"],
-    wrong: ["混合物", "比率", "きょうだい"],
   },
   {
     no: 978,
@@ -8799,7 +7822,6 @@ const wordsDataSet = [
     kana: "アンビション",
     meaning: "願望、野望",
     synonyms: ["goal", "aspiration"],
-    wrong: ["魅力", "混合物", "比率"],
   },
   {
     no: 979,
@@ -8808,7 +7830,6 @@ const wordsDataSet = [
     kana: "プロミネント",
     meaning: "卓越した、目立つ",
     synonyms: ["notable", "outstanding"],
-    wrong: ["熱心な", "謙虚な", "精神の"],
   },
   {
     no: 980,
@@ -8817,7 +7838,6 @@ const wordsDataSet = [
     kana: "ラディカル",
     meaning: "急進的な、根本的な",
     synonyms: ["fundamental", "drastic"],
-    wrong: ["卓越した", "熱心な", "謙虚な"],
   },
   {
     no: 981,
@@ -8826,7 +7846,6 @@ const wordsDataSet = [
     kana: "プロンプト",
     meaning: "即座の、迅速な",
     synonyms: ["immediate", "quick"],
-    wrong: ["急進的な", "卓越した", "熱心な"],
   },
   {
     no: 982,
@@ -8835,7 +7854,6 @@ const wordsDataSet = [
     kana: "インフォーマル",
     meaning: "形式ばらない、くだけた",
     synonyms: ["casual", "relaxed"],
-    wrong: ["即座の", "急進的な", "卓越した"],
   },
   {
     no: 983,
@@ -8844,7 +7862,6 @@ const wordsDataSet = [
     kana: "ミューチュアル",
     meaning: "相互の、共通の",
     synonyms: ["reciprocal", "shared"],
-    wrong: ["形式ばらない", "即座の", "急進的な"],
   },
   {
     no: 984,
@@ -8853,7 +7870,6 @@ const wordsDataSet = [
     kana: "ニュートラル",
     meaning: "中立の",
     synonyms: ["impartial", "unaligned"],
-    wrong: ["相互の", "形式ばらない", "即座の"],
   },
   {
     no: 985,
@@ -8862,7 +7878,6 @@ const wordsDataSet = [
     kana: "アラート",
     meaning: "警戒して、敏速な",
     synonyms: ["watchful", "vigilant"],
-    wrong: ["中立の", "相互の", "形式ばらない"],
   },
   {
     no: 986,
@@ -8871,7 +7886,6 @@ const wordsDataSet = [
     kana: "マグネティック",
     meaning: "磁気の、人を引きつける",
     synonyms: ["attractive", "mesmerizing"],
-    wrong: ["警戒して", "中立の", "相互の"],
   },
   {
     no: 987,
@@ -8880,7 +7894,6 @@ const wordsDataSet = [
     kana: "ポーラー",
     meaning: "極地の",
     synonyms: ["arctic", "antarctic"],
-    wrong: ["磁気の", "警戒して", "中立の"],
   },
   {
     no: 988,
@@ -8889,7 +7902,6 @@ const wordsDataSet = [
     kana: "フルーエント",
     meaning: "流ちょうな",
     synonyms: ["articulate", "smooth"],
-    wrong: ["極地の", "磁気の", "警戒して"],
   },
   {
     no: 989,
@@ -8898,7 +7910,6 @@ const wordsDataSet = [
     kana: "エクスターナル",
     meaning: "外部の、対外的な",
     synonyms: ["outer", "outside"],
-    wrong: ["流ちょうな", "極地の", "磁気の"],
   },
   {
     no: 990,
@@ -8907,7 +7918,6 @@ const wordsDataSet = [
     kana: "パッシブ",
     meaning: "受動的な、消極的な",
     synonyms: ["inactive", "submissive"],
-    wrong: ["外部の", "流ちょうな", "極地の"],
   },
   {
     no: 991,
@@ -8916,7 +7926,6 @@ const wordsDataSet = [
     kana: "オーフル",
     meaning: "ひどい、嫌な、ものすごい",
     synonyms: ["terrible", "dreadful"],
-    wrong: ["受動的な", "外部の", "流ちょうな"],
   },
   {
     no: 992,
@@ -8925,7 +7934,6 @@ const wordsDataSet = [
     kana: "アンリレイテッド",
     meaning: "無関係の",
     synonyms: ["unconnected", "independent"],
-    wrong: ["ひどい", "受動的な", "外部の"],
   },
   {
     no: 993,
@@ -8934,7 +7942,6 @@ const wordsDataSet = [
     kana: "クルーエル",
     meaning: "残酷な、むごい",
     synonyms: ["brutal", "merciless"],
-    wrong: ["無関係の", "ひどい", "受動的な"],
   },
   {
     no: 994,
@@ -8943,7 +7950,6 @@ const wordsDataSet = [
     kana: "フェイク",
     meaning: "見せかけだけの",
     synonyms: ["false", "imitation"],
-    wrong: ["残酷な", "無関係の", "ひどい"],
   },
   {
     no: 995,
@@ -8952,7 +7958,6 @@ const wordsDataSet = [
     kana: "ヴァルネラブル",
     meaning: "弱い、もろい、傷つきやすい",
     synonyms: ["susceptible", "fragile"],
-    wrong: ["見せかけだけの", "残酷な", "無関係の"],
   },
   {
     no: 996,
@@ -8961,7 +7966,6 @@ const wordsDataSet = [
     kana: "アージェント",
     meaning: "緊急の",
     synonyms: ["pressing", "critical"],
-    wrong: ["弱い", "見せかけだけの", "残酷な"],
   },
   {
     no: 997,
@@ -8970,7 +7974,6 @@ const wordsDataSet = [
     kana: "スピリチュアル",
     meaning: "精神の、霊的な",
     synonyms: ["mental", "soulful"],
-    wrong: ["緊急の", "弱い", "見せかけだけの"],
   },
   {
     no: 998,
@@ -8979,7 +7982,6 @@ const wordsDataSet = [
     kana: "モデスト",
     meaning: "謙虚な、適度な",
     synonyms: ["humble", "moderate"],
-    wrong: ["精神の", "緊急の", "弱い"],
   },
   {
     no: 999,
@@ -8988,7 +7990,6 @@ const wordsDataSet = [
     kana: "キーン",
     meaning: "熱心な、鋭敏な",
     synonyms: ["eager", "sharp"],
-    wrong: ["謙虚な", "精神の", "緊急の"],
   },
   {
     no: 1000,
@@ -8997,7 +7998,6 @@ const wordsDataSet = [
     kana: "ナンザレス",
     meaning: "それにもかかわらず",
     synonyms: ["nevertheless", "however"],
-    wrong: ["同様に", "それゆえ", "いくぶん"],
   },
   {
     no: 1001,
@@ -9006,7 +8006,6 @@ const wordsDataSet = [
     kana: "ネゴシエイト",
     meaning: "交渉する、取り決める",
     synonyms: ["bargain", "discuss"],
-    wrong: ["それにもかかわらず", "熱心な", "謙虚な"],
   },
   {
     no: 1002,
@@ -9015,7 +8014,6 @@ const wordsDataSet = [
     kana: "グラスプ",
     meaning: "を把握する、しっかり握る",
     synonyms: ["understand", "grip"],
-    wrong: ["交渉する", "それにもかかわらず", "熱心な"],
   },
   {
     no: 1003,
@@ -9024,7 +8022,6 @@ const wordsDataSet = [
     kana: "ドネイト",
     meaning: "を寄付する、提供する",
     synonyms: ["contribute", "give"],
-    wrong: ["を把握する", "交渉する", "それにもかかわらず"],
   },
   {
     no: 1004,
@@ -9033,7 +8030,6 @@ const wordsDataSet = [
     kana: "アレスト",
     meaning: "を逮捕する、止める",
     synonyms: ["capture", "stop"],
-    wrong: ["を寄付する", "を把握する", "交渉する"],
   },
   {
     no: 1005,
@@ -9042,7 +8038,6 @@ const wordsDataSet = [
     kana: "クラック",
     meaning: "ひびが入る",
     synonyms: ["break", "split"],
-    wrong: ["を逮捕する", "を寄付する", "を把握する"],
   },
   {
     no: 1006,
@@ -9051,7 +8046,6 @@ const wordsDataSet = [
     kana: "タップ",
     meaning: "軽くたたく",
     synonyms: ["hit", "pat"],
-    wrong: ["ひびが入る", "を逮捕する", "を寄付する"],
   },
   {
     no: 1007,
@@ -9060,7 +8054,6 @@ const wordsDataSet = [
     kana: "スプリット",
     meaning: "を分割する、分裂する",
     synonyms: ["divide", "break"],
-    wrong: ["軽くたたく", "ひびが入る", "を逮捕する"],
   },
   {
     no: 1008,
@@ -9069,7 +8062,6 @@ const wordsDataSet = [
     kana: "フォーキャスト",
     meaning: "を予測する",
     synonyms: ["predict", "estimate"],
-    wrong: ["を分割する", "軽くたたく", "ひびが入る"],
   },
   {
     no: 1009,
@@ -9078,7 +8070,6 @@ const wordsDataSet = [
     kana: "エクスクリュード",
     meaning: "を除外する",
     synonyms: ["omit", "leave out"],
-    wrong: ["を予測する", "を分割する", "軽くたたく"],
   },
   {
     no: 1010,
@@ -9087,7 +8078,6 @@ const wordsDataSet = [
     kana: "オーヴァールック",
     meaning: "を見落とす、大目に見る",
     synonyms: ["miss", "ignore"],
-    wrong: ["を除外する", "を予測する", "を分割する"],
   },
   {
     no: 1011,
@@ -9096,7 +8086,6 @@ const wordsDataSet = [
     kana: "バースト",
     meaning: "破裂する",
     synonyms: ["explode", "rupture"],
-    wrong: ["を見落とす", "を除外する", "を予測する"],
   },
   {
     no: 1012,
@@ -9105,7 +8094,6 @@ const wordsDataSet = [
     kana: "ヒール",
     meaning: "治す、治る",
     synonyms: ["cure", "recover"],
-    wrong: ["破裂する", "を見落とす", "を除外する"],
   },
   {
     no: 1013,
@@ -9114,7 +8102,6 @@ const wordsDataSet = [
     kana: "フォービド",
     meaning: "を禁じる",
     synonyms: ["ban", "prohibit"],
-    wrong: ["治す", "破裂する", "を見落とす"],
   },
   {
     no: 1014,
@@ -9123,7 +8110,6 @@ const wordsDataSet = [
     kana: "インストール",
     meaning: "を設置する、インストールする",
     synonyms: ["set up", "place"],
-    wrong: ["を禁じる", "治す", "破裂する"],
   },
   {
     no: 1015,
@@ -9132,7 +8118,6 @@ const wordsDataSet = [
     kana: "ディミニッシュ",
     meaning: "を減らす、減少する",
     synonyms: ["decrease", "reduce"],
-    wrong: ["を設置する", "を禁じる", "治す"],
   },
   {
     no: 1016,
@@ -9141,7 +8126,6 @@ const wordsDataSet = [
     kana: "サイト",
     meaning: "を引き合いに出す、引用する",
     synonyms: ["quote", "mention"],
-    wrong: ["を減らす", "を設置する", "を禁じる"],
   },
   {
     no: 1017,
@@ -9150,7 +8134,6 @@ const wordsDataSet = [
     kana: "クォート",
     meaning: "を引用する",
     synonyms: ["cite", "repeat"],
-    wrong: ["を引き合いに出す", "を減らす", "を設置する"],
   },
   {
     no: 1018,
@@ -9159,7 +8142,6 @@ const wordsDataSet = [
     kana: "ディスピュート",
     meaning: "に異議を唱える、議論する",
     synonyms: ["argue", "contest"],
-    wrong: ["を引用する", "を引き合いに出す", "を減らす"],
   },
   {
     no: 1019,
@@ -9168,7 +8150,6 @@ const wordsDataSet = [
     kana: "ハイライト",
     meaning: "を目立たせる、強調する",
     synonyms: ["emphasize", "stress"],
-    wrong: ["に異議を唱える", "を引用する", "を引き合いに出す"],
   },
   {
     no: 1020,
@@ -9177,7 +8158,6 @@ const wordsDataSet = [
     kana: "ディストラクト",
     meaning: "注意をそらす",
     synonyms: ["divert", "sidetrack"],
-    wrong: ["を目立たせる", "に異議を唱える", "を引用する"],
   },
   {
     no: 1021,
@@ -9186,7 +8166,6 @@ const wordsDataSet = [
     kana: "チート",
     meaning: "をだます、不正をする",
     synonyms: ["trick", "deceive"],
-    wrong: ["注意をそらす", "を目立たせる", "に異議を唱える"],
   },
   {
     no: 1022,
@@ -9195,7 +8174,6 @@ const wordsDataSet = [
     kana: "フォスター",
     meaning: "をはぐくむ、養育する",
     synonyms: ["nurture", "promote"],
-    wrong: ["をだます", "注意をそらす", "を目立たせる"],
   },
   {
     no: 1023,
@@ -9204,7 +8182,6 @@ const wordsDataSet = [
     kana: "オベイ",
     meaning: "に従う、服従する",
     synonyms: ["comply with", "follow"],
-    wrong: ["をはぐくむ", "をだます", "注意をそらす"],
   },
   {
     no: 1024,
@@ -9213,7 +8190,6 @@ const wordsDataSet = [
     kana: "ベンド",
     meaning: "を曲げる、曲がる",
     synonyms: ["curve", "flex"],
-    wrong: ["に従う", "をはぐくむ", "をだます"],
   },
   {
     no: 1025,
@@ -9222,7 +8198,6 @@ const wordsDataSet = [
     kana: "ディプライヴ",
     meaning: "から奪う",
     synonyms: ["strip", "rob"],
-    wrong: ["を曲げる", "に従う", "をはぐくむ"],
   },
   {
     no: 1026,
@@ -9231,7 +8206,6 @@ const wordsDataSet = [
     kana: "ガヴァーン",
     meaning: "統治する、支配する",
     synonyms: ["rule", "control"],
-    wrong: ["から奪う", "を曲げる", "に従う"],
   },
   {
     no: 1027,
@@ -9240,7 +8214,6 @@ const wordsDataSet = [
     kana: "ログ",
     meaning: "ログオンする、記録する",
     synonyms: ["record", "register"],
-    wrong: ["統治する", "から奪う", "を曲げる"],
   },
   {
     no: 1028,
@@ -9249,7 +8222,6 @@ const wordsDataSet = [
     kana: "トランスミット",
     meaning: "を伝える、送る",
     synonyms: ["send", "convey"],
-    wrong: ["ログオンする", "統治する", "から奪う"],
   },
   {
     no: 1029,
@@ -9258,7 +8230,6 @@ const wordsDataSet = [
     kana: "ブリー",
     meaning: "いじめる",
     synonyms: ["harass", "torment"],
-    wrong: ["を伝える", "ログオンする", "統治する"],
   },
   {
     no: 1030,
@@ -9267,7 +8238,6 @@ const wordsDataSet = [
     kana: "リープ",
     meaning: "跳ぶ、急上昇する",
     synonyms: ["jump", "bound"],
-    wrong: ["いじめる", "を伝える", "ログオンする"],
   },
   {
     no: 1031,
@@ -9276,7 +8246,6 @@ const wordsDataSet = [
     kana: "アストニッシュ",
     meaning: "を驚かす",
     synonyms: ["amaze", "surprise"],
-    wrong: ["跳ぶ", "いじめる", "を伝える"],
   },
   {
     no: 1032,
@@ -9285,7 +8254,6 @@ const wordsDataSet = [
     kana: "スリル",
     meaning: "をぞくぞくさせる",
     synonyms: ["excite", "delight"],
-    wrong: ["を驚かす", "跳ぶ", "いじめる"],
   },
   {
     no: 1033,
@@ -9294,7 +8262,6 @@ const wordsDataSet = [
     kana: "ノッド",
     meaning: "うなずく",
     synonyms: ["agree", "signal"],
-    wrong: ["をぞくぞくさせる", "を驚かす", "跳ぶ"],
   },
   {
     no: 1034,
@@ -9303,7 +8270,6 @@ const wordsDataSet = [
     kana: "バウ",
     meaning: "おじぎする",
     synonyms: ["bend", "kneel"],
-    wrong: ["うなずく", "をぞくぞくさせる", "を驚かす"],
   },
   {
     no: 1035,
@@ -9312,7 +8278,6 @@ const wordsDataSet = [
     kana: "ブレンド",
     meaning: "を混ぜる、調和する",
     synonyms: ["mix", "combine"],
-    wrong: ["おじぎする", "うなずく", "をぞくぞくさせる"],
   },
   {
     no: 1036,
@@ -9321,7 +8286,6 @@ const wordsDataSet = [
     kana: "コンプリケート",
     meaning: "を複雑にする",
     synonyms: ["make complex", "confuse"],
-    wrong: ["を混ぜる", "おじぎする", "うなずく"],
   },
   {
     no: 1037,
@@ -9330,7 +8294,6 @@ const wordsDataSet = [
     kana: "ピッチ",
     meaning: "投げる、倒れる",
     synonyms: ["throw", "fling"],
-    wrong: ["を複雑にする", "を混ぜる", "おじぎする"],
   },
   {
     no: 1038,
@@ -9339,7 +8302,6 @@ const wordsDataSet = [
     kana: "パーシスト",
     meaning: "続く、固執する",
     synonyms: ["continue", "persevere"],
-    wrong: ["投げる", "を複雑にする", "を混ぜる"],
   },
   {
     no: 1039,
@@ -9348,7 +8310,6 @@ const wordsDataSet = [
     kana: "デディケイト",
     meaning: "をささげる",
     synonyms: ["devote", "commit"],
-    wrong: ["続く", "投げる", "を複雑にする"],
   },
   {
     no: 1040,
@@ -9357,7 +8318,6 @@ const wordsDataSet = [
     kana: "イクイップ",
     meaning: "に備えつける",
     synonyms: ["provide", "furnish"],
-    wrong: ["をささげる", "続く", "投げる"],
   },
   {
     no: 1041,
@@ -9366,7 +8326,6 @@ const wordsDataSet = [
     kana: "プレミス",
     meaning: "前提、構内",
     synonyms: ["assumption", "basis"],
-    wrong: ["に備えつける", "をささげる", "続く"],
   },
   {
     no: 1042,
@@ -9375,7 +8334,6 @@ const wordsDataSet = [
     kana: "インプット",
     meaning: "入力情報、投入",
     synonyms: ["contribution", "data"],
-    wrong: ["前提", "に備えつける", "をささげる"],
   },
   {
     no: 1043,
@@ -9384,7 +8342,6 @@ const wordsDataSet = [
     kana: "メリット",
     meaning: "利点、功績",
     synonyms: ["advantage", "value"],
-    wrong: ["入力情報", "前提", "に備えつける"],
   },
   {
     no: 1044,
@@ -9393,7 +8350,6 @@ const wordsDataSet = [
     kana: "シンパシー",
     meaning: "同情、共感",
     synonyms: ["compassion", "pity"],
-    wrong: ["利点", "入力情報", "前提"],
   },
   {
     no: 1045,
@@ -9402,7 +8358,6 @@ const wordsDataSet = [
     kana: "コンプリメント",
     meaning: "賛辞、表敬",
     synonyms: ["praise", "tribute"],
-    wrong: ["同情", "利点", "入力情報"],
   },
   {
     no: 1046,
@@ -9411,7 +8366,6 @@ const wordsDataSet = [
     kana: "インフラストラクチャー",
     meaning: "インフラ、基盤",
     synonyms: ["foundation", "basis"],
-    wrong: ["賛辞", "同情", "利点"],
   },
   {
     no: 1047,
@@ -9420,7 +8374,6 @@ const wordsDataSet = [
     kana: "レイ",
     meaning: "光線、ひらめき",
     synonyms: ["beam", "flash"],
-    wrong: ["インフラ", "賛辞", "同情"],
   },
   {
     no: 1048,
@@ -9429,7 +8382,6 @@ const wordsDataSet = [
     kana: "ディストレス",
     meaning: "苦悩、苦痛",
     synonyms: ["suffering", "pain"],
-    wrong: ["光線", "インフラ", "賛辞"],
   },
   {
     no: 1049,
@@ -9438,7 +8390,6 @@ const wordsDataSet = [
     kana: "ジョイント",
     meaning: "関節、接合部",
     synonyms: ["connection", "junction"],
-    wrong: ["苦悩", "光線", "インフラ"],
   },
   {
     no: 1050,
@@ -9447,7 +8398,6 @@ const wordsDataSet = [
     kana: "エクスペディション",
     meaning: "遠征、探検",
     synonyms: ["journey", "trip"],
-    wrong: ["関節", "苦悩", "光線"],
   },
   {
     no: 1051,
@@ -9456,7 +8406,6 @@ const wordsDataSet = [
     kana: "アドレッセント",
     meaning: "青年",
     synonyms: ["teenager", "youth"],
-    wrong: ["遠征", "関節", "苦悩"],
   },
   {
     no: 1052,
@@ -9465,7 +8414,6 @@ const wordsDataSet = [
     kana: "シェード",
     meaning: "日陰、色合い",
     synonyms: ["shadow", "tint"],
-    wrong: ["青年", "遠征", "関節"],
   },
   {
     no: 1053,
@@ -9474,7 +8422,6 @@ const wordsDataSet = [
     kana: "ジュリー",
     meaning: "陪審員団",
     synonyms: ["panel", "board"],
-    wrong: ["日陰", "青年", "遠征"],
   },
   {
     no: 1054,
@@ -9483,7 +8430,6 @@ const wordsDataSet = [
     kana: "エシック",
     meaning: "倫理、道徳",
     synonyms: ["morals", "principles"],
-    wrong: ["陪審員団", "日陰", "青年"],
   },
   {
     no: 1055,
@@ -9492,7 +8438,6 @@ const wordsDataSet = [
     kana: "ペナルティ",
     meaning: "罰、罰金",
     synonyms: ["punishment", "fine"],
-    wrong: ["倫理", "陪審員団", "日陰"],
   },
   {
     no: 1056,
@@ -9501,7 +8446,6 @@ const wordsDataSet = [
     kana: "ファカルティ",
     meaning: "能力、学部、教授陣",
     synonyms: ["ability", "department"],
-    wrong: ["罰", "倫理", "陪審員団"],
   },
   {
     no: 1057,
@@ -9510,7 +8454,6 @@ const wordsDataSet = [
     kana: "スキーム",
     meaning: "計画、体系",
     synonyms: ["plan", "system"],
-    wrong: ["能力", "罰", "倫理"],
   },
   {
     no: 1058,
@@ -9519,7 +8462,6 @@ const wordsDataSet = [
     kana: "ニュートリション",
     meaning: "栄養",
     synonyms: ["nourishment", "food"],
-    wrong: ["計画", "能力", "罰"],
   },
   {
     no: 1059,
@@ -9528,7 +8470,6 @@ const wordsDataSet = [
     kana: "パーティクル",
     meaning: "微粒子",
     synonyms: ["speck", "bit"],
-    wrong: ["栄養", "計画", "能力"],
   },
   {
     no: 1060,
@@ -9537,7 +8478,6 @@ const wordsDataSet = [
     kana: "モレキュール",
     meaning: "分子",
     synonyms: ["particle", "atom"],
-    wrong: ["微粒子", "栄養", "計画"],
   },
   {
     no: 1061,
@@ -9546,7 +8486,6 @@ const wordsDataSet = [
     kana: "ナショナリティ",
     meaning: "国籍",
     synonyms: ["citizenship", "origin"],
-    wrong: ["分子", "微粒子", "栄養"],
   },
   {
     no: 1062,
@@ -9555,7 +8494,6 @@ const wordsDataSet = [
     kana: "ポール",
     meaning: "世論調査、投票",
     synonyms: ["survey", "vote"],
-    wrong: ["国籍", "分子", "微粒子"],
   },
   {
     no: 1063,
@@ -9564,7 +8502,6 @@ const wordsDataSet = [
     kana: "クリニック",
     meaning: "診療所",
     synonyms: ["health center", "surgery"],
-    wrong: ["世論調査", "国籍", "分子"],
   },
   {
     no: 1064,
@@ -9573,7 +8510,6 @@ const wordsDataSet = [
     kana: "ディメンシア",
     meaning: "認知症",
     synonyms: ["senility", "cognitive decline"],
-    wrong: ["診療所", "世論調査", "国籍"],
   },
   {
     no: 1065,
@@ -9582,7 +8518,6 @@ const wordsDataSet = [
     kana: "ファティーグ",
     meaning: "疲労",
     synonyms: ["exhaustion", "tiredness"],
-    wrong: ["認知症", "診療所", "世論調査"],
   },
   {
     no: 1066,
@@ -9591,7 +8526,6 @@ const wordsDataSet = [
     kana: "ジレンマ",
     meaning: "ジレンマ、板ばさみ",
     synonyms: ["predicament", "quandary"],
-    wrong: ["疲労", "認知症", "診療所"],
   },
   {
     no: 1067,
@@ -9600,7 +8534,6 @@ const wordsDataSet = [
     kana: "キュー",
     meaning: "列",
     synonyms: ["line", "row"],
-    wrong: ["ジレンマ", "疲労", "認知症"],
   },
   {
     no: 1068,
@@ -9609,7 +8542,6 @@ const wordsDataSet = [
     kana: "カーブ",
     meaning: "カーブ、曲線",
     synonyms: ["bend", "turn"],
-    wrong: ["列", "ジレンマ", "疲労"],
   },
   {
     no: 1069,
@@ -9618,7 +8550,6 @@ const wordsDataSet = [
     kana: "ナラティブ",
     meaning: "物語",
     synonyms: ["story", "tale"],
-    wrong: ["カーブ", "列", "ジレンマ"],
   },
   {
     no: 1070,
@@ -9627,7 +8558,6 @@ const wordsDataSet = [
     kana: "フィンガープリント",
     meaning: "指紋",
     synonyms: ["mark", "print"],
-    wrong: ["物語", "カーブ", "列"],
   },
   {
     no: 1071,
@@ -9636,7 +8566,6 @@ const wordsDataSet = [
     kana: "ファイル",
     meaning: "ファイル",
     synonyms: ["folder", "record"],
-    wrong: ["指紋", "物語", "カーブ"],
   },
   {
     no: 1072,
@@ -9645,7 +8574,6 @@ const wordsDataSet = [
     kana: "ウィルダネス",
     meaning: "荒野",
     synonyms: ["wasteland", "desert"],
-    wrong: ["ファイル", "指紋", "物語"],
   },
   {
     no: 1073,
@@ -9654,7 +8582,6 @@ const wordsDataSet = [
     kana: "ペスティサイド",
     meaning: "殺虫剤",
     synonyms: ["insecticide", "chemical"],
-    wrong: ["荒野", "ファイル", "指紋"],
   },
   {
     no: 1074,
@@ -9663,7 +8590,6 @@ const wordsDataSet = [
     kana: "パニック",
     meaning: "パニック",
     synonyms: ["terror", "alarm"],
-    wrong: ["殺虫剤", "荒野", "ファイル"],
   },
   {
     no: 1075,
@@ -9672,7 +8598,6 @@ const wordsDataSet = [
     kana: "ファブリック",
     meaning: "織物、布地",
     synonyms: ["cloth", "textile"],
-    wrong: ["パニック", "殺虫剤", "荒野"],
   },
   {
     no: 1076,
@@ -9681,7 +8606,6 @@ const wordsDataSet = [
     kana: "ファンタジー",
     meaning: "空想、幻想",
     synonyms: ["illusion", "dream"],
-    wrong: ["織物", "パニック", "殺虫剤"],
   },
   {
     no: 1077,
@@ -9690,7 +8614,6 @@ const wordsDataSet = [
     kana: "ファンシー",
     meaning: "好み、空想",
     synonyms: ["desire", "whim"],
-    wrong: ["空想", "織物", "パニック"],
   },
   {
     no: 1078,
@@ -9699,7 +8622,6 @@ const wordsDataSet = [
     kana: "ヴァーチュ",
     meaning: "美徳、長所",
     synonyms: ["goodness", "merit"],
-    wrong: ["好み", "空想", "織物"],
   },
   {
     no: 1079,
@@ -9708,7 +8630,6 @@ const wordsDataSet = [
     kana: "グレイトフル",
     meaning: "感謝している",
     synonyms: ["thankful", "appreciative"],
-    wrong: ["美徳", "好み", "空想"],
   },
   {
     no: 1080,
@@ -9717,7 +8638,6 @@ const wordsDataSet = [
     kana: "ヴァリッド",
     meaning: "妥当な、有効な",
     synonyms: ["sound", "effective"],
-    wrong: ["感謝している", "美徳", "好み"],
   },
   {
     no: 1081,
@@ -9726,7 +8646,6 @@ const wordsDataSet = [
     kana: "イラボレート",
     meaning: "入念な、凝った",
     synonyms: ["detailed", "complex"],
-    wrong: ["妥当な", "感謝している", "美徳"],
   },
   {
     no: 1082,
@@ -9735,7 +8654,6 @@ const wordsDataSet = [
     kana: "モデレート",
     meaning: "適度な、穏健な",
     synonyms: ["temperate", "reasonable"],
-    wrong: ["入念な", "妥当な", "感謝している"],
   },
   {
     no: 1083,
@@ -9744,7 +8662,6 @@ const wordsDataSet = [
     kana: "ダイナミック",
     meaning: "活動的な、動的な",
     synonyms: ["active", "energetic"],
-    wrong: ["適度な", "入念な", "妥当な"],
   },
   {
     no: 1084,
@@ -9753,7 +8670,6 @@ const wordsDataSet = [
     kana: "ブレイブ",
     meaning: "勇敢な",
     synonyms: ["courageous", "fearless"],
-    wrong: ["活動的な", "適度な", "入念な"],
   },
   {
     no: 1085,
@@ -9762,7 +8678,6 @@ const wordsDataSet = [
     kana: "ブリリアント",
     meaning: "すばらしい、才能にあふれた",
     synonyms: ["bright", "talented"],
-    wrong: ["勇敢な", "活動的な", "適度な"],
   },
   {
     no: 1086,
@@ -9771,7 +8686,6 @@ const wordsDataSet = [
     kana: "トレメンダス",
     meaning: "莫大な、すばらしい",
     synonyms: ["huge", "great"],
-    wrong: ["すばらしい", "勇敢な", "活動的な"],
   },
   {
     no: 1087,
@@ -9780,7 +8694,6 @@ const wordsDataSet = [
     kana: "オーラル",
     meaning: "口頭の",
     synonyms: ["spoken", "verbal"],
-    wrong: ["莫大な", "すばらしい", "勇敢な"],
   },
   {
     no: 1088,
@@ -9789,7 +8702,6 @@ const wordsDataSet = [
     kana: "イノセント",
     meaning: "無罪の、無邪気な",
     synonyms: ["guiltless", "harmless"],
-    wrong: ["口頭の", "莫大な", "すばらしい"],
   },
   {
     no: 1089,
@@ -9798,7 +8710,6 @@ const wordsDataSet = [
     kana: "サブセクエント",
     meaning: "その後の",
     synonyms: ["following", "later"],
-    wrong: ["無罪の", "口頭の", "莫大な"],
   },
   {
     no: 1090,
@@ -9807,7 +8718,6 @@ const wordsDataSet = [
     kana: "シャロウ",
     meaning: "浅い、浅薄な",
     synonyms: ["superficial", "flat"],
-    wrong: ["その後の", "無罪の", "口頭の"],
   },
   {
     no: 1091,
@@ -9816,7 +8726,6 @@ const wordsDataSet = [
     kana: "インディファレント",
     meaning: "無関心な",
     synonyms: ["uninterested", "apathetic"],
-    wrong: ["浅い", "その後の", "無罪の"],
   },
   {
     no: 1092,
@@ -9825,7 +8734,6 @@ const wordsDataSet = [
     kana: "インフェリア",
     meaning: "より劣った",
     synonyms: ["lower", "subordinate"],
-    wrong: ["無関心な", "浅い", "その後の"],
   },
   {
     no: 1093,
@@ -9834,7 +8742,6 @@ const wordsDataSet = [
     kana: "オークワード",
     meaning: "気まずい、ぎこちない",
     synonyms: ["clumsy", "embarrassing"],
-    wrong: ["より劣った", "無関心な", "浅い"],
   },
   {
     no: 1094,
@@ -9843,7 +8750,6 @@ const wordsDataSet = [
     kana: "オビース",
     meaning: "肥満した",
     synonyms: ["overweight", "corpulent"],
-    wrong: ["気まずい", "より劣った", "無関心な"],
   },
   {
     no: 1095,
@@ -9852,7 +8758,6 @@ const wordsDataSet = [
     kana: "プレグナント",
     meaning: "妊娠した",
     synonyms: ["expectant", "fulfilling"],
-    wrong: ["肥満した", "気まずい", "より劣った"],
   },
   {
     no: 1096,
@@ -9861,7 +8766,6 @@ const wordsDataSet = [
     kana: "インティメイト",
     meaning: "親密な、密接な",
     synonyms: ["close", "personal"],
-    wrong: ["妊娠した", "肥満した", "気まずい"],
   },
   {
     no: 1097,
@@ -9870,7 +8774,6 @@ const wordsDataSet = [
     kana: "メディイーヴァル",
     meaning: "中世の",
     synonyms: ["middle age", "ancient"],
-    wrong: ["親密な", "妊娠した", "肥満した"],
   },
   {
     no: 1098,
@@ -9879,7 +8782,6 @@ const wordsDataSet = [
     kana: "セイクリッド",
     meaning: "神聖な、宗教的な",
     synonyms: ["holy", "divine"],
-    wrong: ["中世の", "親密な", "妊娠した"],
   },
   {
     no: 1099,
@@ -9888,7 +8790,6 @@ const wordsDataSet = [
     kana: "サイマルテイニアスリー",
     meaning: "同時に",
     synonyms: ["at the same time", "concurrently"],
-    wrong: ["神聖な", "中世の", "親密な"],
   },
   {
     no: 1100,
@@ -9897,7 +8798,6 @@ const wordsDataSet = [
     kana: "ヴァーサス",
     meaning: "対、〜対〜",
     synonyms: ["against", "compared to"],
-    wrong: ["同時に", "神聖な", "中世の"],
   },
   {
     no: 1101,
@@ -9906,7 +8806,6 @@ const wordsDataSet = [
     kana: "プロシード",
     meaning: "進む、進行する、続行する",
     synonyms: ["advance", "continue"],
-    wrong: ["対", "同時に", "神聖な"],
   },
   {
     no: 1102,
@@ -9915,7 +8814,6 @@ const wordsDataSet = [
     kana: "オリエント",
     meaning: "慣らす、向いている",
     synonyms: ["adjust", "adapt"],
-    wrong: ["進む", "対", "同時に"],
   },
   {
     no: 1103,
@@ -9924,7 +8822,6 @@ const wordsDataSet = [
     kana: "サーフ",
     meaning: "見て回る、サーフィンをする",
     synonyms: ["browse", "ride"],
-    wrong: ["慣らす", "進む", "対"],
   },
   {
     no: 1104,
@@ -9933,7 +8830,6 @@ const wordsDataSet = [
     kana: "フィルター",
     meaning: "をろ過する、を取り除く",
     synonyms: ["strain", "purify"],
-    wrong: ["見て回る", "慣らす", "進む"],
   },
   {
     no: 1105,
@@ -9942,7 +8838,6 @@ const wordsDataSet = [
     kana: "バインド",
     meaning: "を縛る、束縛する、結び付ける",
     synonyms: ["tie", "fasten"],
-    wrong: ["をろ過する", "見て回る", "慣らす"],
   },
   {
     no: 1106,
@@ -9951,7 +8846,6 @@ const wordsDataSet = [
     kana: "リゾート",
     meaning: "訴える、頼る",
     synonyms: ["turn to", "rely on"],
-    wrong: ["を縛る", "をろ過する", "見て回る"],
   },
   {
     no: 1107,
@@ -9960,7 +8854,6 @@ const wordsDataSet = [
     kana: "リインフォース",
     meaning: "を強化する、補強する",
     synonyms: ["strengthen", "fortify"],
-    wrong: ["訴える", "を縛る", "をろ過する"],
   },
   {
     no: 1108,
@@ -9969,7 +8862,6 @@ const wordsDataSet = [
     kana: "アキュミュレート",
     meaning: "を蓄積する、集める",
     synonyms: ["gather", "collect"],
-    wrong: ["を強化する", "訴える", "を縛る"],
   },
   {
     no: 1109,
@@ -9978,7 +8870,6 @@ const wordsDataSet = [
     kana: "ベット",
     meaning: "と確信する、かける",
     synonyms: ["wager", "guarantee"],
-    wrong: ["を蓄積する", "を強化する", "訴える"],
   },
   {
     no: 1110,
@@ -9987,7 +8878,6 @@ const wordsDataSet = [
     kana: "アドヴォケイト",
     meaning: "を主張する、擁護する",
     synonyms: ["support", "champion"],
-    wrong: ["と確信する", "を蓄積する", "を強化する"],
   },
   {
     no: 1111,
@@ -9996,7 +8886,6 @@ const wordsDataSet = [
     kana: "コンスティテュート",
     meaning: "を構成する、等しい",
     synonyms: ["compose", "make up"],
-    wrong: ["を主張する", "と確信する", "を蓄積する"],
   },
   {
     no: 1112,
@@ -10005,7 +8894,6 @@ const wordsDataSet = [
     kana: "アンダーテイク",
     meaning: "を引き受ける、着手する",
     synonyms: ["take on", "begin"],
-    wrong: ["を構成する", "を主張する", "と確信する"],
   },
   {
     no: 1113,
@@ -10014,7 +8902,6 @@ const wordsDataSet = [
     kana: "グリップ",
     meaning: "を握る、とらえる",
     synonyms: ["grab", "clutch"],
-    wrong: ["を引き受ける", "を構成する", "を主張する"],
   },
   {
     no: 1114,
@@ -10023,7 +8910,6 @@ const wordsDataSet = [
     kana: "ディスミス",
     meaning: "を退ける、解雇する",
     synonyms: ["reject", "fire"],
-    wrong: ["を握る", "を引き受ける", "を構成する"],
   },
   {
     no: 1115,
@@ -10032,7 +8918,6 @@ const wordsDataSet = [
     kana: "フェイド",
     meaning: "薄れる、衰える",
     synonyms: ["dim", "wither"],
-    wrong: ["を退ける", "を握る", "を引き受ける"],
   },
   {
     no: 1116,
@@ -10041,7 +8926,6 @@ const wordsDataSet = [
     kana: "コンシール",
     meaning: "を隠す、秘密にする",
     synonyms: ["hide", "mask"],
-    wrong: ["薄れる", "を退ける", "を握る"],
   },
   {
     no: 1117,
@@ -10050,7 +8934,6 @@ const wordsDataSet = [
     kana: "チュー",
     meaning: "かむ、かみ砕く",
     synonyms: ["masticate", "bite"],
-    wrong: ["を隠す", "薄れる", "を退ける"],
   },
   {
     no: 1118,
@@ -10059,7 +8942,6 @@ const wordsDataSet = [
     kana: "スワロー",
     meaning: "飲み込む、うのみにする",
     synonyms: ["gulp", "consume"],
-    wrong: ["かむ", "を隠す", "薄れる"],
   },
   {
     no: 1119,
@@ -10068,7 +8950,6 @@ const wordsDataSet = [
     kana: "シール",
     meaning: "を密閉する、封をする",
     synonyms: ["close", "fasten"],
-    wrong: ["飲み込む", "かむ", "を隠す"],
   },
   {
     no: 1120,
@@ -10077,7 +8958,6 @@ const wordsDataSet = [
     kana: "マイグレイト",
     meaning: "移住する、渡る",
     synonyms: ["relocate", "move"],
-    wrong: ["を密閉する", "飲み込む", "かむ"],
   },
   {
     no: 1121,
@@ -10086,7 +8966,6 @@ const wordsDataSet = [
     kana: "エグザジェレート",
     meaning: "誇張する、強調する",
     synonyms: ["overstate", "magnify"],
-    wrong: ["移住する", "を密閉する", "飲み込む"],
   },
   {
     no: 1122,
@@ -10095,7 +8974,6 @@ const wordsDataSet = [
     kana: "アキュューズ",
     meaning: "を非難する、告訴する",
     synonyms: ["blame", "charge"],
-    wrong: ["誇張する", "移住する", "を密閉する"],
   },
   {
     no: 1123,
@@ -10104,7 +8982,6 @@ const wordsDataSet = [
     kana: "ヴァニッシュ",
     meaning: "消える",
     synonyms: ["disappear", "fade"],
-    wrong: ["を非難する", "誇張する", "移住する"],
   },
   {
     no: 1124,
@@ -10113,7 +8990,6 @@ const wordsDataSet = [
     kana: "ポリッシュ",
     meaning: "を磨く、洗練させる",
     synonyms: ["shine", "refine"],
-    wrong: ["消える", "を非難する", "誇張する"],
   },
   {
     no: 1125,
@@ -10122,7 +8998,6 @@ const wordsDataSet = [
     kana: "ワイプ",
     meaning: "を拭く、拭き取る",
     synonyms: ["clean", "rub"],
-    wrong: ["を磨く", "消える", "を非難する"],
   },
   {
     no: 1126,
@@ -10131,7 +9006,6 @@ const wordsDataSet = [
     kana: "スイープ",
     meaning: "掃く、一掃する",
     synonyms: ["brush", "clean"],
-    wrong: ["を拭く", "を磨く", "消える"],
   },
   {
     no: 1127,
@@ -10140,7 +9014,6 @@ const wordsDataSet = [
     kana: "ミスリード",
     meaning: "を誤解させる、欺く",
     synonyms: ["deceive", "trick"],
-    wrong: ["掃く", "を拭く", "を磨く"],
   },
   {
     no: 1128,
@@ -10149,7 +9022,6 @@ const wordsDataSet = [
     kana: "スポイル",
     meaning: "を台無しにする、甘やかす",
     synonyms: ["ruin", "pamper"],
-    wrong: ["を誤解させる", "掃く", "を拭く"],
   },
   {
     no: 1129,
@@ -10158,7 +9030,6 @@ const wordsDataSet = [
     kana: "コンパウンド",
     meaning: "を悪化させる、合成する",
     synonyms: ["worsen", "combine"],
-    wrong: ["を台無しにする", "を誤解させる", "掃く"],
   },
   {
     no: 1130,
@@ -10167,7 +9038,6 @@ const wordsDataSet = [
     kana: "エクスプロード",
     meaning: "爆発する、急増する",
     synonyms: ["blow up", "burst"],
-    wrong: ["を悪化させる", "を台無しにする", "を誤解させる"],
   },
   {
     no: 1131,
@@ -10176,7 +9046,6 @@ const wordsDataSet = [
     kana: "ディスガスト",
     meaning: "をむかつかせる",
     synonyms: ["nauseate", "appall"],
-    wrong: ["爆発する", "を悪化させる", "を台無しにする"],
   },
   {
     no: 1132,
@@ -10185,7 +9054,6 @@ const wordsDataSet = [
     kana: "コミュート",
     meaning: "通勤する、通学する",
     synonyms: ["travel", "journey"],
-    wrong: ["をむかつかせる", "爆発する", "を悪化させる"],
   },
   {
     no: 1133,
@@ -10194,7 +9062,6 @@ const wordsDataSet = [
     kana: "デコレート",
     meaning: "を装飾する",
     synonyms: ["adorn", "ornament"],
-    wrong: ["通勤する", "をむかつかせる", "爆発する"],
   },
   {
     no: 1134,
@@ -10203,7 +9070,6 @@ const wordsDataSet = [
     kana: "ポストポーン",
     meaning: "を延期する",
     synonyms: ["delay", "put off"],
-    wrong: ["を装飾する", "通勤する", "をむかつかせる"],
   },
   {
     no: 1135,
@@ -10212,7 +9078,6 @@ const wordsDataSet = [
     kana: "シース",
     meaning: "をやめる、終わる",
     synonyms: ["stop", "end"],
-    wrong: ["を延期する", "を装飾する", "通勤する"],
   },
   {
     no: 1136,
@@ -10221,7 +9086,6 @@ const wordsDataSet = [
     kana: "コンプロマイズ",
     meaning: "妥協する、危うくする",
     synonyms: ["settle", "yield"],
-    wrong: ["をやめる", "を延期する", "を装飾する"],
   },
   {
     no: 1137,
@@ -10230,7 +9094,6 @@ const wordsDataSet = [
     kana: "イレクト",
     meaning: "を選出する",
     synonyms: ["choose", "select"],
-    wrong: ["妥協する", "をやめる", "を延期する"],
   },
   {
     no: 1138,
@@ -10239,7 +9102,6 @@ const wordsDataSet = [
     kana: "エクストラクト",
     meaning: "を取り出す、抜粋する",
     synonyms: ["pull out", "derive"],
-    wrong: ["を選出する", "妥協する", "をやめる"],
   },
   {
     no: 1139,
@@ -10248,7 +9110,6 @@ const wordsDataSet = [
     kana: "インヘリット",
     meaning: "を受け継ぐ、相続する",
     synonyms: ["receive", "succeed to"],
-    wrong: ["を取り出す", "を選出する", "妥協する"],
   },
   {
     no: 1140,
@@ -10257,7 +9118,6 @@ const wordsDataSet = [
     kana: "リア",
     meaning: "を育てる",
     synonyms: ["raise", "bring up"],
-    wrong: ["を受け継ぐ", "を取り出す", "を選出する"],
   },
   {
     no: 1141,
@@ -10266,7 +9126,6 @@ const wordsDataSet = [
     kana: "エンパシー",
     meaning: "感情移入、共感",
     synonyms: ["sympathy", "understanding"],
-    wrong: ["を育てる", "を受け継ぐ", "を取り出す"],
   },
   {
     no: 1142,
@@ -10275,7 +9134,6 @@ const wordsDataSet = [
     kana: "キュー",
     meaning: "合図、手がかり",
     synonyms: ["signal", "hint"],
-    wrong: ["感情移入", "を育てる", "を受け継ぐ"],
   },
   {
     no: 1143,
@@ -10284,7 +9142,6 @@ const wordsDataSet = [
     kana: "エンタープライズ",
     meaning: "企業、事業、企画",
     synonyms: ["business", "company"],
-    wrong: ["合図", "感情移入", "を育てる"],
   },
   {
     no: 1144,
@@ -10293,7 +9150,6 @@ const wordsDataSet = [
     kana: "アウトプット",
     meaning: "生産高、出力",
     synonyms: ["production", "yield"],
-    wrong: ["企業", "合図", "感情移入"],
   },
   {
     no: 1145,
@@ -10302,7 +9158,6 @@ const wordsDataSet = [
     kana: "コングレス",
     meaning: "議会、会議",
     synonyms: ["parliament", "assembly"],
-    wrong: ["生産高", "企業", "合図"],
   },
   {
     no: 1146,
@@ -10311,7 +9166,6 @@ const wordsDataSet = [
     kana: "ミレニアム",
     meaning: "千年間、千年紀",
     synonyms: ["thousand years", "age"],
-    wrong: ["議会", "生産高", "企業"],
   },
   {
     no: 1147,
@@ -10320,7 +9174,6 @@ const wordsDataSet = [
     kana: "マンカインド",
     meaning: "人類",
     synonyms: ["humanity", "humankind"],
-    wrong: ["千年間", "議会", "生産高"],
   },
   {
     no: 1148,
@@ -10329,7 +9182,6 @@ const wordsDataSet = [
     kana: "ムスリム",
     meaning: "イスラム教徒",
     synonyms: ["believer", "follower of Islam"],
-    wrong: ["人類", "千年間", "議会"],
   },
   {
     no: 1149,
@@ -10338,7 +9190,6 @@ const wordsDataSet = [
     kana: "エステート",
     meaning: "財産、私有地",
     synonyms: ["property", "land"],
-    wrong: ["イスラム教徒", "人類", "千年間"],
   },
   {
     no: 1150,
@@ -10347,7 +9198,6 @@ const wordsDataSet = [
     kana: "ランドマイン",
     meaning: "地雷",
     synonyms: ["explosive", "mine"],
-    wrong: ["財産", "イスラム教徒", "人類"],
   },
   {
     no: 1151,
@@ -10356,7 +9206,6 @@ const wordsDataSet = [
     kana: "コーション",
     meaning: "用心、警告",
     synonyms: ["warning", "care"],
-    wrong: ["地雷", "財産", "イスラム教徒"],
   },
   {
     no: 1152,
@@ -10365,7 +9214,6 @@ const wordsDataSet = [
     kana: "コントロバーシー",
     meaning: "論争",
     synonyms: ["dispute", "debate"],
-    wrong: ["用心", "地雷", "財産"],
   },
   {
     no: 1153,
@@ -10374,7 +9222,6 @@ const wordsDataSet = [
     kana: "コンセンサス",
     meaning: "総意、意見の一致",
     synonyms: ["agreement", "accord"],
-    wrong: ["論争", "用心", "地雷"],
   },
   {
     no: 1154,
@@ -10383,7 +9230,6 @@ const wordsDataSet = [
     kana: "リテール",
     meaning: "小売り",
     synonyms: ["store sales", "merchandising"],
-    wrong: ["総意", "論争", "用心"],
   },
   {
     no: 1155,
@@ -10392,7 +9238,6 @@ const wordsDataSet = [
     kana: "ファイバー",
     meaning: "繊維、本質",
     synonyms: ["strand", "tissue"],
-    wrong: ["小売り", "総意", "論争"],
   },
   {
     no: 1156,
@@ -10401,7 +9246,6 @@ const wordsDataSet = [
     kana: "セント",
     meaning: "香り、香水",
     synonyms: ["fragrance", "odor"],
-    wrong: ["繊維", "小売り", "総意"],
   },
   {
     no: 1157,
@@ -10410,7 +9254,6 @@ const wordsDataSet = [
     kana: "ベヴァレッジ",
     meaning: "飲み物、飲料",
     synonyms: ["drink", "refreshment"],
-    wrong: ["香り", "繊維", "小売り"],
   },
   {
     no: 1158,
@@ -10419,7 +9262,6 @@ const wordsDataSet = [
     kana: "サプリメント",
     meaning: "栄養補助剤、補足",
     synonyms: ["addition", "additive"],
-    wrong: ["飲み物", "香り", "繊維"],
   },
   {
     no: 1159,
@@ -10428,7 +9270,6 @@ const wordsDataSet = [
     kana: "ダイアビーティーズ",
     meaning: "糖尿病",
     synonyms: ["metabolic disorder", "illness"],
-    wrong: ["栄養補助剤", "飲み物", "香り"],
   },
   {
     no: 1160,
@@ -10437,7 +9278,6 @@ const wordsDataSet = [
     kana: "プロヴィンス",
     meaning: "州、省、地方",
     synonyms: ["state", "region"],
-    wrong: ["糖尿病", "栄養補助剤", "飲み物"],
   },
   {
     no: 1161,
@@ -10446,7 +9286,6 @@ const wordsDataSet = [
     kana: "リーフ",
     meaning: "礁、暗礁",
     synonyms: ["coral", "ridge"],
-    wrong: ["州", "糖尿病", "栄養補助剤"],
   },
   {
     no: 1162,
@@ -10455,7 +9294,6 @@ const wordsDataSet = [
     kana: "マイクローブ",
     meaning: "微生物、細菌",
     synonyms: ["germ", "bacterium"],
-    wrong: ["礁", "州", "糖尿病"],
   },
   {
     no: 1163,
@@ -10464,7 +9302,6 @@ const wordsDataSet = [
     kana: "エクセス",
     meaning: "過剰、超過",
     synonyms: ["surplus", "surfeit"],
-    wrong: ["微生物", "礁", "州"],
   },
   {
     no: 1164,
@@ -10473,7 +9310,6 @@ const wordsDataSet = [
     kana: "ギャラリー",
     meaning: "美術館、画廊",
     synonyms: ["museum", "exhibition"],
-    wrong: ["過剰", "微生物", "礁"],
   },
   {
     no: 1165,
@@ -10482,7 +9318,6 @@ const wordsDataSet = [
     kana: "フェイム",
     meaning: "名声",
     synonyms: ["renown", "stardom"],
-    wrong: ["美術館", "過剰", "微生物"],
   },
   {
     no: 1166,
@@ -10491,7 +9326,6 @@ const wordsDataSet = [
     kana: "デッドライン",
     meaning: "締め切り",
     synonyms: ["limit", "target date"],
-    wrong: ["名声", "美術館", "過剰"],
   },
   {
     no: 1167,
@@ -10500,7 +9334,6 @@ const wordsDataSet = [
     kana: "アンダーグラジュエイト",
     meaning: "学部学生",
     synonyms: ["college student", "student"],
-    wrong: ["締め切り", "名声", "美術館"],
   },
   {
     no: 1168,
@@ -10509,7 +9342,6 @@ const wordsDataSet = [
     kana: "スレイバリー",
     meaning: "奴隷制度",
     synonyms: ["bondage", "servitude"],
-    wrong: ["学部学生", "締め切り", "名声"],
   },
   {
     no: 1169,
@@ -10518,7 +9350,6 @@ const wordsDataSet = [
     kana: "プレイ",
     meaning: "獲物、犠牲者",
     synonyms: ["victim", "quarry"],
-    wrong: ["奴隷制度", "学部学生", "締め切り"],
   },
   {
     no: 1170,
@@ -10527,7 +9358,6 @@ const wordsDataSet = [
     kana: "メス",
     meaning: "散らかった状態、混乱",
     synonyms: ["disorder", "chaos"],
-    wrong: ["獲物", "奴隷制度", "学部学生"],
   },
   {
     no: 1171,
@@ -10536,7 +9366,6 @@ const wordsDataSet = [
     kana: "リセッション",
     meaning: "不況、後退",
     synonyms: ["depression", "downturn"],
-    wrong: ["散らかった状態", "獲物", "奴隷制度"],
   },
   {
     no: 1172,
@@ -10545,7 +9374,6 @@ const wordsDataSet = [
     kana: "リトリート",
     meaning: "後退、退却、撤回",
     synonyms: ["withdrawal", "departure"],
-    wrong: ["不況", "散らかった状態", "獲物"],
   },
   {
     no: 1173,
@@ -10554,7 +9382,6 @@ const wordsDataSet = [
     kana: "グレイブ",
     meaning: "墓",
     synonyms: ["tomb", "sepulcher"],
-    wrong: ["後退", "不況", "散らかった状態"],
   },
   {
     no: 1174,
@@ -10563,7 +9390,6 @@ const wordsDataSet = [
     kana: "カラム",
     meaning: "コラム、欄、円柱",
     synonyms: ["article", "pillar"],
-    wrong: ["墓", "後退", "不況"],
   },
   {
     no: 1175,
@@ -10572,7 +9398,6 @@ const wordsDataSet = [
     kana: "シーナリー",
     meaning: "景色、背景",
     synonyms: ["landscape", "view"],
-    wrong: ["コラム", "墓", "後退"],
   },
   {
     no: 1176,
@@ -10581,7 +9406,6 @@ const wordsDataSet = [
     kana: "プロット",
     meaning: "筋、陰謀",
     synonyms: ["storyline", "scheme"],
-    wrong: ["景色", "コラム", "墓"],
   },
   {
     no: 1177,
@@ -10590,7 +9414,6 @@ const wordsDataSet = [
     kana: "スカルプチャー",
     meaning: "彫刻",
     synonyms: ["statue", "carving"],
-    wrong: ["筋", "景色", "コラム"],
   },
   {
     no: 1178,
@@ -10599,7 +9422,6 @@ const wordsDataSet = [
     kana: "タブレット",
     meaning: "タブレット、錠剤",
     synonyms: ["pad", "pill"],
-    wrong: ["彫刻", "筋", "景色"],
   },
   {
     no: 1179,
@@ -10608,7 +9430,6 @@ const wordsDataSet = [
     kana: "デンス",
     meaning: "密集した、濃い",
     synonyms: ["thick", "compact"],
-    wrong: ["タブレット", "彫刻", "筋"],
   },
   {
     no: 1180,
@@ -10617,7 +9438,6 @@ const wordsDataSet = [
     kana: "エキゾチック",
     meaning: "外来の、異国風の",
     synonyms: ["foreign", "striking"],
-    wrong: ["密集した", "タブレット", "彫刻"],
   },
   {
     no: 1181,
@@ -10626,7 +9446,6 @@ const wordsDataSet = [
     kana: "アシッド",
     meaning: "酸性の、酸っぱい",
     synonyms: ["tart", "bitter"],
-    wrong: ["外来の", "密集した", "タブレット"],
   },
   {
     no: 1182,
@@ -10635,7 +9454,6 @@ const wordsDataSet = [
     kana: "ビター",
     meaning: "苦い、つらい",
     synonyms: ["harsh", "painful"],
-    wrong: ["酸性の", "外来の", "密集した"],
   },
   {
     no: 1183,
@@ -10644,7 +9462,6 @@ const wordsDataSet = [
     kana: "センシブル",
     meaning: "賢明な、実用的な",
     synonyms: ["wise", "practical"],
-    wrong: ["苦い", "酸性の", "外来の"],
   },
   {
     no: 1184,
@@ -10653,7 +9470,6 @@ const wordsDataSet = [
     kana: "ノーブル",
     meaning: "高貴な、高潔な",
     synonyms: ["aristocratic", "honorable"],
-    wrong: ["賢明な", "苦い", "酸性の"],
   },
   {
     no: 1185,
@@ -10662,7 +9478,6 @@ const wordsDataSet = [
     kana: "ヴェイグ",
     meaning: "漠然とした、あいまいな",
     synonyms: ["unclear", "indefinite"],
-    wrong: ["高貴な", "賢明な", "苦い"],
   },
   {
     no: 1186,
@@ -10671,7 +9486,6 @@ const wordsDataSet = [
     kana: "パラレル",
     meaning: "平行の、類似した",
     synonyms: ["matching", "similar"],
-    wrong: ["漠然とした", "高貴な", "賢明な"],
   },
   {
     no: 1187,
@@ -10680,7 +9494,6 @@ const wordsDataSet = [
     kana: "テンス",
     meaning: "張り詰めた、緊張した",
     synonyms: ["nervous", "stiff"],
-    wrong: ["平行の", "漠然とした", "高貴な"],
   },
   {
     no: 1188,
@@ -10689,7 +9502,6 @@ const wordsDataSet = [
     kana: "ヴァーティカル",
     meaning: "垂直の",
     synonyms: ["upright", "perpendicular"],
-    wrong: ["緊張した", "平行の", "漠然とした"],
   },
   {
     no: 1189,
@@ -10698,7 +9510,6 @@ const wordsDataSet = [
     kana: "インディジェナス",
     meaning: "原産の、先住の",
     synonyms: ["native", "local"],
-    wrong: ["垂直の", "緊張した", "平行の"],
   },
   {
     no: 1190,
@@ -10707,7 +9518,6 @@ const wordsDataSet = [
     kana: "アボリジナル",
     meaning: "原生の、先住の",
     synonyms: ["native", "indigenous"],
-    wrong: ["原産の", "垂直の", "緊張した"],
   },
   {
     no: 1191,
@@ -10716,7 +9526,6 @@ const wordsDataSet = [
     kana: "シーズナル",
     meaning: "季節の",
     synonyms: ["periodic", "timely"],
-    wrong: ["原生の", "原産の", "垂直の"],
   },
   {
     no: 1192,
@@ -10725,7 +9534,6 @@ const wordsDataSet = [
     kana: "アバンダント",
     meaning: "豊富な",
     synonyms: ["plentiful", "ample"],
-    wrong: ["季節の", "原生の", "原産の"],
   },
   {
     no: 1193,
@@ -10734,7 +9542,6 @@ const wordsDataSet = [
     kana: "ハイブリッド",
     meaning: "ハイブリッドの、雑種の",
     synonyms: ["mixed", "crossbred"],
-    wrong: ["豊富な", "季節の", "原生の"],
   },
   {
     no: 1194,
@@ -10743,7 +9550,6 @@ const wordsDataSet = [
     kana: "イレレヴァント",
     meaning: "無関係の",
     synonyms: ["unrelated", "extraneous"],
-    wrong: ["ハイブリッドの", "豊富な", "季節の"],
   },
   {
     no: 1195,
@@ -10752,7 +9558,6 @@ const wordsDataSet = [
     kana: "リディキュラス",
     meaning: "ばかげた",
     synonyms: ["absurd", "foolish"],
-    wrong: ["無関係の", "ハイブリッドの", "豊富な"],
   },
   {
     no: 1196,
@@ -10761,7 +9566,6 @@ const wordsDataSet = [
     kana: "フェアリー",
     meaning: "妖精のような",
     synonyms: ["magical", "mythical"],
-    wrong: ["ばかげた", "無関係の", "ハイブリッドの"],
   },
   {
     no: 1197,
@@ -10770,7 +9574,6 @@ const wordsDataSet = [
     kana: "センサリー",
     meaning: "感覚の",
     synonyms: ["perceptual", "feeling"],
-    wrong: ["妖精のような", "ばかげた", "無関係の"],
   },
   {
     no: 1198,
@@ -10779,7 +9582,6 @@ const wordsDataSet = [
     kana: "クロニック",
     meaning: "慢性の、長引く",
     synonyms: ["persistent", "long-term"],
-    wrong: ["感覚の", "妖精のような", "ばかげた"],
   },
   {
     no: 1199,
@@ -10788,7 +9590,6 @@ const wordsDataSet = [
     kana: "ヴォランタリー",
     meaning: "自発的な、無償の",
     synonyms: ["optional", "unforced"],
-    wrong: ["慢性の", "感覚の", "妖精のような"],
   },
   {
     no: 1200,
@@ -10797,7 +9598,6 @@ const wordsDataSet = [
     kana: "インクラインド",
     meaning: "傾向がある、傾いた",
     synonyms: ["disposed", "prone"],
-    wrong: ["自発的な", "慢性の", "感覚の"],
   },
   {
     no: 1201,
@@ -10806,7 +9606,6 @@ const wordsDataSet = [
     kana: "インファー",
     meaning: "推論する、推測する",
     synonyms: ["deduce", "conclude"],
-    wrong: ["傾向がある", "自発的な", "慢性の"],
   },
   {
     no: 1202,
@@ -10815,7 +9614,6 @@ const wordsDataSet = [
     kana: "エスティーム",
     meaning: "を尊敬する、見なす",
     synonyms: ["respect", "value"],
-    wrong: ["推論する", "傾向がある", "自発的な"],
   },
   {
     no: 1203,
@@ -10824,7 +9622,6 @@ const wordsDataSet = [
     kana: "タックル",
     meaning: "に取り組む",
     synonyms: ["address", "undertake"],
-    wrong: ["を尊敬する", "推論する", "傾向がある"],
   },
   {
     no: 1204,
@@ -10833,7 +9630,6 @@ const wordsDataSet = [
     kana: "ベンチャー",
     meaning: "危険を冒して進む",
     synonyms: ["dare", "hazard"],
-    wrong: ["に取り組む", "を尊敬する", "推論する"],
   },
   {
     no: 1205,
@@ -10842,7 +9638,6 @@ const wordsDataSet = [
     kana: "アクセラレイト",
     meaning: "を加速させる",
     synonyms: ["speed up", "quicken"],
-    wrong: ["危険を冒して進む", "に取り組む", "を尊敬する"],
   },
   {
     no: 1206,
@@ -10851,7 +9646,6 @@ const wordsDataSet = [
     kana: "アカスタム",
     meaning: "を慣れさせる",
     synonyms: ["familiarize", "habituate"],
-    wrong: ["を加速させる", "危険を冒して進む", "に取り組む"],
   },
   {
     no: 1207,
@@ -10860,7 +9654,6 @@ const wordsDataSet = [
     kana: "アミューズ",
     meaning: "を面白がらせる",
     synonyms: ["entertain", "please"],
-    wrong: ["を慣れさせる", "を加速させる", "危険を冒して進む"],
   },
   {
     no: 1208,
@@ -10869,7 +9662,6 @@ const wordsDataSet = [
     kana: "フラリッシュ",
     meaning: "繁栄する、繁茂する",
     synonyms: ["thrive", "prosper"],
-    wrong: ["を面白がらせる", "を慣れさせる", "を加速させる"],
   },
   {
     no: 1209,
@@ -10878,7 +9670,6 @@ const wordsDataSet = [
     kana: "スライヴ",
     meaning: "繁栄する、うまくいく",
     synonyms: ["flourish", "prosper"],
-    wrong: ["を面白がらせる", "を慣れさせる", "を加速させる"],
   },
   {
     no: 1210,
@@ -10887,7 +9678,6 @@ const wordsDataSet = [
     kana: "ナーチャー",
     meaning: "をはぐくむ、養成する",
     synonyms: ["raise", "cultivate"],
-    wrong: ["繁栄する", "を面白がらせる", "を慣れさせる"],
   },
   {
     no: 1211,
@@ -10896,7 +9686,6 @@ const wordsDataSet = [
     kana: "クリック",
     meaning: "クリックする",
     synonyms: ["press", "tap"],
-    wrong: ["をはぐくむ", "繁栄する", "繁栄する"],
   },
   {
     no: 1212,
@@ -10905,7 +9694,6 @@ const wordsDataSet = [
     kana: "スピン",
     meaning: "回転する、紡ぐ",
     synonyms: ["rotate", "twirl"],
-    wrong: ["クリックする", "をはぐくむ", "繁栄する"],
   },
   {
     no: 1213,
@@ -10914,7 +9702,6 @@ const wordsDataSet = [
     kana: "クリップ",
     meaning: "を切り抜く、留める",
     synonyms: ["cut", "snip"],
-    wrong: ["回転する", "クリックする", "をはぐくむ"],
   },
   {
     no: 1214,
@@ -10923,7 +9710,6 @@ const wordsDataSet = [
     kana: "ドラッグ",
     meaning: "を引きずる",
     synonyms: ["pull", "draw"],
-    wrong: ["を切り抜く", "回転する", "クリックする"],
   },
   {
     no: 1215,
@@ -10932,7 +9718,6 @@ const wordsDataSet = [
     kana: "キャスト",
     meaning: "を投じる",
     synonyms: ["throw", "hurl"],
-    wrong: ["を引きずる", "を切り抜く", "回転する"],
   },
   {
     no: 1216,
@@ -10941,7 +9726,6 @@ const wordsDataSet = [
     kana: "スキャッター",
     meaning: "まき散らす、分散する",
     synonyms: ["disperse", "spread"],
-    wrong: ["を投じる", "を引きずる", "を切り抜く"],
   },
   {
     no: 1217,
@@ -10950,7 +9734,6 @@ const wordsDataSet = [
     kana: "テンプト",
     meaning: "気にさせる、引きつける",
     synonyms: ["entice", "lure"],
-    wrong: ["まき散らす", "を投じる", "を引きずる"],
   },
   {
     no: 1218,
@@ -10959,7 +9742,6 @@ const wordsDataSet = [
     kana: "ウィズドロー",
     meaning: "を引き出す、撤回する",
     synonyms: ["remove", "retract"],
-    wrong: ["気にさせる", "まき散らす", "を投じる"],
   },
   {
     no: 1219,
@@ -10968,7 +9750,6 @@ const wordsDataSet = [
     kana: "ヨーン",
     meaning: "あくびをする",
     synonyms: ["gasp", "open wide"],
-    wrong: ["を引き出す", "気にさせる", "まき散らす"],
   },
   {
     no: 1220,
@@ -10977,7 +9758,6 @@ const wordsDataSet = [
     kana: "ブリンク",
     meaning: "まばたきする、点滅する",
     synonyms: ["wink", "flash"],
-    wrong: ["あくびをする", "を引き出す", "気にさせる"],
   },
   {
     no: 1221,
@@ -10986,7 +9766,6 @@ const wordsDataSet = [
     kana: "ダイ",
     meaning: "を染める",
     synonyms: ["color", "pigment"],
-    wrong: ["まばたきする", "あくびをする", "を引き出す"],
   },
   {
     no: 1222,
@@ -10995,7 +9774,6 @@ const wordsDataSet = [
     kana: "スピル",
     meaning: "をこぼす",
     synonyms: ["overflow", "shed"],
-    wrong: ["を染める", "まばたきする", "あくびをする"],
   },
   {
     no: 1223,
@@ -11004,7 +9782,6 @@ const wordsDataSet = [
     kana: "イリテイト",
     meaning: "をいらいらさせる",
     synonyms: ["annoy", "vex"],
-    wrong: ["をこぼす", "を染める", "まばたきする"],
   },
   {
     no: 1224,
@@ -11013,7 +9790,6 @@ const wordsDataSet = [
     kana: "インサルト",
     meaning: "を侮辱する",
     synonyms: ["offend", "outrage"],
-    wrong: ["をいらいらさせる", "をこぼす", "を染める"],
   },
   {
     no: 1225,
@@ -11022,7 +9798,6 @@ const wordsDataSet = [
     kana: "エンフォース",
     meaning: "を施行する、強制する",
     synonyms: ["implement", "compel"],
-    wrong: ["を侮辱する", "をいらいらさせる", "をこぼす"],
   },
   {
     no: 1226,
@@ -11031,7 +9806,6 @@ const wordsDataSet = [
     kana: "ロブ",
     meaning: "から奪う",
     synonyms: ["steal", "deprive"],
-    wrong: ["を施行する", "を侮辱する", "をいらいらさせる"],
   },
   {
     no: 1227,
@@ -11040,7 +9814,6 @@ const wordsDataSet = [
     kana: "ドレイン",
     meaning: "を流出させる",
     synonyms: ["empty", "bleed"],
-    wrong: ["から奪う", "を施行する", "を侮辱する"],
   },
   {
     no: 1228,
@@ -11049,7 +9822,6 @@ const wordsDataSet = [
     kana: "サスペンド",
     meaning: "を中断する、停職にする",
     synonyms: ["pause", "halt"],
-    wrong: ["を流出させる", "から奪う", "を施行する"],
   },
   {
     no: 1229,
@@ -11058,7 +9830,6 @@ const wordsDataSet = [
     kana: "ドリフト",
     meaning: "漂う、さまよう",
     synonyms: ["float", "wander"],
-    wrong: ["を中断する", "を流出させる", "から奪う"],
   },
   {
     no: 1230,
@@ -11067,7 +9838,6 @@ const wordsDataSet = [
     kana: "フォギヴ",
     meaning: "を許す、免除する",
     synonyms: ["pardon", "excuse"],
-    wrong: ["漂う", "を中断する", "を流出させる"],
   },
   {
     no: 1231,
@@ -11076,7 +9846,6 @@ const wordsDataSet = [
     kana: "リヴァイズ",
     meaning: "を修正する、改訂する",
     synonyms: ["modify", "amend"],
-    wrong: ["を許す", "漂う", "を中断する"],
   },
   {
     no: 1232,
@@ -11085,7 +9854,6 @@ const wordsDataSet = [
     kana: "リクルート",
     meaning: "を募る、補充する",
     synonyms: ["hire", "employ"],
-    wrong: ["を修正する", "を許す", "漂う"],
   },
   {
     no: 1233,
@@ -11094,7 +9862,6 @@ const wordsDataSet = [
     kana: "ツイスト",
     meaning: "をねじる、歪曲する",
     synonyms: ["bend", "distort"],
-    wrong: ["を募る", "を修正する", "を許す"],
   },
   {
     no: 1234,
@@ -11103,7 +9870,6 @@ const wordsDataSet = [
     kana: "クラッシュ",
     meaning: "を押しつぶす、弾圧する",
     synonyms: ["mash", "squash"],
-    wrong: ["をねじる", "を募る", "を修正する"],
   },
   {
     no: 1235,
@@ -11112,7 +9878,6 @@ const wordsDataSet = [
     kana: "ピン",
     meaning: "をピンで留める",
     synonyms: ["fasten", "attach"],
-    wrong: ["を押しつぶす", "をねじる", "を募る"],
   },
   {
     no: 1236,
@@ -11121,7 +9886,6 @@ const wordsDataSet = [
     kana: "アンカヴァー",
     meaning: "を暴く、発掘する",
     synonyms: ["reveal", "discover"],
-    wrong: ["をピンで留める", "を押しつぶす", "をねじる"],
   },
   {
     no: 1237,
@@ -11130,7 +9894,6 @@ const wordsDataSet = [
     kana: "エクスプロイト",
     meaning: "を活用する、搾取する",
     synonyms: ["utilize", "abuse"],
-    wrong: ["を暴く", "をピンで留める", "を押しつぶす"],
   },
   {
     no: 1238,
@@ -11139,7 +9902,6 @@ const wordsDataSet = [
     kana: "インプリメント",
     meaning: "を実行する",
     synonyms: ["execute", "apply"],
-    wrong: ["を活用する", "を暴く", "をピンで留める"],
   },
   {
     no: 1239,
@@ -11148,7 +9910,6 @@ const wordsDataSet = [
     kana: "インテグレイト",
     meaning: "を統合する、融合する",
     synonyms: ["combine", "unify"],
-    wrong: ["を実行する", "を活用する", "を暴く"],
   },
   {
     no: 1240,
@@ -11157,7 +9918,6 @@ const wordsDataSet = [
     kana: "インコーポレート",
     meaning: "を取り入れる、合併する",
     synonyms: ["include", "merge"],
-    wrong: ["を統合する", "を実行する", "を活用する"],
   },
   {
     no: 1241,
@@ -11166,7 +9926,6 @@ const wordsDataSet = [
     kana: "プロフィール",
     meaning: "人物の紹介、輪郭",
     synonyms: ["outline", "biography"],
-    wrong: ["を取り入れる", "を統合する", "を実行する"],
   },
   {
     no: 1242,
@@ -11175,7 +9934,6 @@ const wordsDataSet = [
     kana: "アペタイト",
     meaning: "食欲、欲求",
     synonyms: ["hunger", "desire"],
-    wrong: ["人物の紹介", "を取り入れる", "を統合する"],
   },
   {
     no: 1243,
@@ -11184,7 +9942,6 @@ const wordsDataSet = [
     kana: "インパルス",
     meaning: "衝動、刺激",
     synonyms: ["urge", "stimulus"],
-    wrong: ["食欲", "人物の紹介", "を取り入れる"],
   },
   {
     no: 1244,
@@ -11193,7 +9950,6 @@ const wordsDataSet = [
     kana: "スクリプト",
     meaning: "台本、筆跡",
     synonyms: ["text", "handwriting"],
-    wrong: ["衝動", "食欲", "人物の紹介"],
   },
   {
     no: 1245,
@@ -11202,7 +9958,6 @@ const wordsDataSet = [
     kana: "アニバーサリー",
     meaning: "記念日",
     synonyms: ["commemoration", "date"],
-    wrong: ["台本", "衝動", "食欲"],
   },
   {
     no: 1246,
@@ -11211,7 +9966,6 @@ const wordsDataSet = [
     kana: "ペンション",
     meaning: "年金",
     synonyms: ["retirement pay", "allowance"],
-    wrong: ["記念日", "台本", "衝動"],
   },
   {
     no: 1247,
@@ -11220,7 +9974,6 @@ const wordsDataSet = [
     kana: "テンパー",
     meaning: "気質、気性、かんしゃく",
     synonyms: ["disposition", "mood"],
-    wrong: ["年金", "記念日", "台本"],
   },
   {
     no: 1248,
@@ -11229,7 +9982,6 @@ const wordsDataSet = [
     kana: "コルテックス",
     meaning: "皮質、樹皮",
     synonyms: ["rind", "outer layer"],
-    wrong: ["気質", "年金", "記念日"],
   },
   {
     no: 1249,
@@ -11238,7 +9990,6 @@ const wordsDataSet = [
     kana: "シンドローム",
     meaning: "症候群",
     synonyms: ["disorder", "condition"],
-    wrong: ["皮質", "気質", "年金"],
   },
   {
     no: 1250,
@@ -11247,7 +9998,6 @@ const wordsDataSet = [
     kana: "チェンバー",
     meaning: "部屋、議場",
     synonyms: ["room", "hall"],
-    wrong: ["症候群", "皮質", "気質"],
   },
   {
     no: 1251,
@@ -11256,7 +10006,6 @@ const wordsDataSet = [
     kana: "ユーティリティ",
     meaning: "公共事業、実用性",
     synonyms: ["usefulness", "service"],
-    wrong: ["部屋", "症候群", "皮質"],
   },
   {
     no: 1252,
@@ -11265,7 +10014,6 @@ const wordsDataSet = [
     kana: "キャトル",
     meaning: "牛",
     synonyms: ["livestock", "cows"],
-    wrong: ["実用性", "部屋", "症候群"],
   },
   {
     no: 1253,
@@ -11274,7 +10022,6 @@ const wordsDataSet = [
     kana: "ハード",
     meaning: "群れ、群衆",
     synonyms: ["flock", "drove"],
-    wrong: ["牛", "実用性", "部屋"],
   },
   {
     no: 1254,
@@ -11283,7 +10030,6 @@ const wordsDataSet = [
     kana: "フルイド",
     meaning: "流動体、液体",
     synonyms: ["liquid", "solution"],
-    wrong: ["群れ", "牛", "実用性"],
   },
   {
     no: 1255,
@@ -11292,7 +10038,6 @@ const wordsDataSet = [
     kana: "ピティ",
     meaning: "残念なこと、哀れみ",
     synonyms: ["sympathy", "sorrow"],
-    wrong: ["流動体", "群れ", "牛"],
   },
   {
     no: 1256,
@@ -11301,7 +10046,6 @@ const wordsDataSet = [
     kana: "プリースト",
     meaning: "聖職者",
     synonyms: ["clergyman", "pastor"],
-    wrong: ["残念なこと", "流動体", "群れ"],
   },
   {
     no: 1257,
@@ -11310,7 +10054,6 @@ const wordsDataSet = [
     kana: "アクウェインタンス",
     meaning: "知人、面識",
     synonyms: ["associate", "colleague"],
-    wrong: ["聖職者", "残念なこと", "流動体"],
   },
   {
     no: 1258,
@@ -11319,7 +10062,6 @@ const wordsDataSet = [
     kana: "オフスプリング",
     meaning: "子孫、子",
     synonyms: ["descendant", "progeny"],
-    wrong: ["知人", "聖職者", "残念なこと"],
   },
   {
     no: 1259,
@@ -11328,7 +10070,6 @@ const wordsDataSet = [
     kana: "ファミン",
     meaning: "飢饉、ひどい不足",
     synonyms: ["starvation", "scarcity"],
-    wrong: ["子孫", "知人", "聖職者"],
   },
   {
     no: 1260,
@@ -11337,7 +10078,6 @@ const wordsDataSet = [
     kana: "ディフォリステイション",
     meaning: "森林伐採",
     synonyms: ["logging", "clearing"],
-    wrong: ["飢饉", "子孫", "知人"],
   },
   {
     no: 1261,
@@ -11346,7 +10086,6 @@ const wordsDataSet = [
     kana: "ジェイル",
     meaning: "刑務所、拘置所",
     synonyms: ["prison", "penitentiary"],
-    wrong: ["森林伐採", "飢饉", "子孫"],
   },
   {
     no: 1262,
@@ -11355,7 +10094,6 @@ const wordsDataSet = [
     kana: "コモディティ",
     meaning: "商品、有用なもの",
     synonyms: ["goods", "product"],
-    wrong: ["刑務所", "森林伐採", "飢饉"],
   },
   {
     no: 1263,
@@ -11364,7 +10102,6 @@ const wordsDataSet = [
     kana: "フォーマット",
     meaning: "書式、形式",
     synonyms: ["layout", "design"],
-    wrong: ["商品", "刑務所", "森林伐採"],
   },
   {
     no: 1264,
@@ -11373,7 +10110,6 @@ const wordsDataSet = [
     kana: "レシピエント",
     meaning: "受け取る人、被提供者",
     synonyms: ["receiver", "beneficiary"],
-    wrong: ["書式", "商品", "刑務所"],
   },
   {
     no: 1265,
@@ -11382,7 +10118,6 @@ const wordsDataSet = [
     kana: "ドリル",
     meaning: "訓練、反復練習",
     synonyms: ["exercise", "practice"],
-    wrong: ["受け取る人", "書式", "商品"],
   },
   {
     no: 1266,
@@ -11391,7 +10126,6 @@ const wordsDataSet = [
     kana: "インアビリティ",
     meaning: "無能、無力",
     synonyms: ["incapacity", "powerlessness"],
-    wrong: ["訓練", "受け取る人", "書式"],
   },
   {
     no: 1267,
@@ -11400,7 +10134,6 @@ const wordsDataSet = [
     kana: "リパブリック",
     meaning: "共和国、共和制",
     synonyms: ["democracy", "commonwealth"],
-    wrong: ["無能", "訓練", "受け取る人"],
   },
   {
     no: 1268,
@@ -11409,7 +10142,6 @@ const wordsDataSet = [
     kana: "コンバット",
     meaning: "戦闘、対立",
     synonyms: ["battle", "fighting"],
-    wrong: ["共和国", "無能", "訓練"],
   },
   {
     no: 1269,
@@ -11418,7 +10150,6 @@ const wordsDataSet = [
     kana: "デブリ",
     meaning: "残骸、瓦礫",
     synonyms: ["ruins", "waste"],
-    wrong: ["戦闘", "共和国", "無能"],
   },
   {
     no: 1270,
@@ -11427,7 +10158,6 @@ const wordsDataSet = [
     kana: "バグ",
     meaning: "病原菌、虫、欠陥",
     synonyms: ["germ", "defect"],
-    wrong: ["残骸", "戦闘", "共和国"],
   },
   {
     no: 1271,
@@ -11436,7 +10166,6 @@ const wordsDataSet = [
     kana: "フラクション",
     meaning: "一部、分数",
     synonyms: ["part", "segment"],
-    wrong: ["病原菌", "残骸", "戦闘"],
   },
   {
     no: 1272,
@@ -11445,7 +10174,6 @@ const wordsDataSet = [
     kana: "インデックス",
     meaning: "指標、索引、指数",
     synonyms: ["indicator", "guide"],
-    wrong: ["一部", "病原菌", "残骸"],
   },
   {
     no: 1273,
@@ -11454,7 +10182,6 @@ const wordsDataSet = [
     kana: "インテュイション",
     meaning: "直観、直感",
     synonyms: ["instinct", "insight"],
-    wrong: ["指標", "一部", "病原菌"],
   },
   {
     no: 1274,
@@ -11463,7 +10190,6 @@ const wordsDataSet = [
     kana: "モーティヴ",
     meaning: "動機",
     synonyms: ["incentive", "reason"],
-    wrong: ["直感", "指標", "一部"],
   },
   {
     no: 1275,
@@ -11472,7 +10198,6 @@ const wordsDataSet = [
     kana: "コンセント",
     meaning: "同意、承諾",
     synonyms: ["agreement", "permission"],
-    wrong: ["動機", "直感", "指標"],
   },
   {
     no: 1276,
@@ -11481,7 +10206,6 @@ const wordsDataSet = [
     kana: "ハイアラーキー",
     meaning: "階層制、支配層",
     synonyms: ["ranking", "pecking order"],
-    wrong: ["同意", "動機", "直感"],
   },
   {
     no: 1277,
@@ -11490,7 +10214,6 @@ const wordsDataSet = [
     kana: "モニュメント",
     meaning: "記念碑、遺跡",
     synonyms: ["memorial", "landmark"],
-    wrong: ["階層制", "同意", "動機"],
   },
   {
     no: 1278,
@@ -11499,7 +10222,6 @@ const wordsDataSet = [
     kana: "アセット",
     meaning: "資産価値のあるもの、利点",
     synonyms: ["resource", "advantage"],
-    wrong: ["記念碑", "階層制", "同意"],
   },
   {
     no: 1279,
@@ -11508,7 +10230,6 @@ const wordsDataSet = [
     kana: "ディーセント",
     meaning: "まずまずの、上品な",
     synonyms: ["proper", "respectable"],
-    wrong: ["資産", "記念碑", "階層制"],
   },
   {
     no: 1280,
@@ -11517,7 +10238,6 @@ const wordsDataSet = [
     kana: "コンピテント",
     meaning: "有能な、適任の",
     synonyms: ["capable", "efficient"],
-    wrong: ["まずまずの", "資産", "記念碑"],
   },
   {
     no: 1281,
@@ -11526,7 +10246,6 @@ const wordsDataSet = [
     kana: "ストレートフォワード",
     meaning: "単純な、率直な",
     synonyms: ["direct", "honest"],
-    wrong: ["有能な", "まずまずの", "資産"],
   },
   {
     no: 1282,
@@ -11535,7 +10254,6 @@ const wordsDataSet = [
     kana: "コスメティック",
     meaning: "化粧の、うわべの",
     synonyms: ["superficial", "decorative"],
-    wrong: ["単純な", "有能な", "まずまずの"],
   },
   {
     no: 1283,
@@ -11544,7 +10262,6 @@ const wordsDataSet = [
     kana: "デリケート",
     meaning: "繊細な、扱いにくい",
     synonyms: ["fragile", "sensitive"],
-    wrong: ["化粧の", "単純な", "有能な"],
   },
   {
     no: 1284,
@@ -11553,7 +10270,6 @@ const wordsDataSet = [
     kana: "インテリア",
     meaning: "室内の、内部の",
     synonyms: ["inner", "internal"],
-    wrong: ["繊細な", "化粧の", "単純な"],
   },
   {
     no: 1285,
@@ -11562,7 +10278,6 @@ const wordsDataSet = [
     kana: "トランスペアレント",
     meaning: "透明な、明快な",
     synonyms: ["clear", "lucid"],
-    wrong: ["室内の", "繊細な", "化粧の"],
   },
   {
     no: 1286,
@@ -11571,7 +10286,6 @@ const wordsDataSet = [
     kana: "エステティック",
     meaning: "美的な、美学の",
     synonyms: ["artistic", "creative"],
-    wrong: ["透明な", "室内の", "繊細な"],
   },
   {
     no: 1287,
@@ -11580,7 +10294,6 @@ const wordsDataSet = [
     kana: "デリバラット",
     meaning: "故意の、慎重な",
     synonyms: ["intentional", "careful"],
-    wrong: ["美的な", "透明な", "室内の"],
   },
   {
     no: 1288,
@@ -11589,7 +10302,6 @@ const wordsDataSet = [
     kana: "デモグラフィック",
     meaning: "人口統計学の",
     synonyms: ["statistical", "population"],
-    wrong: ["故意の", "美的な", "透明な"],
   },
   {
     no: 1289,
@@ -11598,7 +10310,6 @@ const wordsDataSet = [
     kana: "プリヒストリック",
     meaning: "有史以前の",
     synonyms: ["ancient", "primitive"],
-    wrong: ["人口統計学の", "故意の", "美的な"],
   },
   {
     no: 1290,
@@ -11607,7 +10318,6 @@ const wordsDataSet = [
     kana: "イネイト",
     meaning: "生まれながらの、固有の",
     synonyms: ["inborn", "natural"],
-    wrong: ["有史以前の", "人口統計学の", "故意の"],
   },
   {
     no: 1291,
@@ -11616,7 +10326,6 @@ const wordsDataSet = [
     kana: "マイルド",
     meaning: "穏やかな、軽い",
     synonyms: ["gentle", "moderate"],
-    wrong: ["生まれながらの", "有史以前の", "人口統計学の"],
   },
   {
     no: 1292,
@@ -11625,7 +10334,6 @@ const wordsDataSet = [
     kana: "トキシック",
     meaning: "有毒な、中毒性の",
     synonyms: ["poisonous", "harmful"],
-    wrong: ["穏やかな", "生まれながらの", "有史以前の"],
   },
   {
     no: 1293,
@@ -11634,7 +10342,6 @@ const wordsDataSet = [
     kana: "アシェイムド",
     meaning: "恥じて",
     synonyms: ["remorseful", "humiliated"],
-    wrong: ["有毒な", "穏やかな", "生まれながらの"],
   },
   {
     no: 1294,
@@ -11643,7 +10350,6 @@ const wordsDataSet = [
     kana: "ハンブル",
     meaning: "謙虚な、質素な",
     synonyms: ["modest", "simple"],
-    wrong: ["恥じて", "有毒な", "穏やかな"],
   },
   {
     no: 1295,
@@ -11652,7 +10358,6 @@ const wordsDataSet = [
     kana: "ペキュリア",
     meaning: "特有の、特異な",
     synonyms: ["unique", "strange"],
-    wrong: ["謙虚な", "恥じて", "有毒な"],
   },
   {
     no: 1296,
@@ -11661,7 +10366,6 @@ const wordsDataSet = [
     kana: "スティープ",
     meaning: "急な、法外な",
     synonyms: ["sheer", "abrupt"],
-    wrong: ["特有の", "謙虚な", "恥じて"],
   },
   {
     no: 1297,
@@ -11670,7 +10374,6 @@ const wordsDataSet = [
     kana: "トリヴィアル",
     meaning: "ささいな",
     synonyms: ["minor", "insignificant"],
-    wrong: ["急な", "特有の", "謙虚な"],
   },
   {
     no: 1298,
@@ -11679,7 +10382,6 @@ const wordsDataSet = [
     kana: "マグニフィセント",
     meaning: "壮大な、見事な",
     synonyms: ["splendid", "grand"],
-    wrong: ["ささいな", "急な", "特有の"],
   },
   {
     no: 1299,
@@ -11688,7 +10390,6 @@ const wordsDataSet = [
     kana: "ワイヤレス",
     meaning: "無線の、ラジオの",
     synonyms: ["cordless", "radio"],
-    wrong: ["壮大な", "ささいな", "急な"],
   },
   {
     no: 1300,
@@ -11697,7 +10398,6 @@ const wordsDataSet = [
     kana: "オンゴーイング",
     meaning: "継続している、進行中の",
     synonyms: ["current", "continuing"],
-    wrong: ["無線の", "壮大な", "ささいな"],
   },
   {
     no: 1301,
@@ -11706,7 +10406,6 @@ const wordsDataSet = [
     kana: "アシュア",
     meaning: "に自信を持って言う、保証する",
     synonyms: ["guarantee", "convince"],
-    wrong: ["継続している", "無線の", "壮大な"],
   },
   {
     no: 1302,
@@ -11715,7 +10414,6 @@ const wordsDataSet = [
     kana: "プリシード",
     meaning: "に先行する",
     synonyms: ["lead", "antedate"],
-    wrong: ["保証する", "継続している", "無線の"],
   },
   {
     no: 1303,
@@ -11724,7 +10422,6 @@ const wordsDataSet = [
     kana: "リヴァイヴ",
     meaning: "を復活させる",
     synonyms: ["restore", "renew"],
-    wrong: ["に先行する", "保証する", "継続している"],
   },
   {
     no: 1304,
@@ -11733,7 +10430,6 @@ const wordsDataSet = [
     kana: "コンペル",
     meaning: "に強いる",
     synonyms: ["force", "coerce"],
-    wrong: ["を復活させる", "に先行する", "保証する"],
   },
   {
     no: 1305,
@@ -11742,7 +10438,6 @@ const wordsDataSet = [
     kana: "ブロッサム",
     meaning: "花が咲く、発展する",
     synonyms: ["flower", "flourish"],
-    wrong: ["に強いる", "を復活させる", "に先行する"],
   },
   {
     no: 1306,
@@ -11751,7 +10446,6 @@ const wordsDataSet = [
     kana: "テリファイ",
     meaning: "を怖がらせる",
     synonyms: ["scare", "frighten"],
-    wrong: ["花が咲く", "に強いる", "を復活させる"],
   },
   {
     no: 1307,
@@ -11760,7 +10454,6 @@ const wordsDataSet = [
     kana: "ヴァイオレイト",
     meaning: "に違反する、侵害する",
     synonyms: ["breach", "infringe"],
-    wrong: ["を怖がらせる", "花が咲く", "に強いる"],
   },
   {
     no: 1308,
@@ -11769,7 +10462,6 @@ const wordsDataSet = [
     kana: "サプレス",
     meaning: "を抑える、抑圧する",
     synonyms: ["subdue", "repress"],
-    wrong: ["に違反する", "を怖がらせる", "花が咲く"],
   },
   {
     no: 1309,
@@ -11778,7 +10470,6 @@ const wordsDataSet = [
     kana: "ディシーブ",
     meaning: "をだます",
     synonyms: ["trick", "cheat"],
-    wrong: ["を抑える", "に違反する", "を怖がらせる"],
   },
   {
     no: 1310,
@@ -11787,7 +10478,6 @@ const wordsDataSet = [
     kana: "マニピュレート",
     meaning: "を操る、改ざんする",
     synonyms: ["control", "handle"],
-    wrong: ["をだます", "を抑える", "に違反する"],
   },
   {
     no: 1311,
@@ -11796,7 +10486,6 @@ const wordsDataSet = [
     kana: "スターブ",
     meaning: "飢える、渇望する",
     synonyms: ["famish", "hunger"],
-    wrong: ["を操る", "をだます", "を抑える"],
   },
   {
     no: 1312,
@@ -11805,7 +10494,6 @@ const wordsDataSet = [
     kana: "フリー",
     meaning: "逃げる",
     synonyms: ["escape", "run away"],
-    wrong: ["飢える", "を操る", "をだます"],
   },
   {
     no: 1313,
@@ -11814,7 +10502,6 @@ const wordsDataSet = [
     kana: "ウィスパー",
     meaning: "ささやく",
     synonyms: ["murmur", "mutter"],
-    wrong: ["逃げる", "飢える", "を操る"],
   },
   {
     no: 1314,
@@ -11823,7 +10510,6 @@ const wordsDataSet = [
     kana: "イェル",
     meaning: "叫ぶ、どなる",
     synonyms: ["shout", "cry out"],
-    wrong: ["ささやく", "逃げる", "飢える"],
   },
   {
     no: 1315,
@@ -11832,7 +10518,6 @@ const wordsDataSet = [
     kana: "デポジット",
     meaning: "を置く、預ける",
     synonyms: ["store", "save"],
-    wrong: ["叫ぶ", "ささやく", "逃げる"],
   },
   {
     no: 1316,
@@ -11841,7 +10526,6 @@ const wordsDataSet = [
     kana: "コンファイン",
     meaning: "を限定する、閉じ込める",
     synonyms: ["restrict", "limit"],
-    wrong: ["を置く", "叫ぶ", "ささやく"],
   },
   {
     no: 1317,
@@ -11850,7 +10534,6 @@ const wordsDataSet = [
     kana: "スウィング",
     meaning: "を揺らす、振る",
     synonyms: ["sway", "wave"],
-    wrong: ["を限定する", "を置く", "叫ぶ"],
   },
   {
     no: 1318,
@@ -11859,7 +10542,6 @@ const wordsDataSet = [
     kana: "プロロング",
     meaning: "を長引かせる",
     synonyms: ["extend", "lengthen"],
-    wrong: ["を揺らす", "を限定する", "を置く"],
   },
   {
     no: 1319,
@@ -11868,7 +10550,6 @@ const wordsDataSet = [
     kana: "ディピクト",
     meaning: "を描く",
     synonyms: ["portray", "represent"],
-    wrong: ["を長引かせる", "を揺らす", "を限定する"],
   },
   {
     no: 1320,
@@ -11877,7 +10558,6 @@ const wordsDataSet = [
     kana: "アウトライン",
     meaning: "の要点を述べる",
     synonyms: ["summarize", "draft"],
-    wrong: ["を描く", "を長引かせる", "を揺らす"],
   },
   {
     no: 1321,
@@ -11886,7 +10566,6 @@ const wordsDataSet = [
     kana: "シェッド",
     meaning: "を捨て去る、流す",
     synonyms: ["drop", "cast"],
-    wrong: ["の要点を述べる", "を描く", "を長引かせる"],
   },
   {
     no: 1322,
@@ -11895,7 +10574,6 @@ const wordsDataSet = [
     kana: "エミット",
     meaning: "を出す、排出する",
     synonyms: ["release", "discharge"],
-    wrong: ["を捨て去る", "の要点を述べる", "を描く"],
   },
   {
     no: 1323,
@@ -11904,7 +10582,6 @@ const wordsDataSet = [
     kana: "リニュー",
     meaning: "を更新する、再生する",
     synonyms: ["restore", "update"],
-    wrong: ["を出す", "を捨て去る", "の要点を述べる"],
   },
   {
     no: 1324,
@@ -11913,7 +10590,6 @@ const wordsDataSet = [
     kana: "ユーティライズ",
     meaning: "を利用する",
     synonyms: ["use", "employ"],
-    wrong: ["を更新する", "を出す", "を捨て去る"],
   },
   {
     no: 1325,
@@ -11922,7 +10598,6 @@ const wordsDataSet = [
     kana: "アサート",
     meaning: "を主張する",
     synonyms: ["declare", "maintain"],
-    wrong: ["を利用する", "を更新する", "を出す"],
   },
   {
     no: 1326,
@@ -11931,7 +10606,6 @@ const wordsDataSet = [
     kana: "ストレイン",
     meaning: "に負担をかける",
     synonyms: ["tax", "burden"],
-    wrong: ["を主張する", "を利用する", "を更新する"],
   },
   {
     no: 1327,
@@ -11940,7 +10614,6 @@ const wordsDataSet = [
     kana: "ストライブ",
     meaning: "努力する、争う",
     synonyms: ["struggle", "endeavor"],
-    wrong: ["に負担をかける", "を主張する", "を利用する"],
   },
   {
     no: 1328,
@@ -11949,7 +10622,6 @@ const wordsDataSet = [
     kana: "デア",
     meaning: "あえて…する",
     synonyms: ["venture", "risk"],
-    wrong: ["努力する", "に負担をかける", "を主張する"],
   },
   {
     no: 1329,
@@ -11958,7 +10630,6 @@ const wordsDataSet = [
     kana: "ボースト",
     meaning: "を誇る、自慢する",
     synonyms: ["brag", "show off"],
-    wrong: ["あえて…する", "努力する", "に負担をかける"],
   },
   {
     no: 1330,
@@ -11967,7 +10638,6 @@ const wordsDataSet = [
     kana: "スタートル",
     meaning: "をびっくりさせる",
     synonyms: ["surprise", "shock"],
-    wrong: ["を誇る", "あえて…する", "努力する"],
   },
   {
     no: 1331,
@@ -11976,7 +10646,6 @@ const wordsDataSet = [
     kana: "オフェンド",
     meaning: "の気分を害する",
     synonyms: ["displease", "hurt"],
-    wrong: ["をびっくりさせる", "を誇る", "あえて…する"],
   },
   {
     no: 1332,
@@ -11985,7 +10654,6 @@ const wordsDataSet = [
     kana: "コンピュート",
     meaning: "計算する",
     synonyms: ["calculate", "reckon"],
-    wrong: ["の気分を害する", "をびっくりさせる", "を誇る"],
   },
   {
     no: 1333,
@@ -11994,7 +10662,6 @@ const wordsDataSet = [
     kana: "アセンブル",
     meaning: "を集める、組み立てる",
     synonyms: ["gather", "collect"],
-    wrong: ["計算する", "の気分を害する", "をびっくりさせる"],
   },
   {
     no: 1334,
@@ -12003,7 +10670,6 @@ const wordsDataSet = [
     kana: "ワースン",
     meaning: "を悪化させる",
     synonyms: ["deteriorate", "aggravate"],
-    wrong: ["を集める", "計算する", "の気分を害する"],
   },
   {
     no: 1335,
@@ -12012,7 +10678,6 @@ const wordsDataSet = [
     kana: "フリップ",
     meaning: "裏返す、はじく",
     synonyms: ["turn", "toss"],
-    wrong: ["を悪化させる", "を集める", "計算する"],
   },
   {
     no: 1336,
@@ -12021,7 +10686,6 @@ const wordsDataSet = [
     kana: "ラブ",
     meaning: "こする、塗る",
     synonyms: ["massage", "wipe"],
-    wrong: ["裏返す", "を悪化させる", "を集める"],
   },
   {
     no: 1337,
@@ -12030,7 +10694,6 @@ const wordsDataSet = [
     kana: "ディセンド",
     meaning: "降りる、受け継がれる",
     synonyms: ["fall", "drop"],
-    wrong: ["こする", "裏返す", "を悪化させる"],
   },
   {
     no: 1338,
@@ -12039,7 +10702,6 @@ const wordsDataSet = [
     kana: "コンペンセイト",
     meaning: "補償する、償う",
     synonyms: ["make up", "repay"],
-    wrong: ["降りる", "こする", "裏返す"],
   },
   {
     no: 1339,
@@ -12048,7 +10710,6 @@ const wordsDataSet = [
     kana: "コンプライズ",
     meaning: "から成る、構成する",
     synonyms: ["consist of", "include"],
-    wrong: ["補償する", "降りる", "こする"],
   },
   {
     no: 1340,
@@ -12057,7 +10718,6 @@ const wordsDataSet = [
     kana: "プリベイル",
     meaning: "普及している、打ち勝つ",
     synonyms: ["dominate", "triumph"],
-    wrong: ["から成る", "補償する", "降りる"],
   },
   {
     no: 1341,
@@ -12066,7 +10726,6 @@ const wordsDataSet = [
     kana: "クエスト",
     meaning: "探究",
     synonyms: ["search", "pursuit"],
-    wrong: ["普及している", "から成る", "補償する"],
   },
   {
     no: 1342,
@@ -12075,7 +10734,6 @@ const wordsDataSet = [
     kana: "ディグニティ",
     meaning: "尊厳、威厳",
     synonyms: ["pride", "self-respect"],
-    wrong: ["探究", "普及している", "から成る"],
   },
   {
     no: 1343,
@@ -12084,7 +10742,6 @@ const wordsDataSet = [
     kana: "クライテリオン",
     meaning: "基準",
     synonyms: ["standard", "benchmark"],
-    wrong: ["尊厳", "探究", "普及している"],
   },
   {
     no: 1344,
@@ -12093,7 +10750,6 @@ const wordsDataSet = [
     kana: "パラドックス",
     meaning: "逆説、矛盾",
     synonyms: ["contradiction", "puzzle"],
-    wrong: ["基準", "尊厳", "探究"],
   },
   {
     no: 1345,
@@ -12102,7 +10758,6 @@ const wordsDataSet = [
     kana: "パーラメント",
     meaning: "議会",
     synonyms: ["congress", "assembly"],
-    wrong: ["逆説", "基準", "尊厳"],
   },
   {
     no: 1346,
@@ -12111,7 +10766,6 @@ const wordsDataSet = [
     kana: "レジスレイション",
     meaning: "法律、立法",
     synonyms: ["law", "statute"],
-    wrong: ["議会", "逆説", "基準"],
   },
   {
     no: 1347,
@@ -12120,7 +10774,6 @@ const wordsDataSet = [
     kana: "アジェンダ",
     meaning: "協議事項、課題",
     synonyms: ["schedule", "plan"],
-    wrong: ["法律", "議会", "逆説"],
   },
   {
     no: 1348,
@@ -12129,7 +10782,6 @@ const wordsDataSet = [
     kana: "メインストリーム",
     meaning: "主流",
     synonyms: ["trend", "conventionality"],
-    wrong: ["協議事項", "法律", "議会"],
   },
   {
     no: 1349,
@@ -12138,7 +10790,6 @@ const wordsDataSet = [
     kana: "トループ",
     meaning: "軍隊、集団",
     synonyms: ["army", "group"],
-    wrong: ["主流", "協議事項", "法律"],
   },
   {
     no: 1350,
@@ -12147,7 +10798,6 @@ const wordsDataSet = [
     kana: "エピデミック",
     meaning: "流行病、蔓延",
     synonyms: ["outbreak", "plague"],
-    wrong: ["軍隊", "主流", "協議事項"],
   },
   {
     no: 1351,
@@ -12156,7 +10806,6 @@ const wordsDataSet = [
     kana: "アウトブレイク",
     meaning: "発生、勃発",
     synonyms: ["eruption", "onset"],
-    wrong: ["流行病", "軍隊", "主流"],
   },
   {
     no: 1352,
@@ -12165,7 +10814,6 @@ const wordsDataSet = [
     kana: "カオス",
     meaning: "混沌、大混乱",
     synonyms: ["disorder", "turmoil"],
-    wrong: ["発生", "流行病", "軍隊"],
   },
   {
     no: 1353,
@@ -12174,7 +10822,6 @@ const wordsDataSet = [
     kana: "ナイトメア",
     meaning: "悪夢、不安感",
     synonyms: ["bad dream", "terror"],
-    wrong: ["混沌", "発生", "流行病"],
   },
   {
     no: 1354,
@@ -12183,7 +10830,6 @@ const wordsDataSet = [
     kana: "ホラー",
     meaning: "恐怖、強い嫌悪",
     synonyms: ["terror", "dread"],
-    wrong: ["悪夢", "混沌", "発生"],
   },
   {
     no: 1355,
@@ -12192,7 +10838,6 @@ const wordsDataSet = [
     kana: "クラスター",
     meaning: "集団、房",
     synonyms: ["group", "bunch"],
-    wrong: ["恐怖", "悪夢", "混沌"],
   },
   {
     no: 1356,
@@ -12201,7 +10846,6 @@ const wordsDataSet = [
     kana: "ポレン",
     meaning: "花粉",
     synonyms: ["powder", "dust"],
-    wrong: ["集団", "恐怖", "悪夢"],
   },
   {
     no: 1357,
@@ -12210,7 +10854,6 @@ const wordsDataSet = [
     kana: "ハイブ",
     meaning: "ミツバチの巣",
     synonyms: ["nest", "colony"],
-    wrong: ["花粉", "集団", "恐怖"],
   },
   {
     no: 1358,
@@ -12219,7 +10862,6 @@ const wordsDataSet = [
     kana: "イリゲーション",
     meaning: "灌漑",
     synonyms: ["watering", "supply"],
-    wrong: ["ミツバチの巣", "花粉", "集団"],
   },
   {
     no: 1359,
@@ -12228,7 +10870,6 @@ const wordsDataSet = [
     kana: "ドース",
     meaning: "服用量、照射量",
     synonyms: ["amount", "measure"],
-    wrong: ["灌漑", "ミツバチの巣", "花粉"],
   },
   {
     no: 1360,
@@ -12237,7 +10878,6 @@ const wordsDataSet = [
     kana: "スーサイド",
     meaning: "自殺",
     synonyms: ["self-destruction", "killing oneself"],
-    wrong: ["服用量", "灌漑", "ミツバチの巣"],
   },
   {
     no: 1361,
@@ -12246,7 +10886,6 @@ const wordsDataSet = [
     kana: "フィースト",
     meaning: "祝宴、大ごちそう",
     synonyms: ["banquet", "treat"],
-    wrong: ["自殺", "服用量", "灌漑"],
   },
   {
     no: 1362,
@@ -12255,7 +10894,6 @@ const wordsDataSet = [
     kana: "クイジーン",
     meaning: "料理、料理法",
     synonyms: ["cooking", "food"],
-    wrong: ["祝宴", "自殺", "服用量"],
   },
   {
     no: 1363,
@@ -12264,7 +10902,6 @@ const wordsDataSet = [
     kana: "ルーモア",
     meaning: "うわさ",
     synonyms: ["gossip", "hearsay"],
-    wrong: ["料理", "祝宴", "自殺"],
   },
   {
     no: 1364,
@@ -12273,7 +10910,6 @@ const wordsDataSet = [
     kana: "プロバーブ",
     meaning: "ことわざ",
     synonyms: ["saying", "maxim"],
-    wrong: ["うわさ", "料理", "祝宴"],
   },
   {
     no: 1365,
@@ -12282,7 +10918,6 @@ const wordsDataSet = [
     kana: "シグネチャー",
     meaning: "署名、特徴",
     synonyms: ["autograph", "mark"],
-    wrong: ["ことわざ", "うわさ", "料理"],
   },
   {
     no: 1366,
@@ -12291,7 +10926,6 @@ const wordsDataSet = [
     kana: "フォーミュラ",
     meaning: "方法、解決策、公式",
     synonyms: ["method", "equation"],
-    wrong: ["署名", "ことわざ", "うわさ"],
   },
   {
     no: 1367,
@@ -12300,7 +10934,6 @@ const wordsDataSet = [
     kana: "チュイション",
     meaning: "授業料、個人指導",
     synonyms: ["fees", "schooling"],
-    wrong: ["方法", "署名", "ことわざ"],
   },
   {
     no: 1368,
@@ -12309,7 +10942,6 @@ const wordsDataSet = [
     kana: "インテイク",
     meaning: "摂取量",
     synonyms: ["consumption", "absorption"],
-    wrong: ["授業料", "方法", "署名"],
   },
   {
     no: 1369,
@@ -12318,7 +10950,6 @@ const wordsDataSet = [
     kana: "スペクトラム",
     meaning: "スペクトル、範囲",
     synonyms: ["range", "scope"],
-    wrong: ["摂取量", "授業料", "方法"],
   },
   {
     no: 1370,
@@ -12327,7 +10958,6 @@ const wordsDataSet = [
     kana: "キドニー",
     meaning: "腎臓",
     synonyms: ["organ", "filter"],
-    wrong: ["スペクトル", "摂取量", "授業料"],
   },
   {
     no: 1371,
@@ -12336,7 +10966,6 @@ const wordsDataSet = [
     kana: "ギア",
     meaning: "用具、歯車",
     synonyms: ["equipment", "apparatus"],
-    wrong: ["腎臓", "スペクトル", "摂取量"],
   },
   {
     no: 1372,
@@ -12345,7 +10974,6 @@ const wordsDataSet = [
     kana: "アイル",
     meaning: "通路",
     synonyms: ["pathway", "corridor"],
-    wrong: ["用具", "腎臓", "スペクトル"],
   },
   {
     no: 1373,
@@ -12354,7 +10982,6 @@ const wordsDataSet = [
     kana: "グリーフ",
     meaning: "深い悲しみ",
     synonyms: ["sorrow", "mourning"],
-    wrong: ["通路", "用具", "腎臓"],
   },
   {
     no: 1374,
@@ -12363,7 +10990,6 @@ const wordsDataSet = [
     kana: "デスティニー",
     meaning: "運命",
     synonyms: ["fate", "doom"],
-    wrong: ["深い悲しみ", "通路", "用具"],
   },
   {
     no: 1375,
@@ -12372,7 +10998,6 @@ const wordsDataSet = [
     kana: "スカル",
     meaning: "頭骨、頭蓋骨",
     synonyms: ["cranium", "head"],
-    wrong: ["運命", "深い悲しみ", "通路"],
   },
   {
     no: 1376,
@@ -12381,7 +11006,6 @@ const wordsDataSet = [
     kana: "トゥーム",
     meaning: "墓",
     synonyms: ["grave", "vault"],
-    wrong: ["頭骨", "運命", "深い悲しみ"],
   },
   {
     no: 1377,
@@ -12390,7 +11014,6 @@ const wordsDataSet = [
     kana: "モンク",
     meaning: "修道士、僧",
     synonyms: ["friar", "brother"],
-    wrong: ["墓", "頭骨", "運命"],
   },
   {
     no: 1378,
@@ -12399,7 +11022,6 @@ const wordsDataSet = [
     kana: "ワーシップ",
     meaning: "崇拝、礼拝",
     synonyms: ["adoration", "reverence"],
-    wrong: ["修道士", "墓", "頭骨"],
   },
   {
     no: 1379,
@@ -12408,7 +11030,6 @@ const wordsDataSet = [
     kana: "アウトスタンディング",
     meaning: "際立った、未解決の",
     synonyms: ["remarkable", "prominent"],
-    wrong: ["崇拝", "修道士", "墓"],
   },
   {
     no: 1380,
@@ -12417,7 +11038,6 @@ const wordsDataSet = [
     kana: "アンプレシデンテッド",
     meaning: "前例のない、空前の",
     synonyms: ["unrivaled", "unique"],
-    wrong: ["際立った", "崇拝", "修道士"],
   },
   {
     no: 1381,
@@ -12426,7 +11046,6 @@ const wordsDataSet = [
     kana: "インフィニット",
     meaning: "無限の、無数の",
     synonyms: ["limitless", "endless"],
-    wrong: ["前例のない", "際立った", "崇拝"],
   },
   {
     no: 1382,
@@ -12435,7 +11054,6 @@ const wordsDataSet = [
     kana: "ワースワイル",
     meaning: "価値がある、立派な",
     synonyms: ["valuable", "rewarding"],
-    wrong: ["無限の", "前例のない", "際立った"],
   },
   {
     no: 1383,
@@ -12444,7 +11062,6 @@ const wordsDataSet = [
     kana: "インディスペンサブル",
     meaning: "不可欠な",
     synonyms: ["essential", "vital"],
-    wrong: ["価値がある", "無限の", "前例のない"],
   },
   {
     no: 1384,
@@ -12453,7 +11070,6 @@ const wordsDataSet = [
     kana: "コンパルソリー",
     meaning: "義務的な、強制的な",
     synonyms: ["mandatory", "required"],
-    wrong: ["不可欠な", "価値がある", "無限の"],
   },
   {
     no: 1385,
@@ -12462,7 +11078,6 @@ const wordsDataSet = [
     kana: "プロバブル",
     meaning: "十分にありそうな",
     synonyms: ["likely", "expected"],
-    wrong: ["義務的な", "不可欠な", "価値がある"],
   },
   {
     no: 1386,
@@ -12471,7 +11086,6 @@ const wordsDataSet = [
     kana: "アンビギュアス",
     meaning: "あいまいな、多義的な",
     synonyms: ["vague", "unclear"],
-    wrong: ["十分にありそうな", "義務的な", "不可欠な"],
   },
   {
     no: 1387,
@@ -12480,7 +11094,6 @@ const wordsDataSet = [
     kana: "オブスキュア",
     meaning: "知られていない、不明瞭な",
     synonyms: ["unknown", "unclear"],
-    wrong: ["あいまいな", "十分にありそうな", "義務的な"],
   },
   {
     no: 1388,
@@ -12489,7 +11102,6 @@ const wordsDataSet = [
     kana: "スケプティカル",
     meaning: "懐疑的な",
     synonyms: ["doubtful", "suspicious"],
-    wrong: ["知られていない", "あいまいな", "十分にありそうな"],
   },
   {
     no: 1389,
@@ -12498,7 +11110,6 @@ const wordsDataSet = [
     kana: "フラジャイル",
     meaning: "壊れやすい、虚弱な",
     synonyms: ["delicate", "weak"],
-    wrong: ["懐疑的な", "知られていない", "あいまいな"],
   },
   {
     no: 1390,
@@ -12507,7 +11118,6 @@ const wordsDataSet = [
     kana: "スタティック",
     meaning: "静的な、動きのない",
     synonyms: ["inactive", "stationary"],
-    wrong: ["壊れやすい", "懐疑的な", "知られていない"],
   },
   {
     no: 1391,
@@ -12516,7 +11126,6 @@ const wordsDataSet = [
     kana: "グラデュアル",
     meaning: "徐々の、緩やかな",
     synonyms: ["slow", "progressive"],
-    wrong: ["静的な", "壊れやすい", "懐疑的な"],
   },
   {
     no: 1392,
@@ -12525,7 +11134,6 @@ const wordsDataSet = [
     kana: "ヴォーカル",
     meaning: "声の、発声の",
     synonyms: ["voiced", "spoken"],
-    wrong: ["徐々の", "静的な", "壊れやすい"],
   },
   {
     no: 1393,
@@ -12534,7 +11142,6 @@ const wordsDataSet = [
     kana: "ヴィヴィッド",
     meaning: "鮮やかな、生き生きとした",
     synonyms: ["bright", "graphic"],
-    wrong: ["声の", "徐々の", "静的な"],
   },
   {
     no: 1394,
@@ -12543,7 +11150,6 @@ const wordsDataSet = [
     kana: "インペリアル",
     meaning: "帝国の、皇帝の",
     synonyms: ["royal", "sovereign"],
-    wrong: ["鮮やかな", "声の", "徐々の"],
   },
   {
     no: 1395,
@@ -12552,7 +11158,6 @@ const wordsDataSet = [
     kana: "ホスタイル",
     meaning: "敵意のある",
     synonyms: ["unfriendly", "aggressive"],
-    wrong: ["帝国の", "鮮やかな", "声の"],
   },
   {
     no: 1396,
@@ -12561,7 +11166,6 @@ const wordsDataSet = [
     kana: "スーパーフィシャル",
     meaning: "表面的な",
     synonyms: ["shallow", "surface"],
-    wrong: ["敵意のある", "帝国の", "鮮やかな"],
   },
   {
     no: 1397,
@@ -12570,7 +11174,6 @@ const wordsDataSet = [
     kana: "スケアス",
     meaning: "乏しい、珍しい",
     synonyms: ["rare", "sparse"],
-    wrong: ["表面的な", "敵意のある", "帝国の"],
   },
   {
     no: 1398,
@@ -12579,7 +11182,6 @@ const wordsDataSet = [
     kana: "グロス",
     meaning: "総計の、甚だしい",
     synonyms: ["total", "flagrant"],
-    wrong: ["乏しい", "表面的な", "敵意のある"],
   },
   {
     no: 1399,
@@ -12588,7 +11190,6 @@ const wordsDataSet = [
     kana: "インヘレント",
     meaning: "生来の、本来的な",
     synonyms: ["innate", "intrinsic"],
-    wrong: ["総計の", "乏しい", "表面的な"],
   },
   {
     no: 1400,
@@ -12597,7 +11198,6 @@ const wordsDataSet = [
     kana: "ノータブル",
     meaning: "注目に値する、著名な",
     synonyms: ["remarkable", "famous"],
-    wrong: ["生来の", "総計の", "乏しい"],
   },
   {
     no: 1401,
@@ -12606,7 +11206,6 @@ const wordsDataSet = [
     kana: "アップデート",
     meaning: "を最新のものにする",
     synonyms: ["refresh", "modernize"],
-    wrong: ["注目に値する", "生来の", "総計の"],
   },
   {
     no: 1402,
@@ -12615,7 +11214,6 @@ const wordsDataSet = [
     kana: "リフレッシュ",
     meaning: "をさわやかにする",
     synonyms: ["revive", "renew"],
-    wrong: ["を最新のものにする", "注目に値する", "生来の"],
   },
   {
     no: 1403,
@@ -12624,7 +11222,6 @@ const wordsDataSet = [
     kana: "ブルーム",
     meaning: "花が咲く、栄える",
     synonyms: ["flourish", "thrive"],
-    wrong: ["をさわやかにする", "を最新のものにする", "注目に値する"],
   },
   {
     no: 1404,
@@ -12633,7 +11230,6 @@ const wordsDataSet = [
     kana: "コンカー",
     meaning: "を征服する、克服する",
     synonyms: ["defeat", "overcome"],
-    wrong: ["花が咲く", "をさわやかにする", "を最新のものにする"],
   },
   {
     no: 1405,
@@ -12642,7 +11238,6 @@ const wordsDataSet = [
     kana: "インデュース",
     meaning: "を引き起こす、説得する",
     synonyms: ["cause", "persuade"],
-    wrong: ["を征服する", "花が咲く", "をさわやかにする"],
   },
   {
     no: 1406,
@@ -12651,7 +11246,6 @@ const wordsDataSet = [
     kana: "アテイン",
     meaning: "を獲得する、達成する",
     synonyms: ["achieve", "reach"],
-    wrong: ["を引き起こす", "を征服する", "花が咲く"],
   },
   {
     no: 1407,
@@ -12660,7 +11254,6 @@ const wordsDataSet = [
     kana: "スプレー",
     meaning: "を吹きかける",
     synonyms: ["sprinkle", "scatter"],
-    wrong: ["を獲得する", "を引き起こす", "を征服する"],
   },
   {
     no: 1408,
@@ -12669,7 +11262,6 @@ const wordsDataSet = [
     kana: "リトリーヴ",
     meaning: "を検索する、取り戻す",
     synonyms: ["recover", "fetch"],
-    wrong: ["を吹きかける", "を獲得する", "を引き起こす"],
   },
   {
     no: 1409,
@@ -12678,7 +11270,6 @@ const wordsDataSet = [
     kana: "ポートレイ",
     meaning: "を描く、演じる",
     synonyms: ["depict", "represent"],
-    wrong: ["を検索する", "を吹きかける", "を獲得する"],
   },
   {
     no: 1410,
@@ -12687,7 +11278,6 @@ const wordsDataSet = [
     kana: "スクラッチ",
     meaning: "を引っかく、削除する",
     synonyms: ["scrape", "cancel"],
-    wrong: ["を描く", "を検索する", "を吹きかける"],
   },
   {
     no: 1411,
@@ -12696,7 +11286,6 @@ const wordsDataSet = [
     kana: "デジグネイト",
     meaning: "を指定する、任命する",
     synonyms: ["appoint", "name"],
-    wrong: ["を引っかく", "を描く", "を検索する"],
   },
   {
     no: 1412,
@@ -12705,7 +11294,6 @@ const wordsDataSet = [
     kana: "コントラディクト",
     meaning: "と矛盾する",
     synonyms: ["dispute", "conflict with"],
-    wrong: ["を指定する", "を引っかく", "を描く"],
   },
   {
     no: 1413,
@@ -12714,7 +11302,6 @@ const wordsDataSet = [
     kana: "サイ",
     meaning: "ため息をつく",
     synonyms: ["breathe out", "moan"],
-    wrong: ["と矛盾する", "を指定する", "を引っかく"],
   },
   {
     no: 1414,
@@ -12723,7 +11310,6 @@ const wordsDataSet = [
     kana: "ディスラプト",
     meaning: "を混乱させる、分裂させる",
     synonyms: ["disturb", "interrupt"],
-    wrong: ["ため息をつく", "と矛盾する", "を指定する"],
   },
   {
     no: 1415,
@@ -12732,7 +11318,6 @@ const wordsDataSet = [
     kana: "ディパート",
     meaning: "出発する",
     synonyms: ["leave", "exit"],
-    wrong: ["を混乱させる", "ため息をつく", "と矛盾する"],
   },
   {
     no: 1416,
@@ -12741,7 +11326,6 @@ const wordsDataSet = [
     kana: "ナビゲイト",
     meaning: "を誘導する、操縦する",
     synonyms: ["pilot", "steer"],
-    wrong: ["出発する", "を混乱させる", "ため息をつく"],
   },
   {
     no: 1417,
@@ -12750,7 +11334,6 @@ const wordsDataSet = [
     kana: "ベグ",
     meaning: "に切に頼む、懇願する",
     synonyms: ["implore", "plead"],
-    wrong: ["を誘導する", "出発する", "を混乱させる"],
   },
   {
     no: 1418,
@@ -12759,7 +11342,6 @@ const wordsDataSet = [
     kana: "インハビット",
     meaning: "に住んでいる",
     synonyms: ["populate", "occupy"],
-    wrong: ["に切に頼む", "を誘導する", "出発する"],
   },
   {
     no: 1419,
@@ -12768,7 +11350,6 @@ const wordsDataSet = [
     kana: "ダイアグノーズ",
     meaning: "を診断する",
     synonyms: ["identify", "analyze"],
-    wrong: ["に住んでいる", "に切に頼む", "を誘導する"],
   },
   {
     no: 1420,
@@ -12777,7 +11358,6 @@ const wordsDataSet = [
     kana: "コンプリヘンド",
     meaning: "を理解する",
     synonyms: ["understand", "grasp"],
-    wrong: ["を診断する", "に住んでいる", "に切に頼む"],
   },
   {
     no: 1421,
@@ -12786,7 +11366,6 @@ const wordsDataSet = [
     kana: "オブライジ",
     meaning: "に義務づける",
     synonyms: ["force", "require"],
-    wrong: ["を理解する", "を診断する", "に住んでいる"],
   },
   {
     no: 1422,
@@ -12795,7 +11374,6 @@ const wordsDataSet = [
     kana: "クラム",
     meaning: "に詰め込む",
     synonyms: ["stuff", "pack"],
-    wrong: ["に義務づける", "を理解する", "を診断する"],
   },
   {
     no: 1423,
@@ -12804,7 +11382,6 @@ const wordsDataSet = [
     kana: "フロック",
     meaning: "群がる、集まる",
     synonyms: ["gather", "crowd"],
-    wrong: ["に詰め込む", "に義務づける", "を理解する"],
   },
   {
     no: 1424,
@@ -12813,7 +11390,6 @@ const wordsDataSet = [
     kana: "アンダーエスティメイト",
     meaning: "を過小評価する",
     synonyms: ["underrate", "minimize"],
-    wrong: ["群がる", "に詰め込む", "に義務づける"],
   },
   {
     no: 1425,
@@ -12822,7 +11398,6 @@ const wordsDataSet = [
     kana: "クラリファイ",
     meaning: "明確にする",
     synonyms: ["explain", "simplify"],
-    wrong: ["を過小評価する", "群がる", "に詰め込む"],
   },
   {
     no: 1426,
@@ -12831,7 +11406,6 @@ const wordsDataSet = [
     kana: "スパーク",
     meaning: "引き起こす、刺激する",
     synonyms: ["trigger", "stimulate"],
-    wrong: ["明確にする", "を過小評価する", "群がる"],
   },
   {
     no: 1427,
@@ -12840,7 +11414,6 @@ const wordsDataSet = [
     kana: "シーズ",
     meaning: "つかむ、奪い取る",
     synonyms: ["grab", "capture"],
-    wrong: ["引き起こす", "明確にする", "を過小評価する"],
   },
   {
     no: 1428,
@@ -12849,7 +11422,6 @@ const wordsDataSet = [
     kana: "ソア",
     meaning: "空高く飛ぶ、急上昇する",
     synonyms: ["fly", "rocket"],
-    wrong: ["つかむ", "引き起こす", "明確にする"],
   },
   {
     no: 1429,
@@ -12858,7 +11430,6 @@ const wordsDataSet = [
     kana: "グロー",
     meaning: "輝く、赤く燃える",
     synonyms: ["shine", "beam"],
-    wrong: ["空高く飛ぶ", "つかむ", "引き起こす"],
   },
   {
     no: 1430,
@@ -12867,7 +11438,6 @@ const wordsDataSet = [
     kana: "ディスガイズ",
     meaning: "に変装させる",
     synonyms: ["mask", "camouflage"],
-    wrong: ["輝く", "空高く飛ぶ", "つかむ"],
   },
   {
     no: 1431,
@@ -12876,7 +11446,6 @@ const wordsDataSet = [
     kana: "ディストート",
     meaning: "歪める",
     synonyms: ["warp", "twist"],
-    wrong: ["に変装させる", "輝く", "空高く飛ぶ"],
   },
   {
     no: 1432,
@@ -12885,7 +11454,6 @@ const wordsDataSet = [
     kana: "アンダーマイン",
     meaning: "徐々にむしばむ",
     synonyms: ["weaken", "sabotage"],
-    wrong: ["歪める", "に変装させる", "輝く"],
   },
   {
     no: 1433,
@@ -12894,7 +11462,6 @@ const wordsDataSet = [
     kana: "アボリッシュ",
     meaning: "廃止する",
     synonyms: ["terminate", "eliminate"],
-    wrong: ["徐々にむしばむ", "歪める", "に変装させる"],
   },
   {
     no: 1434,
@@ -12903,7 +11470,6 @@ const wordsDataSet = [
     kana: "ストリップ",
     meaning: "取り去る、裸にする",
     synonyms: ["remove", "peel"],
-    wrong: ["廃止する", "徐々にむしばむ", "歪める"],
   },
   {
     no: 1435,
@@ -12912,7 +11478,6 @@ const wordsDataSet = [
     kana: "ディスポーズ",
     meaning: "処分する",
     synonyms: ["discard", "manage"],
-    wrong: ["取り去る", "廃止する", "徐々にむしばむ"],
   },
   {
     no: 1436,
@@ -12921,7 +11486,6 @@ const wordsDataSet = [
     kana: "ダンプ",
     meaning: "を投棄する",
     synonyms: ["discard", "unload"],
-    wrong: ["処分する", "取り去る", "廃止する"],
   },
   {
     no: 1437,
@@ -12930,7 +11494,6 @@ const wordsDataSet = [
     kana: "ウィーブ",
     meaning: "を織る",
     synonyms: ["knit", "spin"],
-    wrong: ["を投棄する", "処分する", "取り去る"],
   },
   {
     no: 1438,
@@ -12939,7 +11502,6 @@ const wordsDataSet = [
     kana: "リファイン",
     meaning: "を洗練する、精製する",
     synonyms: ["improve", "purify"],
-    wrong: ["を織る", "を投棄する", "処分する"],
   },
   {
     no: 1439,
@@ -12948,7 +11510,6 @@ const wordsDataSet = [
     kana: "エンリッチ",
     meaning: "を豊かにする",
     synonyms: ["enhance", "improve"],
-    wrong: ["を洗練する", "を織る", "を投棄する"],
   },
   {
     no: 1440,
@@ -12957,7 +11518,6 @@ const wordsDataSet = [
     kana: "コーディネイト",
     meaning: "を調整する",
     synonyms: ["organize", "synchronize"],
-    wrong: ["を豊かにする", "を洗練する", "を織る"],
   },
   {
     no: 1441,
@@ -12966,7 +11526,6 @@ const wordsDataSet = [
     kana: "ヘッドライン",
     meaning: "見出し",
     synonyms: ["title", "caption"],
-    wrong: ["を調整する", "を豊かにする", "を洗練する"],
   },
   {
     no: 1442,
@@ -12975,7 +11534,6 @@ const wordsDataSet = [
     kana: "インターンシップ",
     meaning: "研修期間",
     synonyms: ["training", "apprenticeship"],
-    wrong: ["見出し", "を調整する", "を豊かにする"],
   },
   {
     no: 1443,
@@ -12984,7 +11542,6 @@ const wordsDataSet = [
     kana: "アウトレット",
     meaning: "直売店、はけ口",
     synonyms: ["vent", "store"],
-    wrong: ["研修期間", "見出し", "を調整する"],
   },
   {
     no: 1444,
@@ -12993,7 +11550,6 @@ const wordsDataSet = [
     kana: "レメディ",
     meaning: "治療、解決法",
     synonyms: ["cure", "solution"],
-    wrong: ["直売店", "研修期間", "見出し"],
   },
   {
     no: 1445,
@@ -13002,7 +11558,6 @@ const wordsDataSet = [
     kana: "ピル",
     meaning: "錠剤、丸薬",
     synonyms: ["tablet", "capsule"],
-    wrong: ["治療", "直売店", "研修期間"],
   },
   {
     no: 1446,
@@ -13011,7 +11566,6 @@ const wordsDataSet = [
     kana: "レセプション",
     meaning: "反応、受付",
     synonyms: ["welcome", "response"],
-    wrong: ["錠剤", "治療", "直売店"],
   },
   {
     no: 1447,
@@ -13020,7 +11574,6 @@ const wordsDataSet = [
     kana: "トランザクション",
     meaning: "取引、交流",
     synonyms: ["deal", "exchange"],
-    wrong: ["反応", "錠剤", "治療"],
   },
   {
     no: 1448,
@@ -13029,7 +11582,6 @@ const wordsDataSet = [
     kana: "ミューテーション",
     meaning: "突然変異",
     synonyms: ["alteration", "change"],
-    wrong: ["取引", "反応", "錠剤"],
   },
   {
     no: 1449,
@@ -13038,7 +11590,6 @@ const wordsDataSet = [
     kana: "デイリー",
     meaning: "乳製品",
     synonyms: ["milk products", "creamery"],
-    wrong: ["突然変異", "取引", "反応"],
   },
   {
     no: 1450,
@@ -13047,7 +11598,6 @@ const wordsDataSet = [
     kana: "コンパッション",
     meaning: "同情",
     synonyms: ["sympathy", "pity"],
-    wrong: ["乳製品", "突然変異", "取引"],
   },
   {
     no: 1451,
@@ -13056,7 +11606,6 @@ const wordsDataSet = [
     kana: "ポスチャー",
     meaning: "姿勢、心構え",
     synonyms: ["pose", "stance"],
-    wrong: ["同情", "乳製品", "突然変異"],
   },
   {
     no: 1452,
@@ -13065,7 +11614,6 @@ const wordsDataSet = [
     kana: "カース",
     meaning: "悪態、呪い",
     synonyms: ["hex", "jinx"],
-    wrong: ["姿勢", "同情", "乳製品"],
   },
   {
     no: 1453,
@@ -13074,7 +11622,6 @@ const wordsDataSet = [
     kana: "フューネラル",
     meaning: "葬式",
     synonyms: ["burial", "service"],
-    wrong: ["悪態", "姿勢", "同情"],
   },
   {
     no: 1454,
@@ -13083,7 +11630,6 @@ const wordsDataSet = [
     kana: "センサス",
     meaning: "国勢調査",
     synonyms: ["survey", "count"],
-    wrong: ["葬式", "悪態", "姿勢"],
   },
   {
     no: 1455,
@@ -13092,7 +11638,6 @@ const wordsDataSet = [
     kana: "エンサイクロペディア",
     meaning: "百科事典",
     synonyms: ["reference", "dictionary"],
-    wrong: ["国勢調査", "葬式", "悪態"],
   },
   {
     no: 1456,
@@ -13101,7 +11646,6 @@ const wordsDataSet = [
     kana: "シリアル",
     meaning: "穀物、シリアル",
     synonyms: ["grain", "breakfast food"],
-    wrong: ["百科事典", "国勢調査", "葬式"],
   },
   {
     no: 1457,
@@ -13110,7 +11654,6 @@ const wordsDataSet = [
     kana: "フラグメント",
     meaning: "断片",
     synonyms: ["piece", "scrap"],
-    wrong: ["穀物", "百科事典", "国勢調査"],
   },
   {
     no: 1458,
@@ -13119,7 +11662,6 @@ const wordsDataSet = [
     kana: "パッチ",
     meaning: "部分、斑点",
     synonyms: ["spot", "piece"],
-    wrong: ["断片", "穀物", "百科事典"],
   },
   {
     no: 1459,
@@ -13128,7 +11670,6 @@ const wordsDataSet = [
     kana: "ラビッシュ",
     meaning: "ごみ",
     synonyms: ["trash", "waste"],
-    wrong: ["部分", "断片", "穀物"],
   },
   {
     no: 1460,
@@ -13137,7 +11678,6 @@ const wordsDataSet = [
     kana: "メイズ",
     meaning: "迷路",
     synonyms: ["labyrinth", "web"],
-    wrong: ["ごみ", "部分", "断片"],
   },
   {
     no: 1461,
@@ -13146,7 +11686,6 @@ const wordsDataSet = [
     kana: "アウトルック",
     meaning: "見解、見通し",
     synonyms: ["perspective", "view"],
-    wrong: ["迷路", "ごみ", "部分"],
   },
   {
     no: 1462,
@@ -13155,7 +11694,6 @@ const wordsDataSet = [
     kana: "ブレイクスルー",
     meaning: "大発見、飛躍的進歩",
     synonyms: ["advance", "discovery"],
-    wrong: ["見解", "迷路", "ごみ"],
   },
   {
     no: 1463,
@@ -13164,7 +11702,6 @@ const wordsDataSet = [
     kana: "トライアンフ",
     meaning: "勝利、偉業",
     synonyms: ["victory", "success"],
-    wrong: ["大発見", "見解", "迷路"],
   },
   {
     no: 1464,
@@ -13173,7 +11710,6 @@ const wordsDataSet = [
     kana: "アライ",
     meaning: "同盟国、提携者",
     synonyms: ["partner", "friend"],
-    wrong: ["勝利", "大発見", "見解"],
   },
   {
     no: 1465,
@@ -13182,7 +11718,6 @@ const wordsDataSet = [
     kana: "スペクテイター",
     meaning: "観客",
     synonyms: ["viewer", "observer"],
-    wrong: ["同盟国", "勝利", "大発見"],
   },
   {
     no: 1466,
@@ -13191,7 +11726,6 @@ const wordsDataSet = [
     kana: "スフィア",
     meaning: "領域、球体",
     synonyms: ["domain", "globe"],
-    wrong: ["観客", "同盟国", "勝利"],
   },
   {
     no: 1467,
@@ -13200,7 +11734,6 @@ const wordsDataSet = [
     kana: "カウンティ",
     meaning: "郡、州",
     synonyms: ["district", "region"],
-    wrong: ["領域", "観客", "同盟国"],
   },
   {
     no: 1468,
@@ -13209,7 +11742,6 @@ const wordsDataSet = [
     kana: "ビハーフ",
     meaning: "利益、味方",
     synonyms: ["interest", "sake"],
-    wrong: ["郡", "領域", "観客"],
   },
   {
     no: 1469,
@@ -13218,7 +11750,6 @@ const wordsDataSet = [
     kana: "インターバル",
     meaning: "間隔、小休止",
     synonyms: ["pause", "break"],
-    wrong: ["利益", "郡", "領域"],
   },
   {
     no: 1470,
@@ -13227,7 +11758,6 @@ const wordsDataSet = [
     kana: "サーキュレーション",
     meaning: "循環、流通",
     synonyms: ["flow", "distribution"],
-    wrong: ["間隔", "利益", "郡"],
   },
   {
     no: 1471,
@@ -13236,7 +11766,6 @@ const wordsDataSet = [
     kana: "ブレード",
     meaning: "刃、羽根",
     synonyms: ["edge", "cutter"],
-    wrong: ["循環", "間隔", "利益"],
   },
   {
     no: 1472,
@@ -13245,7 +11774,6 @@ const wordsDataSet = [
     kana: "セフト",
     meaning: "窃盗",
     synonyms: ["robbery", "stealing"],
-    wrong: ["刃", "循環", "間隔"],
   },
   {
     no: 1473,
@@ -13254,7 +11782,6 @@ const wordsDataSet = [
     kana: "ヴァキューム",
     meaning: "真空",
     synonyms: ["void", "emptiness"],
-    wrong: ["窃盗", "刃", "循環"],
   },
   {
     no: 1474,
@@ -13263,7 +11790,6 @@ const wordsDataSet = [
     kana: "コリジョン",
     meaning: "衝突、対立",
     synonyms: ["crash", "clash"],
-    wrong: ["真空", "窃盗", "刃"],
   },
   {
     no: 1475,
@@ -13272,7 +11798,6 @@ const wordsDataSet = [
     kana: "バーゲン",
     meaning: "買い得品、契約",
     synonyms: ["deal", "agreement"],
-    wrong: ["衝突", "真空", "窃盗"],
   },
   {
     no: 1476,
@@ -13281,7 +11806,6 @@ const wordsDataSet = [
     kana: "ランドマーク",
     meaning: "目印、画期的な出来事",
     synonyms: ["marker", "milestone"],
-    wrong: ["買い得品", "衝突", "真空"],
   },
   {
     no: 1477,
@@ -13290,7 +11814,6 @@ const wordsDataSet = [
     kana: "レベニュー",
     meaning: "歳入、収益",
     synonyms: ["income", "earnings"],
-    wrong: ["目印", "買い得品", "衝突"],
   },
   {
     no: 1478,
@@ -13299,7 +11822,6 @@ const wordsDataSet = [
     kana: "トリーティ",
     meaning: "条約、協定",
     synonyms: ["pact", "agreement"],
-    wrong: ["歳入", "目印", "買い得品"],
   },
   {
     no: 1479,
@@ -13308,7 +11830,6 @@ const wordsDataSet = [
     kana: "スプリーム",
     meaning: "最高の",
     synonyms: ["highest", "ultimate"],
-    wrong: ["条約", "歳入", "目印"],
   },
   {
     no: 1480,
@@ -13317,7 +11838,6 @@ const wordsDataSet = [
     kana: "サロー",
     meaning: "徹底的な",
     synonyms: ["complete", "comprehensive"],
-    wrong: ["最高の", "条約", "歳入"],
   },
   {
     no: 1481,
@@ -13326,7 +11846,6 @@ const wordsDataSet = [
     kana: "ネイキッド",
     meaning: "裸の",
     synonyms: ["bare", "unclothed"],
-    wrong: ["徹底的な", "最高の", "条約"],
   },
   {
     no: 1482,
@@ -13335,7 +11854,6 @@ const wordsDataSet = [
     kana: "シンシア",
     meaning: "心からの、誠実な",
     synonyms: ["honest", "genuine"],
-    wrong: ["裸の", "徹底的な", "最高の"],
   },
   {
     no: 1483,
@@ -13344,7 +11862,6 @@ const wordsDataSet = [
     kana: "テイム",
     meaning: "飼いならされた",
     synonyms: ["domesticated", "gentle"],
-    wrong: ["心からの", "裸の", "徹底的な"],
   },
   {
     no: 1484,
@@ -13353,7 +11870,6 @@ const wordsDataSet = [
     kana: "インサフィシェント",
     meaning: "不十分な",
     synonyms: ["inadequate", "deficient"],
-    wrong: ["飼いならされた", "心からの", "裸の"],
   },
   {
     no: 1485,
@@ -13362,7 +11878,6 @@ const wordsDataSet = [
     kana: "ディム",
     meaning: "薄暗い",
     synonyms: ["dark", "faint"],
-    wrong: ["不十分な", "飼いならされた", "心からの"],
   },
   {
     no: 1486,
@@ -13371,7 +11886,6 @@ const wordsDataSet = [
     kana: "アキュート",
     meaning: "激しい、鋭い、急性の",
     synonyms: ["sharp", "severe"],
-    wrong: ["薄暗い", "不十分な", "飼いならされた"],
   },
   {
     no: 1487,
@@ -13380,7 +11894,6 @@ const wordsDataSet = [
     kana: "ディスエイブルド",
     meaning: "障害のある",
     synonyms: ["impaired", "handicapped"],
-    wrong: ["激しい", "薄暗い", "不十分な"],
   },
   {
     no: 1488,
@@ -13389,7 +11902,6 @@ const wordsDataSet = [
     kana: "メトロポリタン",
     meaning: "大都市の",
     synonyms: ["urban", "city"],
-    wrong: ["障害のある", "激しい", "薄暗い"],
   },
   {
     no: 1489,
@@ -13398,7 +11910,6 @@ const wordsDataSet = [
     kana: "モネタリー",
     meaning: "金銭的な、金融の",
     synonyms: ["financial", "fiscal"],
-    wrong: ["大都市の", "障害のある", "激しい"],
   },
   {
     no: 1490,
@@ -13407,7 +11918,6 @@ const wordsDataSet = [
     kana: "オルタナット",
     meaning: "代わりの、交互の",
     synonyms: ["alternative", "rotating"],
-    wrong: ["金銭的な", "大都市の", "障害のある"],
   },
   {
     no: 1491,
@@ -13416,7 +11926,6 @@ const wordsDataSet = [
     kana: "パーシャル",
     meaning: "部分的な、不公平な",
     synonyms: ["incomplete", "biased"],
-    wrong: ["代わりの", "金銭的な", "大都市の"],
   },
   {
     no: 1492,
@@ -13425,7 +11934,6 @@ const wordsDataSet = [
     kana: "ディヴァイン",
     meaning: "神の",
     synonyms: ["holy", "heavenly"],
-    wrong: ["部分的な", "代わりの", "金銭的な"],
   },
   {
     no: 1493,
@@ -13434,7 +11942,6 @@ const wordsDataSet = [
     kana: "ドラスティック",
     meaning: "徹底的な、抜本的な",
     synonyms: ["radical", "extreme"],
-    wrong: ["神の", "部分的な", "代わりの"],
   },
   {
     no: 1494,
@@ -13443,7 +11950,6 @@ const wordsDataSet = [
     kana: "フィアース",
     meaning: "猛烈な",
     synonyms: ["ferocious", "intense"],
-    wrong: ["徹底的な", "神の", "部分的な"],
   },
   {
     no: 1495,
@@ -13452,7 +11958,6 @@ const wordsDataSet = [
     kana: "ソール",
     meaning: "唯一の、単独の",
     synonyms: ["single", "exclusive"],
-    wrong: ["猛烈な", "徹底的な", "神の"],
   },
   {
     no: 1496,
@@ -13461,7 +11966,6 @@ const wordsDataSet = [
     kana: "スポンティニアス",
     meaning: "自然発生的な",
     synonyms: ["impulsive", "automatic"],
-    wrong: ["唯一の", "猛烈な", "徹底的な"],
   },
   {
     no: 1497,
@@ -13470,7 +11974,6 @@ const wordsDataSet = [
     kana: "スペーシャル",
     meaning: "空間の",
     synonyms: ["dimensional", "geographical"],
-    wrong: ["自然発生的な", "唯一の", "猛烈な"],
   },
   {
     no: 1498,
@@ -13479,7 +11982,6 @@ const wordsDataSet = [
     kana: "ニート",
     meaning: "きちんとした",
     synonyms: ["tidy", "clean"],
-    wrong: ["空間の", "自然発生的な", "唯一の"],
   },
   {
     no: 1499,
@@ -13488,7 +11990,6 @@ const wordsDataSet = [
     kana: "タイディ",
     meaning: "整頓された",
     synonyms: ["neat", "orderly"],
-    wrong: ["きちんとした", "空間の", "自然発生的な"],
   },
   {
     no: 1500,
@@ -13497,7 +11998,6 @@ const wordsDataSet = [
     kana: "ロイヤル",
     meaning: "忠実な、誠実な",
     synonyms: ["faithful", "devoted"],
-    wrong: ["整頓された", "きちんとした", "空間の"],
   },
   {
     no: 1501,
@@ -13506,7 +12006,6 @@ const wordsDataSet = [
     kana: "ブレス",
     meaning: "に恩恵を与える、に感謝する",
     synonyms: ["praise", "sanctify"],
-    wrong: ["を取り戻す", "を止める", "を挑発する"],
   },
   {
     no: 1502,
@@ -13515,7 +12014,6 @@ const wordsDataSet = [
     kana: "リゲイン",
     meaning: "を取り戻す",
     synonyms: ["recover", "retrieve"],
-    wrong: ["を侵略する", "を消化する", "を収容する"],
   },
   {
     no: 1503,
@@ -13524,7 +12022,6 @@ const wordsDataSet = [
     kana: "コンフォーム",
     meaning: "順応する、一致する",
     synonyms: ["comply", "adapt"],
-    wrong: ["に権利を与える", "を搾る", "を控える"],
   },
   {
     no: 1504,
@@ -13533,7 +12030,6 @@ const wordsDataSet = [
     kana: "エンロール",
     meaning: "登録する、入会する、を登録させる",
     synonyms: ["register", "join"],
-    wrong: ["をはう", "を操縦する", "を浸す"],
   },
   {
     no: 1505,
@@ -13542,7 +12038,6 @@ const wordsDataSet = [
     kana: "エンタイトル",
     meaning: "に権利を与える、に題名をつける",
     synonyms: ["authorize", "label"],
-    wrong: ["をかき回す", "を移植する", "を安心させる"],
   },
   {
     no: 1506,
@@ -13551,7 +12046,6 @@ const wordsDataSet = [
     kana: "ホルト",
     meaning: "を止める、止まる",
     synonyms: ["stop", "cease"],
-    wrong: ["を再開する", "を上回る", "を任命する"],
   },
   {
     no: 1507,
@@ -13560,7 +12054,6 @@ const wordsDataSet = [
     kana: "プロヴォーク",
     meaning: "(感情・行動など)を引き起こす、を挑発する",
     synonyms: ["arouse", "incite"],
-    wrong: ["を腐敗させる", "を汚染する", "を削除する"],
   },
   {
     no: 1508,
@@ -13569,7 +12062,6 @@ const wordsDataSet = [
     kana: "インヴェイド",
     meaning: "を侵略する、を侵害する、(場所)に殺到する",
     synonyms: ["attack", "intrude"],
-    wrong: ["を許容する", "をうらやむ", "を祈る"],
   },
   {
     no: 1509,
@@ -13578,7 +12070,6 @@ const wordsDataSet = [
     kana: "スクイーズ",
     meaning: "押し入る、を押し込む、(を)搾る、(を)強く押す",
     synonyms: ["press", "crush"],
-    wrong: ["を告白する", "を辞任する", "を溶かす"],
   },
   {
     no: 1510,
@@ -13587,7 +12078,6 @@ const wordsDataSet = [
     kana: "クロール",
     meaning: "はう、ゆっくり進む",
     synonyms: ["creep", "inch"],
-    wrong: ["を開く", "を目覚めさせる", "を思いつく"],
   },
   {
     no: 1511,
@@ -13596,7 +12086,6 @@ const wordsDataSet = [
     kana: "ダイジェスト",
     meaning: "を消化する、を理解する、を要約する",
     synonyms: ["absorb", "comprehend"],
-    wrong: ["を取り戻す", "に登録する", "を止める"],
   },
   {
     no: 1512,
@@ -13605,7 +12094,6 @@ const wordsDataSet = [
     kana: "アター",
     meaning: "(声)を発する、(考えなど)を述べる",
     synonyms: ["speak", "express"],
-    wrong: ["を侵略する", "を浸す", "を移植する"],
   },
   {
     no: 1513,
@@ -13614,7 +12102,6 @@ const wordsDataSet = [
     kana: "リフレイン",
     meaning: "控える",
     synonyms: ["abstain", "avoid"],
-    wrong: ["を任命する", "を上回る", "を削除する"],
   },
   {
     no: 1514,
@@ -13623,7 +12110,6 @@ const wordsDataSet = [
     kana: "ポピュレイト",
     meaning: "に住む、の住民である、に人を住まわせる",
     synonyms: ["inhabit", "settle"],
-    wrong: ["をうらやむ", "を告白する", "を溶かす"],
   },
   {
     no: 1515,
@@ -13632,7 +12118,6 @@ const wordsDataSet = [
     kana: "アコモデイト",
     meaning: "を収容する、を(~に)適応させる",
     synonyms: ["house", "adapt"],
-    wrong: ["を挑発する", "を搾る", "をかき回す"],
   },
   {
     no: 1516,
@@ -13641,7 +12126,6 @@ const wordsDataSet = [
     kana: "スティア",
     meaning: "(を)操縦する、を(~へ)向ける",
     synonyms: ["guide", "direct"],
-    wrong: ["を推測する", "を汚染する", "を膨らませる"],
   },
   {
     no: 1517,
@@ -13650,7 +12134,6 @@ const wordsDataSet = [
     kana: "ドラウン",
     meaning: "溺死する、を水浸しにする",
     synonyms: ["submerge", "flood"],
-    wrong: ["に感謝する", "を許容する", "を辞任する"],
   },
   {
     no: 1518,
@@ -13659,7 +12142,6 @@ const wordsDataSet = [
     kana: "ディップ",
     meaning: "を浸す、(手など)を(~に)突っ込む、下がる",
     synonyms: ["immerse", "drop"],
-    wrong: ["を安心させる", "を上回る", "を思いつく"],
   },
   {
     no: 1519,
@@ -13668,7 +12150,6 @@ const wordsDataSet = [
     kana: "ソーク",
     meaning: "を浸す、をずぶぬれにする、浸る",
     synonyms: ["drench", "steep"],
-    wrong: ["に題名をつける", "をはう", "を祈る"],
   },
   {
     no: 1520,
@@ -13677,7 +12158,6 @@ const wordsDataSet = [
     kana: "スター",
     meaning: "をかき回す、を揺り動かす",
     synonyms: ["mix", "agitate"],
-    wrong: ["順応する", "を要約する", "を削除する"],
   },
   {
     no: 1521,
@@ -13686,7 +12166,6 @@ const wordsDataSet = [
     kana: "トランスプラント",
     meaning: "を移植する、を移住させる",
     synonyms: ["relocate", "transfer"],
-    wrong: ["を発する", "を再開する", "を腐敗させる"],
   },
   {
     no: 1522,
@@ -13695,7 +12174,6 @@ const wordsDataSet = [
     kana: "リアシュア",
     meaning: "を安心させる",
     synonyms: ["comfort", "encourage"],
-    wrong: ["を侵略する", "を任命する", "をうらやむ"],
   },
   {
     no: 1523,
@@ -13704,7 +12182,6 @@ const wordsDataSet = [
     kana: "リズーム",
     meaning: "(を)再開する、を取り戻す",
     synonyms: ["restart", "continue"],
-    wrong: ["を止める", "を浸す", "を告白する"],
   },
   {
     no: 1524,
@@ -13713,7 +12190,6 @@ const wordsDataSet = [
     kana: "スペキュレイト",
     meaning: "(と)推測する、投機する",
     synonyms: ["guess", "theorize"],
-    wrong: ["に登録する", "を収容する", "を溶かす"],
   },
   {
     no: 1525,
@@ -13722,7 +12198,6 @@ const wordsDataSet = [
     kana: "サーパス",
     meaning: "を上回る",
     synonyms: ["exceed", "outdo"],
-    wrong: ["を控える", "を操縦する", "を明らかにする"],
   },
   {
     no: 1526,
@@ -13731,7 +12206,6 @@ const wordsDataSet = [
     kana: "アポイント",
     meaning: "を任命する、(日時・場所など)を指定する",
     synonyms: ["assign", "nominate"],
-    wrong: ["を取り戻す", "をかき回す", "を汚染する"],
   },
   {
     no: 1527,
@@ -13740,7 +12214,6 @@ const wordsDataSet = [
     kana: "イントリーグ",
     meaning: "に興味を持たせる、陰謀を企てる",
     synonyms: ["fascinate", "plot"],
-    wrong: ["を挑発する", "を水浸しにする", "を削除する"],
   },
   {
     no: 1528,
@@ -13749,7 +12222,6 @@ const wordsDataSet = [
     kana: "ディケイ",
     meaning: "腐敗する、(徐々に)衰える",
     synonyms: ["rot", "deteriorate"],
-    wrong: ["を押し込む", "を許容する", "を祈る"],
   },
   {
     no: 1529,
@@ -13758,7 +12230,6 @@ const wordsDataSet = [
     kana: "コンタミネイト",
     meaning: "を汚染する、を堕落させる",
     synonyms: ["pollute", "taint"],
-    wrong: ["に感謝する", "に住む", "を辞任する"],
   },
   {
     no: 1530,
@@ -13767,7 +12238,6 @@ const wordsDataSet = [
     kana: "スウェル",
     meaning: "膨張する、腫れる、を膨らませる",
     synonyms: ["expand", "enlarge"],
-    wrong: ["を消化する", "を移植する", "を目覚めさせる"],
   },
   {
     no: 1531,
@@ -13776,7 +12246,6 @@ const wordsDataSet = [
     kana: "デリート",
     meaning: "を削除する、消す",
     synonyms: ["erase", "remove"],
-    wrong: ["に権利を与える", "を安心させる", "を思いつく"],
   },
   {
     no: 1532,
@@ -13785,7 +12254,6 @@ const wordsDataSet = [
     kana: "トレレイト",
     meaning: "を許容する、我慢する",
     synonyms: ["endure", "accept"],
-    wrong: ["をはう", "を上回る", "を溶かす"],
   },
   {
     no: 1533,
@@ -13794,7 +12262,6 @@ const wordsDataSet = [
     kana: "エンヴィ",
     meaning: "をうらやむ",
     synonyms: ["covet", "resent"],
-    wrong: ["を止める", "を推測する", "を告白する"],
   },
   {
     no: 1534,
@@ -13803,7 +12270,6 @@ const wordsDataSet = [
     kana: "プレイ",
     meaning: "(を)祈る",
     synonyms: ["beg", "implore"],
-    wrong: ["を侵略する", "を任命する", "を明らかにする"],
   },
   {
     no: 1535,
@@ -13812,7 +12278,6 @@ const wordsDataSet = [
     kana: "コンフェス",
     meaning: "(を)告白する",
     synonyms: ["admit", "acknowledge"],
-    wrong: ["順応する", "を浸す", "を汚染する"],
   },
   {
     no: 1536,
@@ -13821,7 +12286,6 @@ const wordsDataSet = [
     kana: "リザイン",
     meaning: "(を)辞任する、を放棄する",
     synonyms: ["quit", "retire"],
-    wrong: ["を控える", "を操縦する", "を膨らませる"],
   },
   {
     no: 1537,
@@ -13830,7 +12294,6 @@ const wordsDataSet = [
     kana: "ディゾルヴ",
     meaning: "(を)溶かす、(議会など)を解散する、(契約など)を解消する、溶ける",
     synonyms: ["melt", "disband"],
-    wrong: ["を挑発する", "をかき回す", "をうらやむ"],
   },
   {
     no: 1538,
@@ -13839,7 +12302,6 @@ const wordsDataSet = [
     kana: "アンフォールド",
     meaning: "(閉じたもの)を開く、を明らかにする、開く、明らかになる",
     synonyms: ["open", "reveal"],
-    wrong: ["に登録する", "を腐敗させる", "を祈る"],
   },
   {
     no: 1539,
@@ -13848,7 +12310,6 @@ const wordsDataSet = [
     kana: "アウェイクン",
     meaning: "を目覚めさせる、(~から)覚める",
     synonyms: ["wake", "arouse"],
-    wrong: ["を発する", "を再開する", "を許容する"],
   },
   {
     no: 1540,
@@ -13857,7 +12318,6 @@ const wordsDataSet = [
     kana: "コンシーヴ",
     meaning: "(を)思いつく、と想像する、(を)妊娠する",
     synonyms: ["imagine", "devise"],
-    wrong: ["を取り戻す", "を収容する", "を削除する"],
   },
   {
     no: 1541,
@@ -13866,7 +12326,6 @@ const wordsDataSet = [
     kana: "アントレプレナー",
     meaning: "起業家、事業家",
     synonyms: ["founder", "businessperson"],
-    wrong: ["余剰", "衝突", "社会学"],
   },
   {
     no: 1542,
@@ -13875,7 +12334,6 @@ const wordsDataSet = [
     kana: "ステイク",
     meaning: "利害関係、賭け金、杭",
     synonyms: ["interest", "risk"],
-    wrong: ["インフレ", "余白", "領域"],
   },
   {
     no: 1543,
@@ -13884,7 +12342,6 @@ const wordsDataSet = [
     kana: "サープラス",
     meaning: "余剰、過剰、黒字",
     synonyms: ["excess", "overflow"],
-    wrong: ["搾取工場", "思想傾向", "大草原"],
   },
   {
     no: 1544,
@@ -13893,7 +12350,6 @@ const wordsDataSet = [
     kana: "インフレーション",
     meaning: "インフレ(ーション)、(物価の)高騰",
     synonyms: ["expansion", "surge"],
-    wrong: ["分野", "銃弾", "絶望"],
   },
   {
     no: 1545,
@@ -13902,7 +12358,6 @@ const wordsDataSet = [
     kana: "スウェットショップ",
     meaning: "搾取工場",
     synonyms: ["factory", "mill"],
-    wrong: ["最先端", "放射線", "偽薬"],
   },
   {
     no: 1546,
@@ -13911,7 +12366,6 @@ const wordsDataSet = [
     kana: "クラッシュ",
     meaning: "衝突、対立、かち合うこと、ガチャンという音",
     synonyms: ["conflict", "collision"],
-    wrong: ["アルゴリズム", "託児所", "配偶者"],
   },
   {
     no: 1547,
@@ -13920,7 +12374,6 @@ const wordsDataSet = [
     kana: "ソシオロジー",
     meaning: "社会学",
     synonyms: ["social science", "demography"],
-    wrong: ["起業家", "盾", "化粧"],
   },
   {
     no: 1548,
@@ -13929,7 +12382,6 @@ const wordsDataSet = [
     kana: "アイディオロジー",
     meaning: "イデオロギー、思想傾向",
     synonyms: ["belief", "doctrine"],
-    wrong: ["手足", "におい", "洗濯"],
   },
   {
     no: 1549,
@@ -13938,7 +12390,6 @@ const wordsDataSet = [
     kana: "マージン",
     meaning: "余白、差、利ざや",
     synonyms: ["edge", "difference"],
-    wrong: ["潮の干満", "アンケート", "復讐"],
   },
   {
     no: 1550,
@@ -13947,7 +12398,6 @@ const wordsDataSet = [
     kana: "レルム",
     meaning: "領域、領土",
     synonyms: ["domain", "sphere"],
-    wrong: ["知性", "歓待", "司書"],
   },
   {
     no: 1551,
@@ -13956,7 +12406,6 @@ const wordsDataSet = [
     kana: "ドメイン",
     meaning: "分野、領域、ドメイン",
     synonyms: ["field", "realm"],
-    wrong: ["原稿", "衛生", "パラダイム"],
   },
   {
     no: 1552,
@@ -13965,7 +12414,6 @@ const wordsDataSet = [
     kana: "アルゴリズム",
     meaning: "アルゴリズム、問題解決の手順",
     synonyms: ["procedure", "formula"],
-    wrong: ["利害関係", "余剰", "衝突"],
   },
   {
     no: 1553,
@@ -13974,7 +12422,6 @@ const wordsDataSet = [
     kana: "プレーリー",
     meaning: "大草原",
     synonyms: ["grassland", "plain"],
-    wrong: ["社会学", "銃弾", "絶望"],
   },
   {
     no: 1554,
@@ -13983,7 +12430,6 @@ const wordsDataSet = [
     kana: "フロンティア",
     meaning: "最先端、辺境地、国境",
     synonyms: ["border", "edge"],
-    wrong: ["インフレ", "偽薬", "託児所"],
   },
   {
     no: 1555,
@@ -13992,7 +12438,6 @@ const wordsDataSet = [
     kana: "ブレット",
     meaning: "銃弾",
     synonyms: ["shot", "round"],
-    wrong: ["余白", "配偶者", "化粧"],
   },
   {
     no: 1556,
@@ -14001,7 +12446,6 @@ const wordsDataSet = [
     kana: "シールド",
     meaning: "盾、防御物",
     synonyms: ["guard", "protection"],
-    wrong: ["起業家", "ミイラ", "肉"],
   },
   {
     no: 1557,
@@ -14010,7 +12454,6 @@ const wordsDataSet = [
     kana: "ディスペア",
     meaning: "絶望",
     synonyms: ["hopelessness", "misery"],
-    wrong: ["搾取工場", "におい", "洗濯"],
   },
   {
     no: 1558,
@@ -14019,7 +12462,6 @@ const wordsDataSet = [
     kana: "ラディエーション",
     meaning: "放射能、放射線",
     synonyms: ["emission", "ray"],
-    wrong: ["領域", "アンケート", "復讐"],
   },
   {
     no: 1559,
@@ -14028,7 +12470,6 @@ const wordsDataSet = [
     kana: "プラシーボ",
     meaning: "偽薬、プラシーボ、気休め",
     synonyms: ["dummy pill", "sugar pill"],
-    wrong: ["思想傾向", "知性", "司書"],
   },
   {
     no: 1560,
@@ -14037,7 +12478,6 @@ const wordsDataSet = [
     kana: "ナーサリー",
     meaning: "託児所、苗床",
     synonyms: ["daycare", "greenhouse"],
-    wrong: ["大草原", "原稿", "妄想"],
   },
   {
     no: 1561,
@@ -14046,7 +12486,6 @@ const wordsDataSet = [
     kana: "スパウス",
     meaning: "配偶者",
     synonyms: ["partner", "mate"],
-    wrong: ["アルゴリズム", "盾", "衛生"],
   },
   {
     no: 1562,
@@ -14055,7 +12494,6 @@ const wordsDataSet = [
     kana: "メイクアップ",
     meaning: "化粧、化粧品、構成、性質",
     synonyms: ["cosmetics", "composition"],
-    wrong: ["最先端", "絶望", "歓待"],
   },
   {
     no: 1563,
@@ -14064,7 +12502,6 @@ const wordsDataSet = [
     kana: "マミー",
     meaning: "ミイラ、ママ、お母さん",
     synonyms: ["preserved body", "mommy"],
-    wrong: ["余剰", "放射線", "手足"],
   },
   {
     no: 1564,
@@ -14073,7 +12510,6 @@ const wordsDataSet = [
     kana: "フレッシュ",
     meaning: "(人・動物の)肉、果肉",
     synonyms: ["meat", "pulp"],
-    wrong: ["利害関係", "衝突", "潮の干満"],
   },
   {
     no: 1565,
@@ -14082,7 +12518,6 @@ const wordsDataSet = [
     kana: "リム",
     meaning: "手足",
     synonyms: ["arm", "leg"],
-    wrong: ["分野", "銃弾", "無意味な言葉"],
   },
   {
     no: 1566,
@@ -14091,7 +12526,6 @@ const wordsDataSet = [
     kana: "オーダー",
     meaning: "におい、気配",
     synonyms: ["smell", "scent"],
-    wrong: ["社会学", "偽薬", "司書"],
   },
   {
     no: 1567,
@@ -14100,7 +12534,6 @@ const wordsDataSet = [
     kana: "ランドリー",
     meaning: "洗濯(物)、クリーニング店",
     synonyms: ["washing", "cleaners"],
-    wrong: ["余白", "託児所", "復讐"],
   },
   {
     no: 1568,
@@ -14109,7 +12542,6 @@ const wordsDataSet = [
     kana: "タイド",
     meaning: "潮の干満、動向",
     synonyms: ["current", "trend"],
-    wrong: ["起業家", "配偶者", "パラダイム"],
   },
   {
     no: 1569,
@@ -14118,7 +12550,6 @@ const wordsDataSet = [
     kana: "クエスチョネア",
     meaning: "アンケート",
     synonyms: ["survey", "poll"],
-    wrong: ["インフレ", "ミイラ", "原稿"],
   },
   {
     no: 1570,
@@ -14127,7 +12558,6 @@ const wordsDataSet = [
     kana: "ナンセンス",
     meaning: "ばかげた物[話、考え]、無意味な言葉",
     synonyms: ["absurdity", "rubbish"],
-    wrong: ["領域", "肉", "妄想"],
   },
   {
     no: 1571,
@@ -14136,7 +12566,6 @@ const wordsDataSet = [
     kana: "リヴェンジ",
     meaning: "復讐",
     synonyms: ["vengeance", "retaliation"],
-    wrong: ["搾取工場", "化粧", "衛生"],
   },
   {
     no: 1572,
@@ -14145,7 +12574,6 @@ const wordsDataSet = [
     kana: "インテレクト",
     meaning: "知性、知識人",
     synonyms: ["mind", "intelligence"],
-    wrong: ["思想傾向", "におい", "大草原"],
   },
   {
     no: 1573,
@@ -14154,7 +12582,6 @@ const wordsDataSet = [
     kana: "ホスピタリティ",
     meaning: "親切なもてなし、歓待、受容性",
     synonyms: ["warmth", "welcome"],
-    wrong: ["銃弾", "洗濯", "衝突"],
   },
   {
     no: 1574,
@@ -14163,7 +12590,6 @@ const wordsDataSet = [
     kana: "ライブラリアン",
     meaning: "司書、図書館員",
     synonyms: ["archivist", "curator"],
-    wrong: ["最先端", "潮の干満", "アルゴリズム"],
   },
   {
     no: 1575,
@@ -14172,7 +12598,6 @@ const wordsDataSet = [
     kana: "マニュスクリプト",
     meaning: "(手書きの)原稿、写本",
     synonyms: ["draft", "text"],
-    wrong: ["絶望", "手足", "アンケート"],
   },
   {
     no: 1576,
@@ -14181,7 +12606,6 @@ const wordsDataSet = [
     kana: "オブセッション",
     meaning: "(考えなどに)取りつかれること、妄想、強迫観念",
     synonyms: ["fixation", "compulsion"],
-    wrong: ["盾", "放射線", "無意味な言葉"],
   },
   {
     no: 1577,
@@ -14190,7 +12614,6 @@ const wordsDataSet = [
     kana: "ハイジーン",
     meaning: "衛生(状態)、健康法",
     synonyms: ["sanitation", "cleanliness"],
-    wrong: ["余剰", "偽薬", "復讐"],
   },
   {
     no: 1578,
@@ -14199,7 +12622,6 @@ const wordsDataSet = [
     kana: "パラダイム",
     meaning: "理論的枠組み、パラダイム、模範",
     synonyms: ["model", "framework"],
-    wrong: ["託児所", "配偶者", "歓待"],
   },
   {
     no: 1579,
@@ -14208,7 +12630,6 @@ const wordsDataSet = [
     kana: "レジティメイト",
     meaning: "合法的な、妥当な",
     synonyms: ["legal", "valid"],
-    wrong: ["膨大な", "異様な", "素早い"],
   },
   {
     no: 1580,
@@ -14217,7 +12638,6 @@ const wordsDataSet = [
     kana: "オーセンティック",
     meaning: "本物の、信頼できる",
     synonyms: ["genuine", "real"],
-    wrong: ["経験的な", "ばかげた", "不安な"],
   },
   {
     no: 1581,
@@ -14226,7 +12646,6 @@ const wordsDataSet = [
     kana: "エンピリカル",
     meaning: "経験的な、経験主義の",
     synonyms: ["experimental", "observed"],
-    wrong: ["偶然の", "嫉妬深い", "女らしい"],
   },
   {
     no: 1582,
@@ -14235,7 +12654,6 @@ const wordsDataSet = [
     kana: "イメンス",
     meaning: "膨大な",
     synonyms: ["huge", "vast"],
-    wrong: ["空洞の", "大まかな", "痛い"],
   },
   {
     no: 1583,
@@ -14244,7 +12662,6 @@ const wordsDataSet = [
     kana: "アブサード",
     meaning: "ばかげた、不合理な",
     synonyms: ["ridiculous", "foolish"],
-    wrong: ["悲観的な", "無駄な", "食用の"],
   },
   {
     no: 1584,
@@ -14253,7 +12670,6 @@ const wordsDataSet = [
     kana: "ウィアード",
     meaning: "異様な、奇妙な",
     synonyms: ["bizarre", "strange"],
-    wrong: ["純然たる", "明白な", "裕福な"],
   },
   {
     no: 1585,
@@ -14262,7 +12678,6 @@ const wordsDataSet = [
     kana: "アクシデンタル",
     meaning: "偶然の、過失による",
     synonyms: ["unintentional", "chance"],
-    wrong: ["合法的な", "本物の", "素早い"],
   },
   {
     no: 1586,
@@ -14271,7 +12686,6 @@ const wordsDataSet = [
     kana: "アンイージー",
     meaning: "不安な、落ち着かない、ぎこちない",
     synonyms: ["anxious", "nervous"],
-    wrong: ["膨大な", "女らしい", "空洞の"],
   },
   {
     no: 1587,
@@ -14280,7 +12694,6 @@ const wordsDataSet = [
     kana: "ジェラス",
     meaning: "嫉妬深い、用心深い",
     synonyms: ["envious", "possessive"],
-    wrong: ["経験的な", "大まかな", "食用の"],
   },
   {
     no: 1588,
@@ -14289,7 +12702,6 @@ const wordsDataSet = [
     kana: "フェミニン",
     meaning: "女らしい",
     synonyms: ["womanly", "ladylike"],
-    wrong: ["ばかげた", "痛い", "悲観的な"],
   },
   {
     no: 1589,
@@ -14298,7 +12710,6 @@ const wordsDataSet = [
     kana: "スウィフト",
     meaning: "素早い",
     synonyms: ["rapid", "quick"],
-    wrong: ["異様な", "無駄な", "影響を受けやすい"],
   },
   {
     no: 1590,
@@ -14307,7 +12718,6 @@ const wordsDataSet = [
     kana: "ホロウ",
     meaning: "空洞の、空虚な、うわべだけの",
     synonyms: ["empty", "void"],
-    wrong: ["偶然の", "明白な", "裕福な"],
   },
   {
     no: 1591,
@@ -14316,7 +12726,6 @@ const wordsDataSet = [
     kana: "クルード",
     meaning: "大まかな、粗野な、未精製の",
     synonyms: ["raw", "rough"],
-    wrong: ["合法的な", "不安な", "純然たる"],
   },
   {
     no: 1592,
@@ -14325,7 +12734,6 @@ const wordsDataSet = [
     kana: "ソー",
     meaning: "痛い、腹が立って",
     synonyms: ["painful", "tender"],
-    wrong: ["本物の", "嫉妬深い", "なりやすい"],
   },
   {
     no: 1593,
@@ -14334,7 +12742,6 @@ const wordsDataSet = [
     kana: "ペシミスティック",
     meaning: "悲観的な",
     synonyms: ["negative", "gloomy"],
-    wrong: ["膨大な", "素早い", "食用の"],
   },
   {
     no: 1594,
@@ -14343,7 +12750,6 @@ const wordsDataSet = [
     kana: "ヴェイン",
     meaning: "無駄な、うぬぼれた",
     synonyms: ["futile", "conceited"],
-    wrong: ["経験的な", "女らしい", "明白な"],
   },
   {
     no: 1595,
@@ -14352,7 +12758,6 @@ const wordsDataSet = [
     kana: "サセプティブル",
     meaning: "(~の)影響を受けやすい、感染しやすい",
     synonyms: ["vulnerable", "prone"],
-    wrong: ["ばかげた", "空洞の", "裕福な"],
   },
   {
     no: 1596,
@@ -14361,7 +12766,6 @@ const wordsDataSet = [
     kana: "エディブル",
     meaning: "食用の、食べられる",
     synonyms: ["eatable", "digestible"],
-    wrong: ["異様な", "大まかな", "純然たる"],
   },
   {
     no: 1597,
@@ -14370,7 +12774,6 @@ const wordsDataSet = [
     kana: "シア",
     meaning: "純然たる、真の、すごい、(布が)薄地の",
     synonyms: ["utter", "absolute"],
-    wrong: ["偶然の", "痛い", "悲観的な"],
   },
   {
     no: 1598,
@@ -14379,7 +12782,6 @@ const wordsDataSet = [
     kana: "エクスプリシット",
     meaning: "明白な、率直な",
     synonyms: ["clear", "direct"],
-    wrong: ["不安な", "無駄な", "なりやすい"],
   },
   {
     no: 1599,
@@ -14388,7 +12790,6 @@ const wordsDataSet = [
     kana: "プローン",
     meaning: "(~に)なりやすい、(...する)傾向がある",
     synonyms: ["liable", "susceptible"],
-    wrong: ["嫉妬深い", "食用の", "本物の"],
   },
   {
     no: 1600,
@@ -14397,7 +12798,6 @@ const wordsDataSet = [
     kana: "アフルエント",
     meaning: "裕福な、豊富な",
     synonyms: ["wealthy", "rich"],
-    wrong: ["合法的な", "ばかげた", "異様な"],
   },
   {
     no: 1601,
@@ -14406,7 +12806,6 @@ const wordsDataSet = [
     kana: "コラボレイト",
     meaning: "共同して働く、(~に)協力する",
     synonyms: ["cooperate", "partner"],
-    wrong: ["を挿入する", "を処方する", "を消す"],
   },
   {
     no: 1602,
@@ -14415,7 +12814,6 @@ const wordsDataSet = [
     kana: "エグザート",
     meaning: "を及ぼす、(力など)を行使する",
     synonyms: ["apply", "exercise"],
-    wrong: ["に勝る", "を彫る", "を裏切る"],
   },
   {
     no: 1603,
@@ -14424,7 +12822,6 @@ const wordsDataSet = [
     kana: "エクセル",
     meaning: "(~で)秀でている、に勝る",
     synonyms: ["surpass", "outshine"],
-    wrong: ["を非難する", "を同封する", "を編む"],
   },
   {
     no: 1604,
@@ -14433,7 +12830,6 @@ const wordsDataSet = [
     kana: "プロスパー",
     meaning: "栄える、成功する、繁殖する",
     synonyms: ["thrive", "flourish"],
-    wrong: ["介入する", "はぐれる", "を尋ねる"],
   },
   {
     no: 1605,
@@ -14442,7 +12838,6 @@ const wordsDataSet = [
     kana: "サージ",
     meaning: "殺到する、(感情が)こみ上げる、急騰する",
     synonyms: ["rush", "soar"],
-    wrong: ["を抑制する", "遅れる", "を無視する"],
   },
   {
     no: 1606,
@@ -14451,7 +12846,6 @@ const wordsDataSet = [
     kana: "インターヴィーン",
     meaning: "(~に)介入する、介在する",
     synonyms: ["interfere", "mediate"],
-    wrong: ["を追い抜く", "を粉砕する", "眉をひそめる"],
   },
   {
     no: 1607,
@@ -14460,7 +12854,6 @@ const wordsDataSet = [
     kana: "インサート",
     meaning: "を挿入する",
     synonyms: ["put", "embed"],
-    wrong: ["をひく", "漏れる", "を呼び起こす"],
   },
   {
     no: 1608,
@@ -14469,7 +12862,6 @@ const wordsDataSet = [
     kana: "オーヴァーテイク",
     meaning: "を追い抜く、に追いつく、(災難・強い感情などが)を襲う",
     synonyms: ["pass", "catch"],
-    wrong: ["を誓う", "熱望する", "を熟考する"],
   },
   {
     no: 1609,
@@ -14478,7 +12870,6 @@ const wordsDataSet = [
     kana: "スナップ",
     meaning: "をパチンと鳴らす、をポキッと折る、ポキッと折れる、パチンと音を立てる",
     synonyms: ["break", "crack"],
-    wrong: ["を実行する", "を暗唱する", "を慰める"],
   },
   {
     no: 1610,
@@ -14487,7 +12878,6 @@ const wordsDataSet = [
     kana: "カーヴ",
     meaning: "を彫る、を切り開く、(肉)を切り分ける",
     synonyms: ["sculpt", "engrave"],
-    wrong: ["中毒になる", "会話をする", "を照らす"],
   },
   {
     no: 1611,
@@ -14496,7 +12886,6 @@ const wordsDataSet = [
     kana: "アディクト",
     meaning: "(~の)中毒になる、(~に)凝る",
     synonyms: ["hook", "obsess"],
-    wrong: ["を指図する", "跳ねる", "を積む"],
   },
   {
     no: 1612,
@@ -14505,7 +12894,6 @@ const wordsDataSet = [
     kana: "コンデム",
     meaning: "を非難する、(~の刑を)宣告される",
     synonyms: ["criticize", "denounce"],
-    wrong: ["放浪する", "を具現する", "回転する"],
   },
   {
     no: 1613,
@@ -14514,7 +12902,6 @@ const wordsDataSet = [
     kana: "コンヴィクト",
     meaning: "に有罪を宣告する",
     synonyms: ["sentence", "charge"],
-    wrong: ["を挿入する", "を裏切る", "を抑える"],
   },
   {
     no: 1614,
@@ -14523,7 +12910,6 @@ const wordsDataSet = [
     kana: "ディクテイト",
     meaning: "を指図する、を書き取らせる、を規定する",
     synonyms: ["command", "prescribe"],
-    wrong: ["同時に起こる", "しがみつく", "を妨げる"],
   },
   {
     no: 1615,
@@ -14532,7 +12918,6 @@ const wordsDataSet = [
     kana: "プリスクライブ",
     meaning: "(薬など)を処方する、を規定する",
     synonyms: ["direct", "order"],
-    wrong: ["共同して働く", "に耐える", "噴火する"],
   },
   {
     no: 1616,
@@ -14541,7 +12926,6 @@ const wordsDataSet = [
     kana: "インヒビット",
     meaning: "を抑制する、を妨げる",
     synonyms: ["restrain", "hinder"],
-    wrong: ["栄える", "を彫る", "を公表する"],
   },
   {
     no: 1617,
@@ -14550,7 +12934,6 @@ const wordsDataSet = [
     kana: "ストレイ",
     meaning: "はぐれる、(道に)迷う",
     synonyms: ["wander", "drift"],
-    wrong: ["を行使する", "を粉砕する", "をぼかす"],
   },
   {
     no: 1618,
@@ -14559,7 +12942,6 @@ const wordsDataSet = [
     kana: "ローム",
     meaning: "(を)歩き回る、放浪する",
     synonyms: ["wander", "ramble"],
-    wrong: ["を編む", "を誓う", "重なる"],
   },
   {
     no: 1619,
@@ -14568,7 +12950,6 @@ const wordsDataSet = [
     kana: "エンクローズ",
     meaning: "を同封する、を取り囲む",
     synonyms: ["surround", "include"],
-    wrong: ["を尋ねる", "を暗唱する", "を点検する"],
   },
   {
     no: 1620,
@@ -14577,7 +12958,6 @@ const wordsDataSet = [
     kana: "エグゼキュート",
     meaning: "を実行する、を処刑する",
     synonyms: ["carry", "perform"],
-    wrong: ["遅れる", "熱望する", "を伴う"],
   },
   {
     no: 1621,
@@ -14586,7 +12966,6 @@ const wordsDataSet = [
     kana: "コインサイド",
     meaning: "同時に起こる、一致する",
     synonyms: ["correspond", "agree"],
-    wrong: ["を追い抜く", "眉をひそめる", "を待つ"],
   },
   {
     no: 1622,
@@ -14595,7 +12974,6 @@ const wordsDataSet = [
     kana: "ラグ",
     meaning: "遅れる、徐々に弱まる",
     synonyms: ["trail", "fall"],
-    wrong: ["を消す", "を呼び起こす", "を統一する"],
   },
   {
     no: 1623,
@@ -14604,7 +12982,6 @@ const wordsDataSet = [
     kana: "クリング",
     meaning: "しがみつく、くっつく",
     synonyms: ["stick", "hold"],
-    wrong: ["を非難する", "を無視する", "を避ける"],
   },
   {
     no: 1624,
@@ -14613,7 +12990,6 @@ const wordsDataSet = [
     kana: "イレイス",
     meaning: "を消す",
     synonyms: ["delete", "remove"],
-    wrong: ["を処方する", "不規則に広がる", "を損なう"],
   },
   {
     no: 1625,
@@ -14622,7 +12998,6 @@ const wordsDataSet = [
     kana: "グラインド",
     meaning: "(穀物など)をひく",
     synonyms: ["crush", "mill"],
-    wrong: ["介入する", "を熟考する", "をからかう"],
   },
   {
     no: 1626,
@@ -14631,7 +13006,6 @@ const wordsDataSet = [
     kana: "ニット",
     meaning: "を編む、を結合する、編み物をする",
     synonyms: ["weave", "unite"],
-    wrong: ["をポキッと折る", "漏れる", "をなだめる"],
   },
   {
     no: 1627,
@@ -14640,7 +13014,6 @@ const wordsDataSet = [
     kana: "インクワイア",
     meaning: "(を)尋ねる",
     synonyms: ["ask", "question"],
-    wrong: ["を抑制する", "をひく", "を汚す"],
   },
   {
     no: 1628,
@@ -14649,7 +13022,6 @@ const wordsDataSet = [
     kana: "ビトレイ",
     meaning: "をうっかり表す、を裏切る",
     synonyms: ["deceive", "reveal"],
-    wrong: ["秀でている", "跳ねる", "を吸う"],
   },
   {
     no: 1629,
@@ -14658,7 +13030,6 @@ const wordsDataSet = [
     kana: "リーク",
     meaning: "漏れる、を漏らす",
     synonyms: ["drip", "disclose"],
-    wrong: ["はぐれる", "会話をする", "をふさぐ"],
   },
   {
     no: 1630,
@@ -14667,7 +13038,6 @@ const wordsDataSet = [
     kana: "スマッシュ",
     meaning: "を粉砕する、を強打する、粉々に壊れる、激突する",
     synonyms: ["shatter", "crush"],
-    wrong: ["を同封する", "中毒になる", "を放棄する"],
   },
   {
     no: 1631,
@@ -14676,7 +13046,6 @@ const wordsDataSet = [
     kana: "バウンス",
     meaning: "跳ねる、反射する、を弾ませる、(Eメールが)(宛先不明で)返送される",
     synonyms: ["rebound", "spring"],
-    wrong: ["に有罪を宣告する", "を実行する", "突っ込む"],
   },
   {
     no: 1632,
@@ -14685,7 +13054,6 @@ const wordsDataSet = [
     kana: "スプロール",
     meaning: "(都市などが)不規則に広がる、だらしなく手足を伸ばす",
     synonyms: ["spread", "stretch"],
-    wrong: ["殺到する", "を裏切る", "に取って代わる"],
   },
   {
     no: 1633,
@@ -14694,7 +13062,6 @@ const wordsDataSet = [
     kana: "コンヴァース",
     meaning: "(~と)会話をする",
     synonyms: ["talk", "chat"],
-    wrong: ["を指図する", "を消す", "を照らす"],
   },
   {
     no: 1634,
@@ -14703,7 +13070,6 @@ const wordsDataSet = [
     kana: "リサイト",
     meaning: "を暗唱する、を詳述する",
     synonyms: ["repeat", "narrate"],
-    wrong: ["を歩き回る", "を粉砕する", "確認する"],
   },
   {
     no: 1635,
@@ -14712,7 +13078,6 @@ const wordsDataSet = [
     kana: "ディスリガード",
     meaning: "を無視する、を軽視する",
     synonyms: ["ignore", "neglect"],
-    wrong: ["を及ぼす", "を編む", "くしゃみをする"],
   },
   {
     no: 1636,
@@ -14721,7 +13086,6 @@ const wordsDataSet = [
     kana: "フラウン",
     meaning: "眉をひそめる",
     synonyms: ["scowl", "glare"],
-    wrong: ["同時に起こる", "を尋ねる", "よろけながら歩く"],
   },
   {
     no: 1637,
@@ -14730,7 +13094,6 @@ const wordsDataSet = [
     kana: "イヴォーク",
     meaning: "を呼び起こす",
     synonyms: ["arouse", "elicit"],
-    wrong: ["栄える", "しがみつく", "を紅潮させる"],
   },
   {
     no: 1638,
@@ -14739,7 +13102,6 @@ const wordsDataSet = [
     kana: "プレッジ",
     meaning: "を誓う、約束する、を与えることを約束する",
     synonyms: ["promise", "vow"],
-    wrong: ["を挿入する", "を暗唱する", "と主張する"],
   },
   {
     no: 1639,
@@ -14748,7 +13110,6 @@ const wordsDataSet = [
     kana: "アスパイア",
     meaning: "(~を)熱望する",
     synonyms: ["desire", "aim"],
-    wrong: ["を彫る", "遅れる", "うなる"],
   },
   {
     no: 1640,
@@ -14757,7 +13118,6 @@ const wordsDataSet = [
     kana: "コンテンプレイト",
     meaning: "(を)熟考する、を予想する",
     synonyms: ["ponder", "consider"],
-    wrong: ["を非難する", "を無視する", "につきまとう"],
   },
   {
     no: 1641,
@@ -14766,7 +13126,6 @@ const wordsDataSet = [
     kana: "グレイス",
     meaning: "優美、優雅、分別、(神の)恩寵",
     synonyms: ["elegance", "charm"],
-    wrong: ["啓蒙", "商業", "下書き"],
   },
   {
     no: 1642,
@@ -14775,7 +13134,6 @@ const wordsDataSet = [
     kana: "エンライトゥンメント",
     meaning: "啓蒙、啓発",
     synonyms: ["awakening", "insight"],
-    wrong: ["バレル", "木材", "衣服"],
   },
   {
     no: 1643,
@@ -14784,7 +13142,6 @@ const wordsDataSet = [
     kana: "コマース",
     meaning: "商業、貿易",
     synonyms: ["trade", "business"],
-    wrong: ["糸", "内閣", "局"],
   },
   {
     no: 1644,
@@ -14793,7 +13150,6 @@ const wordsDataSet = [
     kana: "ドラフト",
     meaning: "下書き、為替手形、隙間風",
     synonyms: ["outline", "sketch"],
-    wrong: ["自律", "損害", "話し合い"],
   },
   {
     no: 1645,
@@ -14802,7 +13158,6 @@ const wordsDataSet = [
     kana: "バレル",
     meaning: "バレル (液量の単位)、たる",
     synonyms: ["cask", "drum"],
-    wrong: ["迷信", "計算", "用語集"],
   },
   {
     no: 1646,
@@ -14811,7 +13166,6 @@ const wordsDataSet = [
     kana: "ティンバー",
     meaning: "木材、樹木",
     synonyms: ["lumber", "wood"],
-    wrong: ["記録文書", "遺産", "人類学"],
   },
   {
     no: 1647,
@@ -14820,7 +13174,6 @@ const wordsDataSet = [
     kana: "ガーメント",
     meaning: "衣服",
     synonyms: ["clothing", "apparel"],
-    wrong: ["激怒", "悲しみ", "精神科医"],
   },
   {
     no: 1648,
@@ -14829,7 +13182,6 @@ const wordsDataSet = [
     kana: "スレッド",
     meaning: "糸、(議論などの)筋道",
     synonyms: ["yarn", "strand"],
-    wrong: ["行政区", "露店", "炎"],
   },
   {
     no: 1649,
@@ -14838,7 +13190,6 @@ const wordsDataSet = [
     kana: "キャビネット",
     meaning: "内閣、戸棚",
     synonyms: ["council", "cupboard"],
-    wrong: ["水分", "皮肉", "戦士"],
   },
   {
     no: 1650,
@@ -14847,7 +13198,6 @@ const wordsDataSet = [
     kana: "ビューロー",
     meaning: "(官庁の)局、事務局、案内所",
     synonyms: ["agency", "office"],
-    wrong: ["天文学", "高度", "腫瘍"],
   },
   {
     no: 1651,
@@ -14856,7 +13206,6 @@ const wordsDataSet = [
     kana: "オートノミー",
     meaning: "(個人の)自律、自治(権)、自治体",
     synonyms: ["independence", "sovereignty"],
-    wrong: ["優美", "欠陥", "長寿"],
   },
   {
     no: 1652,
@@ -14865,7 +13214,6 @@ const wordsDataSet = [
     kana: "トール",
     meaning: "損害(の程度)、死傷者数、通行料",
     synonyms: ["fee", "damage"],
-    wrong: ["啓蒙", "範囲", "感情"],
   },
   {
     no: 1653,
@@ -14874,7 +13222,6 @@ const wordsDataSet = [
     kana: "ディスコース",
     meaning: "話し合い、会話、講演、論説",
     synonyms: ["discussion", "dialogue"],
-    wrong: ["作戦", "偉業", "名声"],
   },
   {
     no: 1654,
@@ -14883,7 +13230,6 @@ const wordsDataSet = [
     kana: "スーパースティション",
     meaning: "迷信",
     synonyms: ["myth", "folklore"],
-    wrong: ["商業", "類推", "良心"],
   },
   {
     no: 1655,
@@ -14892,7 +13238,6 @@ const wordsDataSet = [
     kana: "グリンプス",
     meaning: "ちらりと見えること",
     synonyms: ["glance", "peek"],
-    wrong: ["下書き", "織物", "赤字"],
   },
   {
     no: 1656,
@@ -14901,7 +13246,6 @@ const wordsDataSet = [
     kana: "アリスメティック",
     meaning: "計算、算数",
     synonyms: ["math", "calculation"],
-    wrong: ["バレル", "疫病", "危険"],
   },
   {
     no: 1657,
@@ -14910,7 +13254,6 @@ const wordsDataSet = [
     kana: "グロサリー",
     meaning: "用語小辞典、用語集",
     synonyms: ["dictionary", "lexicon"],
-    wrong: ["木材", "新陳代謝", "激怒"],
   },
   {
     no: 1658,
@@ -14919,7 +13262,6 @@ const wordsDataSet = [
     kana: "アーカイブ",
     meaning: "記録文書、公文書、公文書保管所、(コンピューターの)アーカイブ",
     synonyms: ["record", "repository"],
-    wrong: ["衣服", "悲しみ", "炎"],
   },
   {
     no: 1659,
@@ -14928,7 +13270,6 @@ const wordsDataSet = [
     kana: "レガシー",
     meaning: "遺産",
     synonyms: ["heritage", "inheritance"],
-    wrong: ["糸", "皮肉", "戦士"],
   },
   {
     no: 1660,
@@ -14937,7 +13278,6 @@ const wordsDataSet = [
     kana: "アンソロポロジー",
     meaning: "人類学",
     synonyms: ["ethnology", "sociology"],
-    wrong: ["内閣", "高度", "水分"],
   },
   {
     no: 1661,
@@ -14946,7 +13286,6 @@ const wordsDataSet = [
     kana: "レイジ",
     meaning: "激怒、猛威",
     synonyms: ["fury", "anger"],
-    wrong: ["局", "遺産", "迷信"],
   },
   {
     no: 1662,
@@ -14955,7 +13294,6 @@ const wordsDataSet = [
     kana: "ソロウ",
     meaning: "悲しみ",
     synonyms: ["grief", "sadness"],
-    wrong: ["自律", "用語集", "天文学"],
   },
   {
     no: 1663,
@@ -14964,7 +13302,6 @@ const wordsDataSet = [
     kana: "サイカイアトリスト",
     meaning: "精神科医",
     synonyms: ["therapist", "doctor"],
-    wrong: ["損害", "宇宙探査機", "腫瘍"],
   },
   {
     no: 1664,
@@ -14973,7 +13310,6 @@ const wordsDataSet = [
     kana: "ウォード",
     meaning: "行政区、病棟",
     synonyms: ["district", "unit"],
-    wrong: ["話し合い", "公衆衛生", "欠陥"],
   },
   {
     no: 1665,
@@ -14982,7 +13318,6 @@ const wordsDataSet = [
     kana: "ストール",
     meaning: "露店、エンスト、失速",
     synonyms: ["booth", "stand"],
-    wrong: ["計算", "長寿", "範囲"],
   },
   {
     no: 1666,
@@ -14991,7 +13326,6 @@ const wordsDataSet = [
     kana: "フレイム",
     meaning: "炎、情熱",
     synonyms: ["fire", "blaze"],
-    wrong: ["記録文書", "感情", "作戦"],
   },
   {
     no: 1667,
@@ -15000,7 +13334,6 @@ const wordsDataSet = [
     kana: "モイスチャー",
     meaning: "水分、湿気",
     synonyms: ["humidity", "dampness"],
-    wrong: ["人類学", "偉業", "名声"],
   },
   {
     no: 1668,
@@ -15009,7 +13342,6 @@ const wordsDataSet = [
     kana: "アイロニー",
     meaning: "皮肉",
     synonyms: ["sarcasm", "satire"],
-    wrong: ["優美", "類推", "良心"],
   },
   {
     no: 1669,
@@ -15018,7 +13350,6 @@ const wordsDataSet = [
     kana: "ウォリアー",
     meaning: "戦士",
     synonyms: ["fighter", "soldier"],
-    wrong: ["啓蒙", "織物", "赤字"],
   },
   {
     no: 1670,
@@ -15027,7 +13358,6 @@ const wordsDataSet = [
     kana: "アストロノミー",
     meaning: "天文学",
     synonyms: ["astrophysics", "cosmology"],
-    wrong: ["商業", "疫病", "危険"],
   },
   {
     no: 1671,
@@ -15036,7 +13366,6 @@ const wordsDataSet = [
     kana: "プローブ",
     meaning: "(無人)宇宙探査機、(~の)精査、探り針",
     synonyms: ["investigation", "inquiry"],
-    wrong: ["下書き", "新陳代謝", "行政区"],
   },
   {
     no: 1672,
@@ -15045,7 +13374,6 @@ const wordsDataSet = [
     kana: "アルティテュード",
     meaning: "高度、標高",
     synonyms: ["elevation", "height"],
-    wrong: ["バレル", "露店", "精神科医"],
   },
   {
     no: 1673,
@@ -15054,7 +13382,6 @@ const wordsDataSet = [
     kana: "テューマー",
     meaning: "腫瘍、腫れ物",
     synonyms: ["growth", "lump"],
-    wrong: ["木材", "炎", "水分"],
   },
   {
     no: 1674,
@@ -15063,7 +13390,6 @@ const wordsDataSet = [
     kana: "ディフェクト",
     meaning: "欠陥、不足",
     synonyms: ["flaw", "fault"],
-    wrong: ["衣服", "皮肉", "戦士"],
   },
   {
     no: 1675,
@@ -15072,7 +13398,6 @@ const wordsDataSet = [
     kana: "サニテーション",
     meaning: "公衆衛生(学)、下水[衛生]設備",
     synonyms: ["hygiene", "cleanliness"],
-    wrong: ["糸", "天文学", "高度"],
   },
   {
     no: 1676,
@@ -15081,7 +13406,6 @@ const wordsDataSet = [
     kana: "ロンジェヴィティ",
     meaning: "長寿、寿命、長年勤続",
     synonyms: ["lifespan", "durability"],
-    wrong: ["内閣", "激怒", "悲しみ"],
   },
   {
     no: 1677,
@@ -15090,7 +13414,6 @@ const wordsDataSet = [
     kana: "スコープ",
     meaning: "(活動・能力などの)範囲、余地",
     synonyms: ["range", "extent"],
-    wrong: ["局", "遺産", "迷信"],
   },
   {
     no: 1678,
@@ -15099,7 +13422,6 @@ const wordsDataSet = [
     kana: "センチメント",
     meaning: "感情、感想、感傷",
     synonyms: ["feeling", "emotion"],
-    wrong: ["自律", "計算", "用語集"],
   },
   {
     no: 1679,
@@ -15108,7 +13430,6 @@ const wordsDataSet = [
     kana: "プロージブル",
     meaning: "もっともらしい",
     synonyms: ["believable", "credible"],
-    wrong: ["精力的な", "男らしい", "厳しい"],
   },
   {
     no: 1680,
@@ -15117,7 +13438,6 @@ const wordsDataSet = [
     kana: "ヴィゴラス",
     meaning: "精力的な、激しい、活力のある",
     synonyms: ["energetic", "robust"],
-    wrong: ["不都合な", "一貫した", "文字どおりの"],
   },
   {
     no: 1681,
@@ -15126,7 +13446,6 @@ const wordsDataSet = [
     kana: "マスキュリン",
     meaning: "男らしい",
     synonyms: ["manly", "virile"],
-    wrong: ["恣意的な", "匿名の", "骨董の"],
   },
   {
     no: 1682,
@@ -15135,7 +13454,6 @@ const wordsDataSet = [
     kana: "リジッド",
     meaning: "厳しい、硬直した",
     synonyms: ["strict", "inflexible"],
-    wrong: ["永遠の", "中級の", "下位の"],
   },
   {
     no: 1683,
@@ -15144,7 +13462,6 @@ const wordsDataSet = [
     kana: "アドヴァース",
     meaning: "不都合な、逆の",
     synonyms: ["unfavorable", "hostile"],
-    wrong: ["陰気な", "熱の", "かすかな"],
   },
   {
     no: 1684,
@@ -15153,7 +13470,6 @@ const wordsDataSet = [
     kana: "コヒーレント",
     meaning: "一貫した、筋の通った、結束した",
     synonyms: ["logical", "consistent"],
-    wrong: ["お人よしの", "傾向がある", "横柄な"],
   },
   {
     no: 1685,
@@ -15162,7 +13478,6 @@ const wordsDataSet = [
     kana: "リテラル",
     meaning: "文字どおりの、逐語的な、散文的な",
     synonyms: ["exact", "verbatim"],
-    wrong: ["外向的な", "目立つ", "損なわれていない"],
   },
   {
     no: 1686,
@@ -15171,7 +13486,6 @@ const wordsDataSet = [
     kana: "アービトラリー",
     meaning: "恣意的な、独断的な",
     synonyms: ["random", "capricious"],
-    wrong: ["もっともらしい", "男らしい", "厳しい"],
   },
   {
     no: 1687,
@@ -15180,7 +13494,6 @@ const wordsDataSet = [
     kana: "アノニマス",
     meaning: "匿名の",
     synonyms: ["unnamed", "unknown"],
-    wrong: ["精力的な", "不都合な", "一貫した"],
   },
   {
     no: 1688,
@@ -15189,7 +13502,6 @@ const wordsDataSet = [
     kana: "アンティーク",
     meaning: "骨董の、アンティークの、古風な",
     synonyms: ["ancient", "vintage"],
-    wrong: ["永遠の", "陰気な", "かすかな"],
   },
   {
     no: 1689,
@@ -15198,7 +13510,6 @@ const wordsDataSet = [
     kana: "エターナル",
     meaning: "永遠の、不変の",
     synonyms: ["endless", "perpetual"],
-    wrong: ["文字どおりの", "お人よしの", "横柄な"],
   },
   {
     no: 1690,
@@ -15207,7 +13518,6 @@ const wordsDataSet = [
     kana: "インターミディエイト",
     meaning: "中級の、中間の",
     synonyms: ["middle", "medium"],
-    wrong: ["恣意的な", "匿名の", "外向的な"],
   },
   {
     no: 1691,
@@ -15216,7 +13526,6 @@ const wordsDataSet = [
     kana: "サボーディネイト",
     meaning: "(~より)下位の、副次的な",
     synonyms: ["inferior", "secondary"],
-    wrong: ["骨董の", "熱の", "目立つ"],
   },
   {
     no: 1692,
@@ -15225,7 +13534,6 @@ const wordsDataSet = [
     kana: "グルーミー",
     meaning: "陰気な、薄暗い、悲観的な",
     synonyms: ["dark", "pessimistic"],
-    wrong: ["もっともらしい", "精力的な", "損なわれていない"],
   },
   {
     no: 1693,
@@ -15234,7 +13542,6 @@ const wordsDataSet = [
     kana: "サーマル",
     meaning: "熱の、熱による、保温用の",
     synonyms: ["heat", "warm"],
-    wrong: ["男らしい", "厳しい", "傾向がある"],
   },
   {
     no: 1694,
@@ -15243,7 +13550,6 @@ const wordsDataSet = [
     kana: "フェイント",
     meaning: "かすかな、めまいがする、弱々しい",
     synonyms: ["weak", "dim"],
-    wrong: ["不都合な", "一貫した", "永遠の"],
   },
   {
     no: 1695,
@@ -15252,7 +13558,6 @@ const wordsDataSet = [
     kana: "ナイーヴ",
     meaning: "お人よしの、愚直な、純朴な",
     synonyms: ["innocent", "gullible"],
-    wrong: ["文字どおりの", "中級の", "下位の"],
   },
   {
     no: 1696,
@@ -15261,7 +13566,6 @@ const wordsDataSet = [
     kana: "アプト",
     meaning: "(...する)傾向がある、適切な、利発な",
     synonyms: ["likely", "appropriate"],
-    wrong: ["恣意的な", "陰気な", "目立つ"],
   },
   {
     no: 1697,
@@ -15270,7 +13574,6 @@ const wordsDataSet = [
     kana: "アロガント",
     meaning: "横柄な、傲慢な",
     synonyms: ["haughty", "proud"],
-    wrong: ["匿名の", "熱の", "損なわれていない"],
   },
   {
     no: 1698,
@@ -15279,7 +13582,6 @@ const wordsDataSet = [
     kana: "エクストロヴァート",
     meaning: "外向的な、社交的な",
     synonyms: ["outgoing", "sociable"],
-    wrong: ["骨董の", "かすかな", "お人よしの"],
   },
   {
     no: 1699,
@@ -15288,7 +13590,6 @@ const wordsDataSet = [
     kana: "コンスピキュアス",
     meaning: "目立つ",
     synonyms: ["noticeable", "prominent"],
-    wrong: ["もっともらしい", "男らしい", "傾向がある"],
   },
   {
     no: 1700,
@@ -15297,7 +13598,6 @@ const wordsDataSet = [
     kana: "インタクト",
     meaning: "損なわれていない、手つかずの",
     synonyms: ["undamaged", "whole"],
-    wrong: ["厳しい", "横柄な", "外向的な"],
   },
   {
     no: 1701,
@@ -15306,7 +13606,6 @@ const wordsDataSet = [
     kana: "エンボディ",
     meaning: "を具現する、を包含する",
     synonyms: ["represent", "include"],
-    wrong: ["を慰める", "を公表する", "を積む"],
   },
   {
     no: 1702,
@@ -15315,7 +13614,6 @@ const wordsDataSet = [
     kana: "イルミネイト",
     meaning: "を照らす、を解明する",
     synonyms: ["light", "clarify"],
-    wrong: ["回転する", "を抑える", "を妨げる"],
   },
   {
     no: 1703,
@@ -15324,7 +13622,6 @@ const wordsDataSet = [
     kana: "コンソール",
     meaning: "を慰める",
     synonyms: ["comfort", "soothe"],
-    wrong: ["に耐える", "つぶやく", "くしゃみをする"],
   },
   {
     no: 1704,
@@ -15333,7 +13630,6 @@ const wordsDataSet = [
     kana: "ヴェリファイ",
     meaning: "の正しさを証明[確認]する",
     synonyms: ["confirm", "prove"],
-    wrong: ["噴火する", "をぼかす", "重なる"],
   },
   {
     no: 1705,
@@ -15342,7 +13638,6 @@ const wordsDataSet = [
     kana: "ディスクローズ",
     meaning: "を公表する、暴く",
     synonyms: ["reveal", "expose"],
-    wrong: ["埋め込まれる", "に取って代わる", "を与える"],
   },
   {
     no: 1706,
@@ -15351,7 +13646,6 @@ const wordsDataSet = [
     kana: "スタック",
     meaning: "を積む、積み重ねる、(車が)渋滞する",
     synonyms: ["pile", "heap"],
-    wrong: ["突っ込む", "を放棄する", "をふさぐ"],
   },
   {
     no: 1707,
@@ -15360,7 +13654,6 @@ const wordsDataSet = [
     kana: "ローテイト",
     meaning: "回転する、循環する、を回転させる",
     synonyms: ["revolve", "spin"],
-    wrong: ["を吸う", "をばかにする", "をからかう"],
   },
   {
     no: 1708,
@@ -15369,7 +13662,6 @@ const wordsDataSet = [
     kana: "コンストレイン",
     meaning: "に(...することを)強いる、を抑える",
     synonyms: ["force", "restrict"],
-    wrong: ["をなだめる", "を汚す", "を避ける"],
   },
   {
     no: 1709,
@@ -15378,7 +13670,6 @@ const wordsDataSet = [
     kana: "ヒンダー",
     meaning: "を妨げる",
     synonyms: ["obstruct", "impede"],
-    wrong: ["つまずく", "を紅潮させる", "を損なう"],
   },
   {
     no: 1710,
@@ -15387,7 +13678,6 @@ const wordsDataSet = [
     kana: "ウィズスタンド",
     meaning: "に耐える",
     synonyms: ["endure", "resist"],
-    wrong: ["と推定する", "と主張する", "うなる"],
   },
   {
     no: 1711,
@@ -15396,7 +13686,6 @@ const wordsDataSet = [
     kana: "ツイート",
     meaning: "(を)ツイートする、つぶやく",
     synonyms: ["chirp", "post"],
-    wrong: ["につきまとう", "をそらす", "を待つ"],
   },
   {
     no: 1712,
@@ -15405,7 +13694,6 @@ const wordsDataSet = [
     kana: "スニーズ",
     meaning: "くしゃみをする",
     synonyms: ["achoo", "snort"],
-    wrong: ["を持ってくる", "を統合する", "を点検する"],
   },
   {
     no: 1713,
@@ -15414,7 +13702,6 @@ const wordsDataSet = [
     kana: "イラプト",
     meaning: "(火山が)噴火する、勃発する",
     synonyms: ["explode", "break"],
-    wrong: ["を伴う", "を具現する", "を照らす"],
   },
   {
     no: 1714,
@@ -15423,7 +13710,6 @@ const wordsDataSet = [
     kana: "ブラー",
     meaning: "をぼかす、を曇らせる、をあいまいにする",
     synonyms: ["cloud", "obscure"],
-    wrong: ["を慰める", "確認する", "を公表する"],
   },
   {
     no: 1715,
@@ -15432,7 +13718,6 @@ const wordsDataSet = [
     kana: "オーヴァーラップ",
     meaning: "(一部)重なる、(と)重複[共通]する",
     synonyms: ["coincide", "cover"],
-    wrong: ["を積む", "回転する", "を抑える"],
   },
   {
     no: 1716,
@@ -15441,7 +13726,6 @@ const wordsDataSet = [
     kana: "エンベッド",
     meaning: "埋め込まれる、はめ込まれる",
     synonyms: ["implant", "insert"],
-    wrong: ["を妨げる", "に耐える", "つぶやく"],
   },
   {
     no: 1717,
@@ -15450,7 +13734,6 @@ const wordsDataSet = [
     kana: "ディスプレイス",
     meaning: "に取って代わる、を移動させる",
     synonyms: ["replace", "shift"],
-    wrong: ["くしゃみをする", "噴火する", "をぼかす"],
   },
   {
     no: 1718,
@@ -15459,7 +13742,6 @@ const wordsDataSet = [
     kana: "レンダー",
     meaning: "を(ある状態に)する、(援助など)を与える",
     synonyms: ["make", "provide"],
-    wrong: ["重なる", "を放棄する", "をふさぐ"],
   },
   {
     no: 1719,
@@ -15468,7 +13750,6 @@ const wordsDataSet = [
     kana: "プランジ",
     meaning: "(~に)(を)突っ込む、没頭する、陥る",
     synonyms: ["dive", "fall"],
-    wrong: ["を吸う", "をばかにする", "をからかう"],
   },
   {
     no: 1720,
@@ -15477,7 +13758,6 @@ const wordsDataSet = [
     kana: "サレンダー",
     meaning: "を放棄する、引き渡す、(~に)屈する",
     synonyms: ["yield", "abandon"],
-    wrong: ["をなだめる", "を汚す", "を避ける"],
   },
   {
     no: 1721,
@@ -15486,7 +13766,6 @@ const wordsDataSet = [
     kana: "プラグ",
     meaning: "のプラグを電源に差し込む、を(~で)ふさぐ",
     synonyms: ["connect", "block"],
-    wrong: ["つまずく", "を紅潮させる", "を損なう"],
   },
   {
     no: 1722,
@@ -15495,7 +13774,6 @@ const wordsDataSet = [
     kana: "サック",
     meaning: "(を)吸う、(を)しゃぶる",
     synonyms: ["draw", "sip"],
-    wrong: ["と推定する", "と主張する", "うなる"],
   },
   {
     no: 1723,
@@ -15504,7 +13782,6 @@ const wordsDataSet = [
     kana: "モック",
     meaning: "をばかにする、のまねをしてからかう",
     synonyms: ["ridicule", "scorn"],
-    wrong: ["につきまとう", "をそらす", "を待つ"],
   },
   {
     no: 1724,
@@ -15513,7 +13790,6 @@ const wordsDataSet = [
     kana: "ティーズ",
     meaning: "(を)からかう、をいじめる",
     synonyms: ["taunt", "annoy"],
-    wrong: ["を持ってくる", "を統合する", "を点検する"],
   },
   {
     no: 1725,
@@ -15522,7 +13798,6 @@ const wordsDataSet = [
     kana: "スーズ",
     meaning: "をなだめる、を和らげる",
     synonyms: ["calm", "ease"],
-    wrong: ["を伴う", "を具現する", "を照らす"],
   },
   {
     no: 1726,
@@ -15531,7 +13806,6 @@ const wordsDataSet = [
     kana: "ステイン",
     meaning: "を汚す、に着色する",
     synonyms: ["soil", "dye"],
-    wrong: ["を慰める", "確認する", "を公表する"],
   },
   {
     no: 1727,
@@ -15540,7 +13814,6 @@ const wordsDataSet = [
     kana: "シャン",
     meaning: "を避ける",
     synonyms: ["avoid", "evade"],
-    wrong: ["を積む", "回転する", "を抑える"],
   },
   {
     no: 1728,
@@ -15549,7 +13822,6 @@ const wordsDataSet = [
     kana: "スタンブル",
     meaning: "よろけながら歩く、(~に)つまずく",
     synonyms: ["trip", "stagger"],
-    wrong: ["を妨げる", "に耐える", "つぶやく"],
   },
   {
     no: 1729,
@@ -15558,7 +13830,6 @@ const wordsDataSet = [
     kana: "フラッシュ",
     meaning: "を紅潮させる、を水で流す、紅潮する",
     synonyms: ["blush", "rinse"],
-    wrong: ["くしゃみをする", "噴火する", "をぼかす"],
   },
   {
     no: 1730,
@@ -15567,7 +13838,6 @@ const wordsDataSet = [
     kana: "インペア",
     meaning: "を損なう",
     synonyms: ["damage", "weaken"],
-    wrong: ["重なる", "埋め込まれる", "に取って代わる"],
   },
   {
     no: 1731,
@@ -15576,7 +13846,6 @@ const wordsDataSet = [
     kana: "プリズーム",
     meaning: "と思う、と推定する、を前提とする",
     synonyms: ["assume", "suppose"],
-    wrong: ["を与える", "突っ込む", "を放棄する"],
   },
   {
     no: 1732,
@@ -15585,7 +13854,6 @@ const wordsDataSet = [
     kana: "コンテンド",
     meaning: "と主張する、競う",
     synonyms: ["argue", "compete"],
-    wrong: ["をふさぐ", "を吸う", "をばかにする"],
   },
   {
     no: 1733,
@@ -15594,7 +13862,6 @@ const wordsDataSet = [
     kana: "ロア",
     meaning: "うなる、ほえる、大笑いする",
     synonyms: ["bellow", "shout"],
-    wrong: ["をからかう", "をなだめる", "を汚す"],
   },
   {
     no: 1734,
@@ -15603,7 +13870,6 @@ const wordsDataSet = [
     kana: "ホウント",
     meaning: "(記憶・考えなどが)につきまとう、(幽霊などが)に出る、によく行く",
     synonyms: ["plague", "frequent"],
-    wrong: ["を避ける", "つまずく", "を紅潮させる"],
   },
   {
     no: 1735,
@@ -15612,7 +13878,6 @@ const wordsDataSet = [
     kana: "ダイヴァート",
     meaning: "(注意など)をそらす、を迂回させる、(資金など)を転用する",
     synonyms: ["redirect", "distract"],
-    wrong: ["を損なう", "と推定する", "と主張する"],
   },
   {
     no: 1736,
@@ -15621,7 +13886,6 @@ const wordsDataSet = [
     kana: "アウェイト",
     meaning: "を待つ",
     synonyms: ["expect", "anticipate"],
-    wrong: ["うなる", "を具現する", "を照らす"],
   },
   {
     no: 1737,
@@ -15630,7 +13894,6 @@ const wordsDataSet = [
     kana: "フェッチ",
     meaning: "を(行って)持って[連れて]くる",
     synonyms: ["bring", "retrieve"],
-    wrong: ["を慰める", "確認する", "を公表する"],
   },
   {
     no: 1738,
@@ -15639,7 +13902,6 @@ const wordsDataSet = [
     kana: "ユニファイ",
     meaning: "を統合[統一]する、統一される",
     synonyms: ["unite", "merge"],
-    wrong: ["を積む", "回転する", "を抑える"],
   },
   {
     no: 1739,
@@ -15648,7 +13910,6 @@ const wordsDataSet = [
     kana: "インスペクト",
     meaning: "を点検する、を視察する",
     synonyms: ["examine", "check"],
-    wrong: ["を妨げる", "に耐える", "つぶやく"],
   },
   {
     no: 1740,
@@ -15657,7 +13918,6 @@ const wordsDataSet = [
     kana: "エンテイル",
     meaning: "を伴う、引き起こす、...(すること)を含む",
     synonyms: ["involve", "require"],
-    wrong: ["くしゃみをする", "噴火する", "をぼかす"],
   },
   {
     no: 1741,
@@ -15666,7 +13926,6 @@ const wordsDataSet = [
     kana: "タクティクス",
     meaning: "作戦、方策、戦術、戦法",
     synonyms: ["strategy", "method"],
-    wrong: ["偉業", "名声", "類推"],
   },
   {
     no: 1742,
@@ -15675,7 +13934,6 @@ const wordsDataSet = [
     kana: "フィート",
     meaning: "偉業、功績、妙技",
     synonyms: ["achievement", "deed"],
-    wrong: ["良心", "織物", "赤字"],
   },
   {
     no: 1743,
@@ -15684,7 +13942,6 @@ const wordsDataSet = [
     kana: "プレスティージュ",
     meaning: "名声、名声のある",
     synonyms: ["reputation", "status"],
-    wrong: ["疫病", "危険", "新陳代謝"],
   },
   {
     no: 1744,
@@ -15693,7 +13950,6 @@ const wordsDataSet = [
     kana: "アナロジー",
     meaning: "類推、類似",
     synonyms: ["comparison", "similarity"],
-    wrong: ["作戦", "自律", "迷信"],
   },
   {
     no: 1745,
@@ -15702,7 +13958,6 @@ const wordsDataSet = [
     kana: "コンシャンス",
     meaning: "良心、分別",
     synonyms: ["morality", "ethics"],
-    wrong: ["損害", "計算", "用語集"],
   },
   {
     no: 1746,
@@ -15711,7 +13966,6 @@ const wordsDataSet = [
     kana: "テキスタイル",
     meaning: "織物、繊維(産業)",
     synonyms: ["fabric", "cloth"],
-    wrong: ["話し合い", "記録文書", "遺産"],
   },
   {
     no: 1747,
@@ -15720,7 +13974,6 @@ const wordsDataSet = [
     kana: "デフィシット",
     meaning: "赤字、不足、欠陥",
     synonyms: ["shortage", "loss"],
-    wrong: ["人類学", "激怒", "悲しみ"],
   },
   {
     no: 1748,
@@ -15729,7 +13982,6 @@ const wordsDataSet = [
     kana: "プレイグ",
     meaning: "疫病、(害虫などの)異常発生",
     synonyms: ["epidemic", "disease"],
-    wrong: ["精神科医", "行政区", "露店"],
   },
   {
     no: 1749,
@@ -15738,7 +13990,6 @@ const wordsDataSet = [
     kana: "ハザード",
     meaning: "危険(要素)、偶然",
     synonyms: ["danger", "risk"],
-    wrong: ["炎", "水分", "皮肉"],
   },
   {
     no: 1750,
@@ -15747,7 +13998,6 @@ const wordsDataSet = [
     kana: "メタボリズム",
     meaning: "新陳代謝、代謝作用",
     synonyms: ["digestion", "turnover"],
-    wrong: ["戦士", "天文学", "高度"],
   },
   {
     no: 1751,
@@ -15756,7 +14006,6 @@ const wordsDataSet = [
     kana: "パラリシス",
     meaning: "麻痺、麻痺(状態)",
     synonyms: ["immobility", "numbness"],
-    wrong: ["供給網", "馬車", "不和"],
   },
   {
     no: 1752,
@@ -15765,7 +14014,6 @@ const wordsDataSet = [
     kana: "グリッド",
     meaning: "(電気などの)供給網、格子(模様)、碁盤目",
     synonyms: ["network", "lattice"],
-    wrong: ["反逆者", "政権", "独占"],
   },
   {
     no: 1753,
@@ -15774,7 +14022,6 @@ const wordsDataSet = [
     kana: "キャリッジ",
     meaning: "馬車、車両、立ち居振舞い、輸送",
     synonyms: ["coach", "vehicle"],
-    wrong: ["必需食品", "商品", "行商人"],
   },
   {
     no: 1754,
@@ -15783,7 +14030,6 @@ const wordsDataSet = [
     kana: "フリクション",
     meaning: "不和、摩擦",
     synonyms: ["conflict", "tension"],
-    wrong: ["監督者", "前任者", "職員"],
   },
   {
     no: 1755,
@@ -15792,7 +14038,6 @@ const wordsDataSet = [
     kana: "レベル",
     meaning: "反逆者",
     synonyms: ["insurgent", "dissident"],
-    wrong: ["船舶", "肝臓", "継続"],
   },
   {
     no: 1756,
@@ -15801,7 +14046,6 @@ const wordsDataSet = [
     kana: "レジーム",
     meaning: "政権、政体、体制",
     synonyms: ["government", "system"],
-    wrong: ["証明書", "幾何学", "対称"],
   },
   {
     no: 1757,
@@ -15810,7 +14054,6 @@ const wordsDataSet = [
     kana: "モノポリー",
     meaning: "独占(権)",
     synonyms: ["dominance", "control"],
-    wrong: ["伝記", "傑作", "押韻詩"],
   },
   {
     no: 1758,
@@ -15819,7 +14062,6 @@ const wordsDataSet = [
     kana: "ステイプル",
     meaning: "必需食品、主要産物",
     synonyms: ["basic", "necessity"],
-    wrong: ["保険料", "崩壊", "礼儀正しさ"],
   },
   {
     no: 1759,
@@ -15828,7 +14070,6 @@ const wordsDataSet = [
     kana: "マーチャンダイズ",
     meaning: "商品",
     synonyms: ["goods", "products"],
-    wrong: ["議定書", "標本", "論文"],
   },
   {
     no: 1760,
@@ -15837,7 +14078,6 @@ const wordsDataSet = [
     kana: "ヴェンダー",
     meaning: "物売り、行商人、自動販売機",
     synonyms: ["seller", "merchant"],
-    wrong: ["出現", "治世", "外交"],
   },
   {
     no: 1761,
@@ -15846,7 +14086,6 @@ const wordsDataSet = [
     kana: "スーパーヴァイザー",
     meaning: "監督者、指導教員",
     synonyms: ["manager", "overseer"],
-    wrong: ["大使館", "亡命", "避難"],
   },
   {
     no: 1762,
@@ -15855,7 +14094,6 @@ const wordsDataSet = [
     kana: "プリデセサー",
     meaning: "前任者、前のもの",
     synonyms: ["forerunner", "ancestor"],
-    wrong: ["窮状", "孤独", "誤った考え"],
   },
   {
     no: 1763,
@@ -15864,7 +14102,6 @@ const wordsDataSet = [
     kana: "パーソネル",
     meaning: "職員、社員",
     synonyms: ["staff", "employees"],
-    wrong: ["緯度", "食", "流域"],
   },
   {
     no: 1764,
@@ -15873,7 +14110,6 @@ const wordsDataSet = [
     kana: "ヴェッセル",
     meaning: "船舶、容器、(体液が通る)脈管",
     synonyms: ["ship", "container"],
-    wrong: ["浸食", "考古学", "使い"],
   },
   {
     no: 1765,
@@ -15882,7 +14118,6 @@ const wordsDataSet = [
     kana: "リヴァー",
     meaning: "肝臓",
     synonyms: ["organ", "gland"],
-    wrong: ["慈悲", "修辞", "韻文"],
   },
   {
     no: 1766,
@@ -15891,7 +14126,6 @@ const wordsDataSet = [
     kana: "デュレーション",
     meaning: "(時間の)継続、持続(時間)",
     synonyms: ["length", "period"],
-    wrong: ["混雑", "下水", "補完物"],
   },
   {
     no: 1767,
@@ -15900,7 +14134,6 @@ const wordsDataSet = [
     kana: "サーティフィケート",
     meaning: "証明書、免許状",
     synonyms: ["document", "license"],
-    wrong: ["補助金", "住宅ローン", "弁護士"],
   },
   {
     no: 1768,
@@ -15909,7 +14142,6 @@ const wordsDataSet = [
     kana: "ジオメトリー",
     meaning: "幾何学",
     synonyms: ["mathematics", "shapes"],
-    wrong: ["衣装一式", "大半", "再会"],
   },
   {
     no: 1769,
@@ -15918,7 +14150,6 @@ const wordsDataSet = [
     kana: "シンメトリー",
     meaning: "(左右)対称、調和",
     synonyms: ["balance", "proportion"],
-    wrong: ["合成", "鋳型", "渇き"],
   },
   {
     no: 1770,
@@ -15927,7 +14158,6 @@ const wordsDataSet = [
     kana: "バイオグラフィー",
     meaning: "伝記",
     synonyms: ["memoir", "profile"],
-    wrong: ["強欲", "賄賂", "軽蔑"],
   },
   {
     no: 1771,
@@ -15936,7 +14166,6 @@ const wordsDataSet = [
     kana: "マスターピース",
     meaning: "傑作",
     synonyms: ["classic", "triumph"],
-    wrong: ["感触", "孤児", "嫌がらせ"],
   },
   {
     no: 1772,
@@ -15945,7 +14174,6 @@ const wordsDataSet = [
     kana: "ライム",
     meaning: "押韻詩、韻、詩歌",
     synonyms: ["verse", "poem"],
-    wrong: ["干し草", "教義", "麻痺"],
   },
   {
     no: 1773,
@@ -15954,7 +14182,6 @@ const wordsDataSet = [
     kana: "プレミアム",
     meaning: "保険料、プレミア、景品",
     synonyms: ["bonus", "surcharge"],
-    wrong: ["供給網", "馬車", "不和"],
   },
   {
     no: 1774,
@@ -15963,7 +14190,6 @@ const wordsDataSet = [
     kana: "ブレイクダウン",
     meaning: "崩壊、(神経)衰弱、故障、内訳",
     synonyms: ["collapse", "failure"],
-    wrong: ["反逆者", "政権", "独占"],
   },
   {
     no: 1775,
@@ -15972,7 +14198,6 @@ const wordsDataSet = [
     kana: "カーテシー",
     meaning: "礼儀正しさ、好意、優遇",
     synonyms: ["politeness", "respect"],
-    wrong: ["必需食品", "商品", "行商人"],
   },
   {
     no: 1776,
@@ -15981,7 +14206,6 @@ const wordsDataSet = [
     kana: "プロトコル",
     meaning: "(条約)議定書、外交儀礼、プロトコル",
     synonyms: ["procedure", "rules"],
-    wrong: ["監督者", "前任者", "職員"],
   },
   {
     no: 1777,
@@ -15990,7 +14214,6 @@ const wordsDataSet = [
     kana: "スペシメン",
     meaning: "標本、実例",
     synonyms: ["sample", "example"],
-    wrong: ["船舶", "肝臓", "継続"],
   },
   {
     no: 1778,
@@ -15999,7 +14222,6 @@ const wordsDataSet = [
     kana: "シーシス",
     meaning: "論文、命題、テーゼ",
     synonyms: ["dissertation", "theory"],
-    wrong: ["証明書", "幾何学", "対称"],
   },
   {
     no: 1779,
@@ -16008,7 +14230,6 @@ const wordsDataSet = [
     kana: "エリジブル",
     meaning: "適格の、資格のある、(結婚相手として)望ましい",
     synonyms: ["qualified", "suitable"],
-    wrong: ["固有の", "勤勉な", "職業の"],
   },
   {
     no: 1780,
@@ -16017,7 +14238,6 @@ const wordsDataSet = [
     kana: "イントリンシック",
     meaning: "固有の、本質的な",
     synonyms: ["inherent", "essential"],
-    wrong: ["破産した", "厳しい", "頑固な"],
   },
   {
     no: 1781,
@@ -16026,7 +14246,6 @@ const wordsDataSet = [
     kana: "ディリジェント",
     meaning: "勤勉な、入念な",
     synonyms: ["hardworking", "industrious"],
-    wrong: ["母の", "肥沃な", "熟した"],
   },
   {
     no: 1782,
@@ -16035,7 +14254,6 @@ const wordsDataSet = [
     kana: "ヴォケーショナル",
     meaning: "職業の、職業訓練の(ための)",
     synonyms: ["occupational", "technical"],
-    wrong: ["硬直した", "廃れた", "空いている"],
   },
   {
     no: 1783,
@@ -16044,7 +14262,6 @@ const wordsDataSet = [
     kana: "バンクラプト",
     meaning: "破産宣告を受けた、破綻している",
     synonyms: ["insolvent", "ruined"],
-    wrong: ["音響の", "予備の", "おおよその"],
   },
   {
     no: 1784,
@@ -16053,7 +14270,6 @@ const wordsDataSet = [
     kana: "スターン",
     meaning: "厳しい、いかめしい",
     synonyms: ["strict", "harsh"],
-    wrong: ["暗黙の", "時間を守る", "互換性のある"],
   },
   {
     no: 1785,
@@ -16062,7 +14278,6 @@ const wordsDataSet = [
     kana: "スタバーン",
     meaning: "頑固な、強情な、手に負えない",
     synonyms: ["obstinate", "persistent"],
-    wrong: ["十分すぎるほどの", "浸透する", "至る所にある"],
   },
   {
     no: 1786,
@@ -16071,7 +14286,6 @@ const wordsDataSet = [
     kana: "マターナル",
     meaning: "母の、母親らしい、妊婦の",
     synonyms: ["motherly", "nurturing"],
-    wrong: ["全体論の", "しがちな", "まじめな"],
   },
   {
     no: 1787,
@@ -16080,7 +14294,6 @@ const wordsDataSet = [
     kana: "ファータイル",
     meaning: "肥沃な、多産の",
     synonyms: ["productive", "rich"],
-    wrong: ["理解できる", "突然の", "無謀な"],
   },
   {
     no: 1788,
@@ -16089,7 +14302,6 @@ const wordsDataSet = [
     kana: "ライプ",
     meaning: "熟した、成熟した",
     synonyms: ["mature", "ready"],
-    wrong: ["激怒した", "雄弁な", "青少年の"],
   },
   {
     no: 1789,
@@ -16098,7 +14310,6 @@ const wordsDataSet = [
     kana: "スティッフ",
     meaning: "硬直した、凝った、堅い",
     synonyms: ["rigid", "firm"],
-    wrong: ["悪名高い", "臆病な", "湿気のある"],
   },
   {
     no: 1790,
@@ -16107,7 +14318,6 @@ const wordsDataSet = [
     kana: "オブソリート",
     meaning: "廃れた、使われなくなった、古くなった",
     synonyms: ["outdated", "antiquated"],
-    wrong: ["感染性の", "冷笑的な", "ばかげた"],
   },
   {
     no: 1791,
@@ -16116,7 +14326,6 @@ const wordsDataSet = [
     kana: "ヴェイカント",
     meaning: "空いている",
     synonyms: ["empty", "unoccupied"],
-    wrong: ["単調な", "永続的な", "目まいがする"],
   },
   {
     no: 1792,
@@ -16125,7 +14334,6 @@ const wordsDataSet = [
     kana: "アコースティック",
     meaning: "音響の、聴覚の、(楽器が)アコースティックの",
     synonyms: ["auditory", "sonic"],
-    wrong: ["疲れ果てた", "無感覚な", "致命的な"],
   },
   {
     no: 1793,
@@ -16134,7 +14342,6 @@ const wordsDataSet = [
     kana: "プリリミナリー",
     meaning: "予備の、準備の",
     synonyms: ["initial", "preparatory"],
-    wrong: ["熱心な", "適格の", "固有の"],
   },
   {
     no: 1794,
@@ -16143,7 +14350,6 @@ const wordsDataSet = [
     kana: "アプロクシメイト",
     meaning: "おおよその",
     synonyms: ["rough", "estimated"],
-    wrong: ["勤勉な", "職業の", "破産した"],
   },
   {
     no: 1795,
@@ -16152,7 +14358,6 @@ const wordsDataSet = [
     kana: "インプリシット",
     meaning: "暗黙の、内在する",
     synonyms: ["implied", "tacit"],
-    wrong: ["厳しい", "頑固な", "母の"],
   },
   {
     no: 1796,
@@ -16161,7 +14366,6 @@ const wordsDataSet = [
     kana: "パンクチュアル",
     meaning: "時間を守る",
     synonyms: ["prompt", "timely"],
-    wrong: ["肥沃な", "熟した", "硬直した"],
   },
   {
     no: 1797,
@@ -16170,7 +14374,6 @@ const wordsDataSet = [
     kana: "コンパティブル",
     meaning: "矛盾しない、互換性のある、気が合う",
     synonyms: ["consistent", "harmonious"],
-    wrong: ["廃れた", "空いている", "音響の"],
   },
   {
     no: 1798,
@@ -16179,7 +14382,6 @@ const wordsDataSet = [
     kana: "アンプル",
     meaning: "十分すぎるほどの、広い",
     synonyms: ["abundant", "plentiful"],
-    wrong: ["予備の", "おおよその", "暗黙の"],
   },
   {
     no: 1799,
@@ -16188,7 +14390,6 @@ const wordsDataSet = [
     kana: "パーヴェイシヴ",
     meaning: "隅々に広がった、浸透する、充満する",
     synonyms: ["widespread", "prevalent"],
-    wrong: ["時間を守る", "互換性のある", "全体論の"],
   },
   {
     no: 1800,
@@ -16197,7 +14398,6 @@ const wordsDataSet = [
     kana: "ユビキタス",
     meaning: "至る所にある",
     synonyms: ["omnipresent", "everywhere"],
-    wrong: ["しがちな", "まじめな", "理解できる"],
   },
   {
     no: 1801,
@@ -16206,7 +14406,6 @@ const wordsDataSet = [
     kana: "ディデュース",
     meaning: "を推測する、演繹する",
     synonyms: ["infer", "conclude"],
-    wrong: ["を装う", "を合併する", "を見抜く"],
   },
   {
     no: 1802,
@@ -16215,7 +14414,6 @@ const wordsDataSet = [
     kana: "シミュレイト",
     meaning: "を模擬実験する、を装う、をまねる",
     synonyms: ["imitate", "replicate"],
-    wrong: ["に応える", "に暴行する", "を苦しめる"],
   },
   {
     no: 1803,
@@ -16224,7 +14422,6 @@ const wordsDataSet = [
     kana: "マージ",
     meaning: "(を)合併する、を融合させる、溶け込む",
     synonyms: ["combine", "unite"],
-    wrong: ["出血する", "を建てる", "を大切にする"],
   },
   {
     no: 1804,
@@ -16233,7 +14430,6 @@ const wordsDataSet = [
     kana: "ペネトレイト",
     meaning: "(に)浸透する、(に)進出する、(を)貫く、(を)見抜く",
     synonyms: ["pierce", "enter"],
-    wrong: ["を引き起こす", "運命にある", "を悼む"],
   },
   {
     no: 1805,
@@ -16242,7 +14438,6 @@ const wordsDataSet = [
     kana: "ケイター",
     meaning: "(の)料理をまかなう、(要望などに)応える",
     synonyms: ["serve", "provide"],
-    wrong: ["をひどく恐れる", "をはぐくむ", "を注入する"],
   },
   {
     no: 1806,
@@ -16251,7 +14446,6 @@ const wordsDataSet = [
     kana: "アソルト",
     meaning: "に暴行する、を攻撃する",
     synonyms: ["attack", "strike"],
-    wrong: ["を誓う", "の値をつける", "を堕落させる"],
   },
   {
     no: 1807,
@@ -16260,7 +14454,6 @@ const wordsDataSet = [
     kana: "トーチャー",
     meaning: "を拷問にかける、を苦しめる",
     synonyms: ["torment", "abuse"],
-    wrong: ["の心を奪う", "を閲覧する", "を編集する"],
   },
   {
     no: 1808,
@@ -16269,7 +14462,6 @@ const wordsDataSet = [
     kana: "ブリード",
     meaning: "出血する",
     synonyms: ["lose", "ooze"],
-    wrong: ["を割り当てる", "を相殺する", "を制止する"],
   },
   {
     no: 1809,
@@ -16278,7 +14470,6 @@ const wordsDataSet = [
     kana: "イレクト",
     meaning: "を建てる、を直立させる",
     synonyms: ["build", "construct"],
-    wrong: ["従う", "期限が切れる", "に乗り出す"],
   },
   {
     no: 1810,
@@ -16287,7 +14478,6 @@ const wordsDataSet = [
     kana: "チェリッシュ",
     meaning: "を大切にする、を心に抱く",
     synonyms: ["treasure", "value"],
-    wrong: ["羽ばたく", "を備えつける", "を偽造する"],
   },
   {
     no: 1811,
@@ -16296,7 +14486,6 @@ const wordsDataSet = [
     kana: "アラウズ",
     meaning: "(感情など)を引き起こす、を目覚めさせる",
     synonyms: ["stimulate", "awaken"],
-    wrong: ["を突き刺す", "を派遣する", "に憤慨する"],
   },
   {
     no: 1812,
@@ -16305,7 +14494,6 @@ const wordsDataSet = [
     kana: "ドゥーム",
     meaning: "運命にある",
     synonyms: ["condemn", "destine"],
-    wrong: ["を和解させる", "を主張する", "を抑圧する"],
   },
   {
     no: 1813,
@@ -16314,7 +14502,6 @@ const wordsDataSet = [
     kana: "モーン",
     meaning: "(を)悼む、(を)嘆く",
     synonyms: ["grieve", "lament"],
-    wrong: ["を追放する", "を上がる", "を開始する"],
   },
   {
     no: 1814,
@@ -16323,7 +14510,6 @@ const wordsDataSet = [
     kana: "ドレッド",
     meaning: "をひどく恐れる",
     synonyms: ["fear", "anticipate"],
-    wrong: ["を演繹する", "を模擬実験する", "を合併する"],
   },
   {
     no: 1815,
@@ -16332,7 +14518,6 @@ const wordsDataSet = [
     kana: "ナリッシュ",
     meaning: "に栄養を与える、をはぐくむ",
     synonyms: ["feed", "nurture"],
-    wrong: ["を貫く", "をまかなう", "を攻撃する"],
   },
   {
     no: 1816,
@@ -16341,7 +14526,6 @@ const wordsDataSet = [
     kana: "インジェクト",
     meaning: "(人)に注射する、を注入する、を導入する",
     synonyms: ["insert", "introduce"],
-    wrong: ["を苦しめる", "出血する", "を直立させる"],
   },
   {
     no: 1817,
@@ -16350,7 +14534,6 @@ const wordsDataSet = [
     kana: "スウェア",
     meaning: "(~を)ののしる、(を)誓う",
     synonyms: ["vow", "curse"],
-    wrong: ["を大切にする", "を目覚めさせる", "運命にある"],
   },
   {
     no: 1818,
@@ -16359,7 +14542,6 @@ const wordsDataSet = [
     kana: "ビッド",
     meaning: "(~に)の値をつける、(挨拶)を述べる",
     synonyms: ["offer", "greet"],
-    wrong: ["を嘆く", "をひどく恐れる", "に栄養を与える"],
   },
   {
     no: 1819,
@@ -16368,7 +14550,6 @@ const wordsDataSet = [
     kana: "コラプト",
     meaning: "を堕落させる、を買収する、堕落する",
     synonyms: ["bribe", "degrade"],
-    wrong: ["を注入する", "を誓う", "の値をつける"],
   },
   {
     no: 1820,
@@ -16377,7 +14558,6 @@ const wordsDataSet = [
     kana: "プリオキュパイ",
     meaning: "の心を奪う、を夢中にさせる",
     synonyms: ["absorb", "engross"],
-    wrong: ["を閲覧する", "を編集する", "を割り当てる"],
   },
   {
     no: 1821,
@@ -16386,7 +14566,6 @@ const wordsDataSet = [
     kana: "ブラウズ",
     meaning: "(を)拾い読みする、(を)閲覧する、(商品など)を見て歩く",
     synonyms: ["skim", "scan"],
-    wrong: ["を相殺する", "を制止する", "従う"],
   },
   {
     no: 1822,
@@ -16395,7 +14574,6 @@ const wordsDataSet = [
     kana: "コンパイル",
     meaning: "を編集する、(資料など)をまとめる",
     synonyms: ["collect", "assemble"],
-    wrong: ["期限が切れる", "に乗り出す", "羽ばたく"],
   },
   {
     no: 1823,
@@ -16404,7 +14582,6 @@ const wordsDataSet = [
     kana: "アロケイト",
     meaning: "を割り当てる、分配する",
     synonyms: ["assign", "distribute"],
-    wrong: ["を備えつける", "を偽造する", "を押しつける"],
   },
   {
     no: 1824,
@@ -16413,7 +14590,6 @@ const wordsDataSet = [
     kana: "オフセット",
     meaning: "を相殺する、埋め合わせる、をオフセット印刷にする",
     synonyms: ["balance", "counteract"],
-    wrong: ["を派遣する", "に憤慨する", "を和解させる"],
   },
   {
     no: 1825,
@@ -16422,7 +14598,6 @@ const wordsDataSet = [
     kana: "リストレイン",
     meaning: "を制止する、を規制する",
     synonyms: ["hold", "control"],
-    wrong: ["を主張する", "を抑圧する", "を追放する"],
   },
   {
     no: 1826,
@@ -16431,7 +14606,6 @@ const wordsDataSet = [
     kana: "コンプライ",
     meaning: "従う、応じる",
     synonyms: ["obey", "conform"],
-    wrong: ["を上がる", "を開始する", "を推測する"],
   },
   {
     no: 1827,
@@ -16440,7 +14614,6 @@ const wordsDataSet = [
     kana: "エクスパイア",
     meaning: "期限が切れる",
     synonyms: ["end", "lapse"],
-    wrong: ["を装う", "を合併する", "を見抜く"],
   },
   {
     no: 1828,
@@ -16449,7 +14622,6 @@ const wordsDataSet = [
     kana: "エンバーク",
     meaning: "(~に)乗り出す、乗船[搭乗]する",
     synonyms: ["board", "begin"],
-    wrong: ["に応える", "に暴行する", "を苦しめる"],
   },
   {
     no: 1829,
@@ -16458,7 +14630,6 @@ const wordsDataSet = [
     kana: "フラップ",
     meaning: "パタパタ動く、羽ばたく、をパタパタ動かす",
     synonyms: ["flutter", "wave"],
-    wrong: ["出血する", "を建てる", "を大切にする"],
   },
   {
     no: 1830,
@@ -16467,7 +14638,6 @@ const wordsDataSet = [
     kana: "ファーニッシュ",
     meaning: "に(~を)備えつける",
     synonyms: ["equip", "supply"],
-    wrong: ["を引き起こす", "運命にある", "を悼む"],
   },
   {
     no: 1831,
@@ -16476,7 +14646,6 @@ const wordsDataSet = [
     kana: "フォージ",
     meaning: "を偽造する、(関係など)を築く、を鍛造する",
     synonyms: ["fake", "build"],
-    wrong: ["をひどく恐れる", "をはぐくむ", "を注入する"],
   },
   {
     no: 1832,
@@ -16485,7 +14654,6 @@ const wordsDataSet = [
     kana: "スラスト",
     meaning: "を押しつける、を突き刺す、押し進む",
     synonyms: ["push", "shove"],
-    wrong: ["を誓う", "の値をつける", "を堕落させる"],
   },
   {
     no: 1833,
@@ -16494,7 +14662,6 @@ const wordsDataSet = [
     kana: "ディスパッチ",
     meaning: "を派遣する、を発送する、を処理する",
     synonyms: ["send", "deploy"],
-    wrong: ["の心を奪う", "を閲覧する", "を編集する"],
   },
   {
     no: 1834,
@@ -16503,7 +14670,6 @@ const wordsDataSet = [
     kana: "リゼント",
     meaning: "に憤慨する",
     synonyms: ["envy", "grudge"],
-    wrong: ["を割り当てる", "を相殺する", "を制止する"],
   },
   {
     no: 1835,
@@ -16512,7 +14678,6 @@ const wordsDataSet = [
     kana: "レコンサイル",
     meaning: "を(~と)一致させる、を和解させる",
     synonyms: ["settle", "harmonize"],
-    wrong: ["従う", "期限が切れる", "に乗り出す"],
   },
   {
     no: 1836,
@@ -16521,7 +14686,6 @@ const wordsDataSet = [
     kana: "アレッジ",
     meaning: "を主張する",
     synonyms: ["claim", "assert"],
-    wrong: ["羽ばたく", "を備えつける", "を偽造する"],
   },
   {
     no: 1837,
@@ -16530,7 +14694,6 @@ const wordsDataSet = [
     kana: "オプレス",
     meaning: "を抑圧[迫害]する、を悩ませる",
     synonyms: ["persecute", "suppress"],
-    wrong: ["を突き刺す", "を派遣する", "に憤慨する"],
   },
   {
     no: 1838,
@@ -16539,7 +14702,6 @@ const wordsDataSet = [
     kana: "エクスペル",
     meaning: "を追放する、を吐き出す",
     synonyms: ["banish", "eject"],
-    wrong: ["を和解させる", "を主張する", "を上がる"],
   },
   {
     no: 1839,
@@ -16548,7 +14710,6 @@ const wordsDataSet = [
     kana: "アセンド",
     meaning: "(を)上がる",
     synonyms: ["climb", "rise"],
-    wrong: ["を開始する", "を追放する", "を演繹する"],
   },
   {
     no: 1840,
@@ -16557,7 +14718,6 @@ const wordsDataSet = [
     kana: "コメンス",
     meaning: "始まる、を開始する、...し始める",
     synonyms: ["begin", "start"],
-    wrong: ["を模擬実験する", "を合併する", "を貫く"],
   },
   {
     no: 1841,
@@ -16566,7 +14726,6 @@ const wordsDataSet = [
     kana: "アドヴェント",
     meaning: "出現、到来",
     synonyms: ["arrival", "emergence"],
-    wrong: ["治世", "外交", "大使館"],
   },
   {
     no: 1842,
@@ -16575,7 +14734,6 @@ const wordsDataSet = [
     kana: "レイン",
     meaning: "治世、統治",
     synonyms: ["rule", "era"],
-    wrong: ["亡命", "避難", "窮状"],
   },
   {
     no: 1843,
@@ -16584,7 +14742,6 @@ const wordsDataSet = [
     kana: "ディプロマシー",
     meaning: "外交(的手腕)",
     synonyms: ["tact", "negotiation"],
-    wrong: ["孤独", "誤信", "緯度"],
   },
   {
     no: 1844,
@@ -16593,7 +14750,6 @@ const wordsDataSet = [
     kana: "エンバシー",
     meaning: "大使館、大使一行",
     synonyms: ["mission", "consulate"],
-    wrong: ["食", "流域", "浸食"],
   },
   {
     no: 1845,
@@ -16602,7 +14758,6 @@ const wordsDataSet = [
     kana: "エグザイル",
     meaning: "亡命(者)、(国外)追放",
     synonyms: ["banishment", "expulsion"],
-    wrong: ["考古学", "用件", "慈悲"],
   },
   {
     no: 1846,
@@ -16611,7 +14766,6 @@ const wordsDataSet = [
     kana: "レフュージ",
     meaning: "避難(所)、保護",
     synonyms: ["shelter", "sanctuary"],
-    wrong: ["修辞", "韻文", "混雑"],
   },
   {
     no: 1847,
@@ -16620,7 +14774,6 @@ const wordsDataSet = [
     kana: "プライト",
     meaning: "窮状、(悪い)状態",
     synonyms: ["predicament", "dilemma"],
-    wrong: ["下水", "補完物", "補助金"],
   },
   {
     no: 1848,
@@ -16629,7 +14782,6 @@ const wordsDataSet = [
     kana: "ソリテュード",
     meaning: "ひとりでいること、孤独",
     synonyms: ["isolation", "loneliness"],
-    wrong: ["住宅ローン", "弁護士", "衣装一式"],
   },
   {
     no: 1849,
@@ -16638,7 +14790,6 @@ const wordsDataSet = [
     kana: "ファラシー",
     meaning: "誤った考え、誤信、錯誤",
     synonyms: ["error", "myth"],
-    wrong: ["大半", "再会", "合成"],
   },
   {
     no: 1850,
@@ -16647,7 +14798,6 @@ const wordsDataSet = [
     kana: "ラティテュード",
     meaning: "緯度、(行動・思想などの)許容範囲",
     synonyms: ["freedom", "scope"],
-    wrong: ["鋳型", "渇き", "強欲"],
   },
   {
     no: 1851,
@@ -16656,7 +14806,6 @@ const wordsDataSet = [
     kana: "イクリプス",
     meaning: "(日食・月食などの)食、(名声などの)失墜",
     synonyms: ["obscuration", "decline"],
-    wrong: ["賄賂", "軽蔑", "感触"],
   },
   {
     no: 1852,
@@ -16665,7 +14814,6 @@ const wordsDataSet = [
     kana: "ベイスン",
     meaning: "流域、盆地、海盆、洗面器[台]",
     synonyms: ["valley", "bowl"],
-    wrong: ["孤児", "嫌がらせ", "干し草"],
   },
   {
     no: 1853,
@@ -16674,7 +14822,6 @@ const wordsDataSet = [
     kana: "イロージョン",
     meaning: "浸食、衰退",
     synonyms: ["wearing", "decay"],
-    wrong: ["教義", "出現", "治世"],
   },
   {
     no: 1854,
@@ -16683,7 +14830,6 @@ const wordsDataSet = [
     kana: "アーキオロジー",
     meaning: "考古学",
     synonyms: ["antiquity", "prehistory"],
-    wrong: ["外交", "大使館", "亡命"],
   },
   {
     no: 1855,
@@ -16692,7 +14838,6 @@ const wordsDataSet = [
     kana: "エランド",
     meaning: "(人の)使い、使い走り、用件",
     synonyms: ["task", "chore"],
-    wrong: ["避難", "窮状", "孤独"],
   },
   {
     no: 1856,
@@ -16701,7 +14846,6 @@ const wordsDataSet = [
     kana: "マーシー",
     meaning: "慈悲、幸運",
     synonyms: ["compassion", "pity"],
-    wrong: ["誤信", "緯度", "食"],
   },
   {
     no: 1857,
@@ -16710,7 +14854,6 @@ const wordsDataSet = [
     kana: "レトリック",
     meaning: "修辞(法)、美辞麗句",
     synonyms: ["oratory", "eloquence"],
-    wrong: ["流域", "浸食", "考古学"],
   },
   {
     no: 1858,
@@ -16719,7 +14862,6 @@ const wordsDataSet = [
     kana: "ヴァース",
     meaning: "韻文、詩",
     synonyms: ["poetry", "rhyme"],
-    wrong: ["用件", "慈悲", "混雑"],
   },
   {
     no: 1859,
@@ -16728,7 +14870,6 @@ const wordsDataSet = [
     kana: "コンジェスチョン",
     meaning: "混雑",
     synonyms: ["crowding", "gridlock"],
-    wrong: ["下水", "補完物", "補助金"],
   },
   {
     no: 1860,
@@ -16737,7 +14878,6 @@ const wordsDataSet = [
     kana: "スーイッジ",
     meaning: "下水",
     synonyms: ["wastewater", "drainage"],
-    wrong: ["住宅ローン", "弁護士", "衣装一式"],
   },
   {
     no: 1861,
@@ -16746,7 +14886,6 @@ const wordsDataSet = [
     kana: "コンプリメント",
     meaning: "(~の)補完物、補足、(文法の)補語",
     synonyms: ["addition", "match"],
-    wrong: ["大半", "再会", "合成"],
   },
   {
     no: 1862,
@@ -16755,7 +14894,6 @@ const wordsDataSet = [
     kana: "サブシディ",
     meaning: "補助金、報奨金",
     synonyms: ["grant", "aid"],
-    wrong: ["鋳型", "渇き", "強欲"],
   },
   {
     no: 1863,
@@ -16764,7 +14902,6 @@ const wordsDataSet = [
     kana: "モーゲージ",
     meaning: "住宅ローン、抵当(権)",
     synonyms: ["loan", "lien"],
-    wrong: ["賄賂", "軽蔑", "感触"],
   },
   {
     no: 1864,
@@ -16773,7 +14910,6 @@ const wordsDataSet = [
     kana: "アトーニー",
     meaning: "弁護士、代理人",
     synonyms: ["lawyer", "counsel"],
-    wrong: ["孤児", "嫌がらせ", "干し草"],
   },
   {
     no: 1865,
@@ -16782,7 +14918,6 @@ const wordsDataSet = [
     kana: "アウトフィット",
     meaning: "衣装一式、装備[道具]一式、組織",
     synonyms: ["attire", "gear"],
-    wrong: ["教義", "出現", "治世"],
   },
   {
     no: 1866,
@@ -16791,7 +14926,6 @@ const wordsDataSet = [
     kana: "バルク",
     meaning: "(~の)大半、大きさ、大量",
     synonyms: ["majority", "mass"],
-    wrong: ["外交", "大使館", "亡命"],
   },
   {
     no: 1867,
@@ -16800,7 +14934,6 @@ const wordsDataSet = [
     kana: "リユニオン",
     meaning: "再会(の集い)、再結合",
     synonyms: ["gathering", "reunification"],
-    wrong: ["避難", "窮状", "孤独"],
   },
   {
     no: 1868,
@@ -16809,7 +14942,6 @@ const wordsDataSet = [
     kana: "シンセシス",
     meaning: "合成、総合",
     synonyms: ["combination", "fusion"],
-    wrong: ["誤信", "緯度", "食"],
   },
   {
     no: 1869,
@@ -16818,7 +14950,6 @@ const wordsDataSet = [
     kana: "モールド",
     meaning: "鋳型、鋳物、性格、かび",
     synonyms: ["cast", "fungus"],
-    wrong: ["流域", "浸食", "考古学"],
   },
   {
     no: 1870,
@@ -16827,7 +14958,6 @@ const wordsDataSet = [
     kana: "サースト",
     meaning: "(のどの)渇き、(~に対する)渇望",
     synonyms: ["craving", "desire"],
-    wrong: ["用件", "慈悲", "修辞"],
   },
   {
     no: 1871,
@@ -16836,7 +14966,6 @@ const wordsDataSet = [
     kana: "グリード",
     meaning: "強欲",
     synonyms: ["avarice", "selfishness"],
-    wrong: ["韻文", "混雑", "下水"],
   },
   {
     no: 1872,
@@ -16845,7 +14974,6 @@ const wordsDataSet = [
     kana: "ブライブ",
     meaning: "賄賂",
     synonyms: ["kickback", "payoff"],
-    wrong: ["補完物", "補助金", "住宅ローン"],
   },
   {
     no: 1873,
@@ -16854,7 +14982,6 @@ const wordsDataSet = [
     kana: "コンテンプト",
     meaning: "軽蔑、恥辱",
     synonyms: ["scorn", "disdain"],
-    wrong: ["弁護士", "衣装一式", "大半"],
   },
   {
     no: 1874,
@@ -16863,7 +14990,6 @@ const wordsDataSet = [
     kana: "テクスチャー",
     meaning: "感触、手触り、本質、質感",
     synonyms: ["feel", "surface"],
-    wrong: ["再会", "合成", "鋳型"],
   },
   {
     no: 1875,
@@ -16872,7 +14998,6 @@ const wordsDataSet = [
     kana: "オーファン",
     meaning: "孤児",
     synonyms: ["waif", "foundling"],
-    wrong: ["渇き", "強欲", "賄賂"],
   },
   {
     no: 1876,
@@ -16881,7 +15006,6 @@ const wordsDataSet = [
     kana: "ハラスメント",
     meaning: "嫌がらせ、ハラスメント",
     synonyms: ["bullying", "intimidation"],
-    wrong: ["軽蔑", "感触", "孤児"],
   },
   {
     no: 1877,
@@ -16890,7 +15014,6 @@ const wordsDataSet = [
     kana: "ヘイ",
     meaning: "干し草",
     synonyms: ["straw", "fodder"],
-    wrong: ["教義", "出現", "治世"],
   },
   {
     no: 1878,
@@ -16899,7 +15022,6 @@ const wordsDataSet = [
     kana: "ドクトリン",
     meaning: "教義、(政策上の)主義",
     synonyms: ["dogma", "principle"],
-    wrong: ["外交", "大使館", "亡命"],
   },
   {
     no: 1879,
@@ -16908,7 +15030,6 @@ const wordsDataSet = [
     kana: "ホリスティック",
     meaning: "全体論の、(医療が)ホリスティックの",
     synonyms: ["comprehensive", "integrated"],
-    wrong: ["しがちな", "まじめな", "理解できる"],
   },
   {
     no: 1880,
@@ -16917,7 +15038,6 @@ const wordsDataSet = [
     kana: "ライアブル",
     meaning: "しがちな、(~を)受けやすい、責任がある",
     synonyms: ["prone", "responsible"],
-    wrong: ["突然の", "無謀な", "激怒した"],
   },
   {
     no: 1881,
@@ -16926,7 +15046,6 @@ const wordsDataSet = [
     kana: "アーネスト",
     meaning: "まじめな、熱心な",
     synonyms: ["sincere", "serious"],
-    wrong: ["雄弁な", "青少年の", "悪名高い"],
   },
   {
     no: 1882,
@@ -16935,7 +15054,6 @@ const wordsDataSet = [
     kana: "インテリジブル",
     meaning: "(簡単に)理解できる",
     synonyms: ["understandable", "clear"],
-    wrong: ["臆病な", "湿気のある", "感染性の"],
   },
   {
     no: 1883,
@@ -16944,7 +15062,6 @@ const wordsDataSet = [
     kana: "アブラプト",
     meaning: "突然の",
     synonyms: ["sudden", "unexpected"],
-    wrong: ["冷笑的な", "ばかげた", "単調な"],
   },
   {
     no: 1884,
@@ -16953,7 +15070,6 @@ const wordsDataSet = [
     kana: "レックレス",
     meaning: "無謀な、(~を)顧みない",
     synonyms: ["careless", "rash"],
-    wrong: ["永続的な", "目まいがする", "疲れ果てた"],
   },
   {
     no: 1885,
@@ -16962,7 +15078,6 @@ const wordsDataSet = [
     kana: "フューリアス",
     meaning: "激怒した、猛烈な",
     synonyms: ["angry", "enraged"],
-    wrong: ["麻痺した", "致命的な", "熱狂的な"],
   },
   {
     no: 1886,
@@ -16971,7 +15086,6 @@ const wordsDataSet = [
     kana: "エロクエント",
     meaning: "雄弁な、説得力のある",
     synonyms: ["articulate", "persuasive"],
-    wrong: ["全体論の", "しがちな", "まじめな"],
   },
   {
     no: 1887,
@@ -16980,7 +15094,6 @@ const wordsDataSet = [
     kana: "ジュヴナイル",
     meaning: "青少年の",
     synonyms: ["youthful", "immature"],
-    wrong: ["理解できる", "突然の", "無謀な"],
   },
   {
     no: 1888,
@@ -16989,7 +15102,6 @@ const wordsDataSet = [
     kana: "ノトーリアス",
     meaning: "悪名高い",
     synonyms: ["infamous", "disreputable"],
-    wrong: ["激怒した", "臆病な", "湿気のある"],
   },
   {
     no: 1889,
@@ -16998,7 +15110,6 @@ const wordsDataSet = [
     kana: "ティミッド",
     meaning: "臆病な、内気な",
     synonyms: ["shy", "fearful"],
-    wrong: ["感染性の", "冷笑的な", "ばかげた"],
   },
   {
     no: 1890,
@@ -17007,7 +15118,6 @@ const wordsDataSet = [
     kana: "ヒューミッド",
     meaning: "湿気のある",
     synonyms: ["muggy", "damp"],
-    wrong: ["単調な", "永続的な", "目まいがする"],
   },
   {
     no: 1891,
@@ -17016,7 +15126,6 @@ const wordsDataSet = [
     kana: "コンテイジャス",
     meaning: "感染(性)の、病気を伝染する",
     synonyms: ["infectious", "communicable"],
-    wrong: ["疲れ果てた", "麻痺した", "致命的な"],
   },
   {
     no: 1892,
@@ -17025,7 +15134,6 @@ const wordsDataSet = [
     kana: "シニカル",
     meaning: "冷笑的な、皮肉な",
     synonyms: ["skeptical", "sarcastic"],
-    wrong: ["熱狂的な", "全体論の", "しがちな"],
   },
   {
     no: 1893,
@@ -17034,7 +15142,6 @@ const wordsDataSet = [
     kana: "ダム",
     meaning: "ばかげた、口のきけない、無言の",
     synonyms: ["stupid", "mute"],
-    wrong: ["まじめな", "理解できる", "突然の"],
   },
   {
     no: 1894,
@@ -17043,7 +15150,6 @@ const wordsDataSet = [
     kana: "モノトナス",
     meaning: "単調な",
     synonyms: ["boring", "repetitive"],
-    wrong: ["無謀な", "激怒した", "雄弁な"],
   },
   {
     no: 1895,
@@ -17052,7 +15158,6 @@ const wordsDataSet = [
     kana: "パーペチュアル",
     meaning: "永続的な、ひっきりなしの",
     synonyms: ["constant", "endless"],
-    wrong: ["青少年の", "悪名高い", "臆病な"],
   },
   {
     no: 1896,
@@ -17061,7 +15166,6 @@ const wordsDataSet = [
     kana: "ディジー",
     meaning: "目まいがする、当惑した",
     synonyms: ["lightheaded", "confused"],
-    wrong: ["湿気のある", "感染性の", "冷笑的な"],
   },
   {
     no: 1897,
@@ -17070,7 +15174,6 @@ const wordsDataSet = [
     kana: "ウィアリー",
     meaning: "疲れ果てた、(~に)うんざりした",
     synonyms: ["exhausted", "tired"],
-    wrong: ["ばかげた", "単調な", "永続的な"],
   },
   {
     no: 1898,
@@ -17079,7 +15182,6 @@ const wordsDataSet = [
     kana: "ナム",
     meaning: "麻痺した、無感覚な、ぼう然とした",
     synonyms: ["unfeeling", "insensitive"],
-    wrong: ["目まいがする", "致命的な", "熱狂的な"],
   },
   {
     no: 1899,
@@ -17088,7 +15190,6 @@ const wordsDataSet = [
     kana: "モータル",
     meaning: "致命的な、死すべき(運命の)",
     synonyms: ["fatal", "deadly"],
-    wrong: ["全体論の", "しがちな", "まじめな"],
   },
   {
     no: 1900,
@@ -17097,6 +15198,5 @@ const wordsDataSet = [
     kana: "ゼラス",
     meaning: "熱心な、熱狂的な",
     synonyms: ["enthusiastic", "passionate"],
-    wrong: ["理解できる", "突然の", "無謀な"],
   },
 ];

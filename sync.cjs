@@ -10,7 +10,7 @@ try {
 
   // 2. GitHubへプッシュ
   console.log("\n=== [2/2] GitHub へプッシュ開始 ===");
-  execSync("git add .", { stdio: "inherit" });
+  execSync("git add index.html style.css main.js words.js gas/index.html .gitignore sync.cjs", { stdio: "inherit" });
 
   // 変更がある場合のみコミット＆プッシュ
   const status = execSync("git status --porcelain").toString().trim();
